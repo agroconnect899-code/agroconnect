@@ -388,7 +388,7 @@ def send_otp(email, request):
             subject='Your OTP for Password Reset',
             message=plain_message,
             html_message=html_message,  # HTML version
-            from_email='your_email@example.com',  # Replace with your email
+            from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[email],
             fail_silently=False,
         )
@@ -730,7 +730,7 @@ def create_meeting(request):
             email = EmailMultiAlternatives(
                 subject=f'Meeting Scheduled: {title}',
                 body=plain_message,
-                from_email=settings.EMAIL_HOST_USER,
+                from_email=settings.DEFAULT_FROM_EMAIL,
                 to=[seller.email]
             )
             email.attach_alternative(html_message, "text/html")

@@ -112,7 +112,7 @@ def send_otp_email(email, otp):
     send_mail(
         subject='Your KrishiRent OTP',
         message=f'Your OTP is: {otp}',
-        from_email='your_email@gmail.com',
+        from_email=settings.DEFAULT_FROM_EMAIL,
         recipient_list=[email],
         html_message=html_message,
         fail_silently=False,
