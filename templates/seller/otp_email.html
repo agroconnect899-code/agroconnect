@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP for Login - AgroConnect</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8faf7 0%, #e8f5e9 50%, #f1f8f4 100%);
+            color: #333333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .email-wrapper {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8faf7 0%, #e8f5e9 50%, #f1f8f4 100%);
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(76, 175, 80, 0.12),
+                0 4px 12px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        /* Decorative top border with animation */
+        .email-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #4CAF50, #66BB6A, #4CAF50);
+            background-size: 200% 100%;
+            animation: gradientFlow 3s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            padding: 45px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative circles in header */
+        .header::before,
+        .header::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .header::before {
+            width: 200px;
+            height: 200px;
+            top: -100px;
+            right: -50px;
+        }
+
+        .header::after {
+            width: 150px;
+            height: 150px;
+            bottom: -75px;
+            left: -40px;
+        }
+
+        .header-icon-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .header-icon {
+            font-size: 64px;
+            display: block;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+            animation: iconBounce 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes iconBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Pulsing circle behind icon */
+        .icon-pulse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: pulse 2s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            margin: 8px 0 0 0;
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        /* Content Styles */
+        .content {
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Subtle background pattern */
+        .content::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .greeting {
+            font-size: 26px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .greeting::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #4CAF50, transparent);
+            border-radius: 2px;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #555555;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* OTP Container with enhanced design */
+        .otp-container {
+            background: linear-gradient(135deg, #f8faf7 0%, #e8f5e8 100%);
+            border: 2px solid #4CAF50;
+            border-radius: 16px;
+            padding: 35px 30px;
+            margin: 35px auto;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            max-width: 400px;
+            box-shadow: 0 4px 16px rgba(76, 175, 80, 0.1);
+        }
+
+        /* Shimmer effect */
+        .otp-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.6),
+                    transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 200%;
+            }
+        }
+
+        .otp-label {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .otp-code {
+            font-size: 48px;
+            font-weight: 800;
+            color: #4CAF50;
+            letter-spacing: 12px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+            position: relative;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .timer-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76, 175, 80, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-top: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .timer-icon {
+            font-size: 16px;
+            animation: tickTock 1s ease-in-out infinite;
+        }
+
+        @keyframes tickTock {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(-10deg);
+            }
+
+            75% {
+                transform: rotate(10deg);
+            }
+        }
+
+        .otp-note {
+            font-size: 13px;
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(76, 175, 80, 0.2),
+                    transparent);
+            margin: 30px 0;
+        }
+
+        /* Security Notice with enhanced design */
+        .security-notice {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border: 2px solid #ffd54f;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.1);
+        }
+
+        .security-notice::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #FFC107, #FFD54F);
+            border-radius: 12px 0 0 12px;
+        }
+
+        .security-notice h3 {
+            color: #f57f17;
+            margin: 0 0 12px 0;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .security-notice p {
+            color: #f57f17;
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .security-icon {
+            margin-right: 10px;
+            font-size: 20px;
+            animation: lockShake 3s ease-in-out infinite;
+        }
+
+        @keyframes lockShake {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            2%,
+            6% {
+                transform: rotate(-5deg);
+            }
+
+            4%,
+            8% {
+                transform: rotate(5deg);
+            }
+
+            10% {
+                transform: rotate(0deg);
+            }
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 2px solid #64B5F6;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+            position: relative;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #2196F3, #64B5F6);
+            border-radius: 12px 0 0 12px;
+        }
+
+        .info-box p {
+            color: #0d47a1;
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.7;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            margin-right: 10px;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer-content {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-link {
+            display: inline-block;
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 12px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .footer-link:hover {
+            background: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icon {
+            display: inline-block;
+            width: 38px;
+            height: 38px;
+            line-height: 38px;
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            border-radius: 50%;
+            margin: 0 6px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #d0d0d0;
+        }
+
+        .company-info {
+            font-size: 11px;
+            color: #aaaaaa;
+            margin-top: 10px;
+        }
+
+        /* Responsive Design */
+        @media only screen and (max-width: 600px) {
+            .email-wrapper {
+                padding: 10px;
+            }
+
+            .email-container {
+                margin: 0;
+                border-radius: 12px;
+            }
+
+            .content {
+                padding: 35px 25px;
+            }
+
+            .header {
+                padding: 35px 20px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .header-icon {
+                font-size: 52px;
+            }
+
+            .otp-code {
+                font-size: 36px;
+                letter-spacing: 8px;
+                padding: 12px 15px;
+            }
+
+            .greeting {
+                font-size: 22px;
+            }
+
+            .message {
+                font-size: 15px;
+            }
+
+            .otp-container {
+                padding: 28px 20px;
+                margin: 25px 0;
+            }
+
+            .security-notice,
+            .info-box {
+                padding: 20px;
+                margin: 20px 0;
+            }
+
+            .footer {
+                padding: 25px 20px;
+            }
+
+            .footer-link {
+                display: block;
+                margin: 8px 0;
+            }
+
+            .social-icons {
+                margin: 15px 0;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            }
+
+            .email-wrapper {
+                background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            }
+
+            .email-container {
+                background-color: #2a2a2a;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            }
+
+            .content {
+                color: #ffffff;
+            }
+
+            .message {
+                color: #cccccc;
+            }
+
+            .otp-container {
+                background: linear-gradient(135deg, #1f3a1f 0%, #2d4a2d 100%);
+                border-color: #4CAF50;
+            }
+
+            .otp-code {
+                background: rgba(76, 175, 80, 0.1);
+            }
+
+            .footer {
+                background: linear-gradient(135deg, #222222 0%, #333333 100%);
+                border-top-color: #444444;
+            }
+
+            .footer-text,
+            .copyright {
+                color: #aaaaaa;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .email-container {
+                box-shadow: none;
+                border: 1px solid #cccccc;
+            }
+
+            .social-icons,
+            .footer-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-icon-wrapper">
+                    <div class="icon-pulse"></div>
+                    <span class="header-icon">🚜</span>
+                </div>
+                <h1>AgroConnect</h1>
+                <p>Farm Equipment Rental Platform</p>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content">
+                <div class="greeting">Hello there! 👋</div>
+
+                <p class="message">
+                    We received a request to sign in to your AgroConnect account.
+                    Please use the verification code below to complete your login securely.
+                </p>
+
+                <!-- OTP Container -->
+                <div class="otp-container">
+                    <div class="otp-label">Your Verification Code</div>
+                    <div class="otp-code">{{ otp }}</div>
+                    <div class="timer-wrapper">
+                        <span class="timer-icon">⏱️</span>
+                        <span class="otp-note">Valid for 5 minutes</span>
+                    </div>
+                </div>
+
+                <!-- Divider -->
+                <div class="divider"></div>
+
+                <!-- Security Notice -->
+                <div class="security-notice">
+                    <h3>
+                        <span class="security-icon">🔒</span>
+                        Security Notice
+                    </h3>
+                    <p>
+                        Never share your verification code with anyone, including AgroConnect staff.
+                        We will never ask for your code via phone, email, or any other communication channel.
+                        Keep your account secure!
+                    </p>
+                </div>
+
+                <!-- Info Box -->
+                <div class="info-box">
+                    <p>
+                        <span class="info-icon">ℹ️</span>
+                        <span>
+                            If you didn't request this code, please ignore this email and ensure your account
+                            password is strong and unique. Consider enabling two-factor authentication for
+                            additional security.
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-content">
+                    <p class="footer-text">
+                        Need help? Our support team is here for you 24/7.
+                    </p>
+
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">📞 Contact Support</a>
+                        <a href="#" class="footer-link">❓ Help Center</a>
+                        <a href="#" class="footer-link">🔐 Security Tips</a>
+                    </div>
+
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" title="Facebook">f</a>
+                        <a href="#" class="social-icon" title="Twitter">t</a>
+                        <a href="#" class="social-icon" title="LinkedIn">in</a>
+                        <a href="#" class="social-icon" title="Instagram">📷</a>
+                    </div>
+
+                    <div class="copyright">
+                        © 2024 AgroConnect. All rights reserved.
+                    </div>
+
+                    <div class="company-info">
+                        AgroConnect Private Limited<br>
+                        📍 Agriculture Hub, Green Valley, India<br>
+                        📧 support@agroconnect.com | 📞 1800-XXX-XXXX
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

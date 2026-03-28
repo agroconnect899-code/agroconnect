@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Analytics - AgroConnect</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0f1419;
+            --bg-secondary: #1a2332;
+            --bg-tertiary: #243044;
+            --bg-card: rgba(26, 35, 50, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+
+            --accent-emerald: #10b981;
+            --accent-emerald-light: #34d399;
+            --accent-emerald-dark: #059669;
+            --accent-gold: #f59e0b;
+            --accent-gold-light: #fbbf24;
+            --accent-rose: #f43f5e;
+            --accent-violet: #8b5cf6;
+            --accent-sky: #0ea5e9;
+            --accent-cyan: #06b6d4;
+            --accent-teal: #14b8a6;
+
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(16, 185, 129, 0.3);
+
+            --gradient-emerald: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+            --gradient-gold: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --gradient-rose: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+            --gradient-violet: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            --gradient-sky: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            --gradient-teal: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            --gradient-mesh: radial-gradient(at 40% 20%, hsla(160, 84%, 39%, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(189, 100%, 56%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(355, 100%, 93%, 0.05) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, hsla(340, 100%, 76%, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(269, 100%, 77%, 0.1) 0px, transparent 50%);
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.15);
+            --shadow-glow-gold: 0 0 40px rgba(245, 158, 11, 0.15);
+            --shadow-glow-teal: 0 0 40px rgba(20, 184, 166, 0.15);
+
+            --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            border: 2px solid var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-emerald);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           ANIMATED BACKGROUND
+        ═══════════════════════════════════════════════════════ */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-mesh);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+
+        @keyframes meshMove {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(-20px, 20px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(20px, -10px) scale(0.98);
+            }
+
+            75% {
+                transform: translate(-10px, -20px) scale(1.02);
+            }
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-emerald) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-violet) 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--accent-gold) 0%, transparent 70%);
+            top: 50%;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(50px, -50px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(-30px, 30px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(40px, 60px) rotate(270deg);
+            }
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 30s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 10s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1);
+            }
+        }
+
+        /* Progress Bar */
+        .progress-bar-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    var(--accent-emerald),
+                    var(--accent-cyan),
+                    var(--accent-violet),
+                    var(--accent-gold),
+                    var(--accent-emerald));
+            background-size: 300% 100%;
+            z-index: 10001;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           LAYOUT
+        ═══════════════════════════════════════════════════════ */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           SIDEBAR
+        ═══════════════════════════════════════════════════════ */
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            animation: slideInLeft 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Logo */
+        .logo {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--gradient-emerald);
+            border-radius: 2px;
+        }
+
+        .logo-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            border-radius: 20px;
+            background: var(--gradient-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: logoPulse 3s ease-in-out infinite;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 23px;
+            background: var(--gradient-emerald);
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        .logo-icon-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+        }
+
+        @keyframes logoPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+        }
+
+        .logo-icon-wrapper i {
+            font-size: 32px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo h1 {
+            color: var(--text-primary);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            padding: 1.5rem 1rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .nav-section-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            padding: 0 1rem;
+            margin-bottom: 0.8rem;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+        }
+
+        .nav-section-label:first-child {
+            margin-top: 0;
+        }
+
+        .nav-item {
+            margin-bottom: 4px;
+            opacity: 0;
+            animation: navItemSlide 0.5s ease forwards;
+        }
+
+        @keyframes navItemSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .nav-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .nav-item:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .nav-item:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .nav-item:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .nav-item:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .nav-item:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        .nav-item:nth-child(7) {
+            animation-delay: 0.4s;
+        }
+
+        .nav-item:nth-child(8) {
+            animation-delay: 0.45s;
+        }
+
+        .nav-item:nth-child(9) {
+            animation-delay: 0.5s;
+        }
+
+        .nav-item:nth-child(10) {
+            animation-delay: 0.55s;
+        }
+
+        .nav-item a,
+        .nav-item span {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition-base);
+            font-weight: 500;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item a::before,
+        .nav-item span::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), transparent);
+            transition: width 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .nav-item:hover a::before,
+        .nav-item:hover span::before {
+            width: 100%;
+        }
+
+        .nav-item:hover a,
+        .nav-item:hover span {
+            color: var(--accent-emerald);
+            transform: translateX(8px);
+        }
+
+        .nav-item:hover a i,
+        .nav-item:hover span i {
+            transform: scale(1.2);
+        }
+
+        .nav-item.active a,
+        .nav-item.active span {
+            background: var(--gradient-emerald);
+            color: white;
+            box-shadow: var(--shadow-glow);
+            font-weight: 600;
+        }
+
+        .nav-item.active a::before,
+        .nav-item.active span::before {
+            display: none;
+        }
+
+        .nav-item i {
+            width: 20px;
+            font-size: 1rem;
+            text-align: center;
+            transition: var(--transition-base);
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 1.2rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .sidebar-footer-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.8rem;
+            border-radius: 12px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-base);
+        }
+
+        .sidebar-footer-content:hover {
+            border-color: var(--accent-emerald);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--gradient-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .admin-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 12px;
+            height: 12px;
+            background: #22c55e;
+            border-radius: 50%;
+            border: 2px solid var(--bg-secondary);
+            animation: statusOnline 2s ease-in-out infinite;
+        }
+
+        @keyframes statusOnline {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .admin-info {
+            flex: 1;
+        }
+
+        .admin-info .name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .admin-info .role {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           MAIN CONTENT
+        ═══════════════════════════════════════════════════════ */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease 0.3s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-emerald-light) 50%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: textShimmer 3s linear infinite;
+        }
+
+        @keyframes textShimmer {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .page-title p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .btn-back {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            transition: var(--transition-base);
+        }
+
+        .btn-back:hover {
+            color: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+            transform: translateX(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           STATS GRID
+        ═══════════════════════════════════════════════════════ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stats-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: cardSlideUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            transition: var(--transition-smooth);
+        }
+
+        .stats-card:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+
+        .stats-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .stats-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .stats-card:nth-child(4) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 24px 24px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stats-card.rent::before {
+            background: var(--gradient-gold);
+        }
+
+        .stats-card.food::before {
+            background: var(--gradient-teal);
+        }
+
+        .stats-card.total::before {
+            background: var(--gradient-emerald);
+        }
+
+        .stats-card.growth::before {
+            background: var(--gradient-violet);
+        }
+
+        .stats-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            opacity: 0.05;
+        }
+
+        .stats-card.rent::after {
+            background: var(--accent-gold);
+        }
+
+        .stats-card.food::after {
+            background: var(--accent-teal);
+        }
+
+        .stats-card.total::after {
+            background: var(--accent-emerald);
+        }
+
+        .stats-card.growth::after {
+            background: var(--accent-violet);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stats-card:hover::before {
+            opacity: 1;
+        }
+
+        .stats-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: var(--transition-bounce);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .stats-icon::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            opacity: 0.4;
+            filter: blur(15px);
+            z-index: -1;
+            transition: var(--transition-base);
+        }
+
+        .stats-card:hover .stats-icon {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .stats-card:hover .stats-icon::before {
+            opacity: 0.7;
+            transform: scale(1.3);
+        }
+
+        .stats-card.rent .stats-icon {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .stats-card.rent .stats-icon::before {
+            background: var(--accent-gold);
+        }
+
+        .stats-card.food .stats-icon {
+            background: rgba(20, 184, 166, 0.15);
+            color: var(--accent-teal);
+        }
+
+        .stats-card.food .stats-icon::before {
+            background: var(--accent-teal);
+        }
+
+        .stats-card.total .stats-icon {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+        }
+
+        .stats-card.total .stats-icon::before {
+            background: var(--accent-emerald);
+        }
+
+        .stats-card.growth .stats-icon {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--accent-violet);
+        }
+
+        .stats-card.growth .stats-icon::before {
+            background: var(--accent-violet);
+        }
+
+        .stats-info {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stats-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-top: 10px;
+            width: fit-content;
+        }
+
+        .stats-trend.up {
+            color: #22c55e;
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .stats-trend.down {
+            color: var(--accent-rose);
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           CHARTS SECTION
+        ═══════════════════════════════════════════════════════ */
+        .charts-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .chart-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: cardSlideUp 0.7s ease forwards;
+            transition: var(--transition-smooth);
+        }
+
+        .chart-container:nth-child(1) {
+            animation-delay: 0.7s;
+        }
+
+        .chart-container:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        .chart-container:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-emerald);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .chart-container:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .chart-container:hover::before {
+            opacity: 1;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chart-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 700;
+        }
+
+        .chart-header h3 i {
+            font-size: 1rem;
+            color: var(--accent-emerald);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .chart-legend-custom {
+            display: flex;
+            gap: 24px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            background: var(--bg-glass);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .legend-item:hover {
+            border-color: var(--accent-emerald);
+            color: var(--text-primary);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+        }
+
+        .legend-dot.rent {
+            background: var(--accent-gold);
+        }
+
+        .legend-dot.food {
+            background: var(--accent-teal);
+        }
+
+        .chart-body {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        /* Chart Type Switcher */
+        .chart-switcher {
+            background: var(--bg-tertiary);
+            padding: 4px;
+            border-radius: 12px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .chart-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 16px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: var(--transition-base);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .chart-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .chart-btn.active {
+            background: var(--gradient-emerald);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           SUMMARY CARDS
+        ═══════════════════════════════════════════════════════ */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg,
+                    rgba(16, 185, 129, 0.08) 0%,
+                    rgba(6, 182, 212, 0.05) 50%,
+                    rgba(139, 92, 246, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: cardSlideUp 0.6s ease 1s forwards;
+            transition: var(--transition-base);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-emerald);
+            border-radius: 20px 0 0 20px;
+        }
+
+        .summary-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-card h4 i {
+            color: var(--accent-emerald);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-item .label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .summary-item .value {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .summary-item .value.highlight {
+            color: var(--accent-emerald);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           MOBILE TOGGLE
+        ═══════════════════════════════════════════════════════ */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10001;
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-base);
+        }
+
+        .mobile-toggle:hover {
+            color: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 999;
+            backdrop-filter: blur(8px);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════════════════ */
+        @media (max-width: 1200px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                box-shadow: 10px 0 50px rgba(0, 0, 0, 0.3);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem 1rem;
+                padding-top: 5rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .chart-legend-custom {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .page-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .chart-body {
+                height: 300px;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════════════════ */
+        .dashboard-footer {
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .dashboard-footer a {
+            color: var(--accent-emerald);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-base);
+        }
+
+        .dashboard-footer a:hover {
+            color: var(--accent-emerald-light);
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar-top"></div>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="grid-pattern"></div>
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- ═══════════════════════════════════════════════════════
+             SIDEBAR
+        ═══════════════════════════════════════════════════════ -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon-wrapper">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h1>AgroConnect</h1>
+                <p>Admin Portal</p>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-section-label">Main</div>
+                <div class="nav-item">
+                    <a href="{% url 'dashboard_view' %}"><i class="fas fa-th-large"></i> Dashboard</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_approval' %}"><i class="fas fa-clipboard-check"></i> Approvals</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_food_approval' %}"><i class="fas fa-utensils"></i> Food Approvals</a>
+                </div>
+
+                <div class="nav-section-label">Management</div>
+                <div class="nav-item">
+                    <a href="/manage/controll/"><i class="fas fa-tractor"></i> Equipments</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/manage/sellers/"><i class="fas fa-users"></i> Sellers</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_meetings' %}"><i class="fas fa-video"></i> Manage Meetings</a>
+                </div>
+
+                <div class="nav-section-label">Analytics</div>
+                <div class="nav-item active">
+                    <a href="{% url 'profit_analytics' %}"><i class="fas fa-chart-pie"></i> Analytics</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_list_agents' %}"><i class="fas fa-truck"></i> Delivery Agents</a>
+                </div>
+
+                <div class="nav-section-label">System</div>
+                <div class="nav-item">
+                    <span><i class="fas fa-cog"></i> Settings</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-content">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-info">
+                        <div class="name">Administrator</div>
+                        <div class="role">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             MAIN CONTENT
+        ═══════════════════════════════════════════════════════ -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="page-title">
+                    <h2>📊 Profit Analytics</h2>
+                    <p>Financial Overview & Platform Revenue Insights</p>
+                </div>
+                <a href="{% url 'dashboard_view' %}" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stats-card rent">
+                    <div class="stats-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <div class="stats-info">
+                        <div class="stats-number" id="rentFee">₹{{ total_rent_fee }}</div>
+                        <div class="stats-label">Equipment Rental Fees</div>
+                        <div class="stats-trend up">
+                            <i class="fas fa-arrow-up"></i> 12.5%
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-card food">
+                    <div class="stats-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="stats-info">
+                        <div class="stats-number" id="foodFee">₹{{ total_food_fee }}</div>
+                        <div class="stats-label">Food Product Fees</div>
+                        <div class="stats-trend up">
+                            <i class="fas fa-arrow-up"></i> 8.3%
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-card total">
+                    <div class="stats-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="stats-info">
+                        <div class="stats-number" id="totalFee">₹{{ total_rent_fee|add:total_food_fee }}</div>
+                        <div class="stats-label">Total Platform Revenue</div>
+                        <div class="stats-trend up">
+                            <i class="fas fa-arrow-up"></i> 10.2%
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-card growth">
+                    <div class="stats-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stats-info">
+                        <div class="stats-number">+24%</div>
+                        <div class="stats-label">Monthly Growth Rate</div>
+                        <div class="stats-trend up">
+                            <i class="fas fa-fire"></i> Trending
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <!-- Line Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-line"></i> Revenue Trends Over Time</h3>
+                        <div class="chart-legend-custom">
+                            <div class="legend-item">
+                                <div class="legend-dot rent"></div>
+                                <span>Rental Fees</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot food"></div>
+                                <span>Food Fees</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar"></i> Revenue Comparison by Category</h3>
+                        <div class="chart-switcher">
+                            <button class="chart-btn active" data-type="bar">Bar</button>
+                            <button class="chart-btn" data-type="horizontalBar">Horizontal</button>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Doughnut Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Revenue Distribution</h3>
+                    </div>
+                    <div class="chart-body" style="height: 350px;">
+                        <canvas id="doughnutChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h4><i class="fas fa-info-circle"></i> Revenue Summary</h4>
+                    <div class="summary-item">
+                        <span class="label">Highest Revenue Month</span>
+                        <span class="value highlight">December</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Average Monthly Revenue</span>
+                        <span class="value">₹{{ total_rent_fee|add:total_food_fee }}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Platform Fee Rate</span>
+                        <span class="value">5%</span>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <h4><i class="fas fa-lightbulb"></i> Key Insights</h4>
+                    <div class="summary-item">
+                        <span class="label">Top Revenue Source</span>
+                        <span class="value highlight">Equipment Rentals</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Growth Trend</span>
+                        <span class="value" style="color: #22c55e;">↑ Positive</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Projected Next Month</span>
+                        <span class="value">+15%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="dashboard-footer">
+                <p>© 2025 <a href="#">AgroConnect</a>. Cultivating connections, harvesting success. 🌾</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data passed from Django -->
+    <div id="analytics-data" data-labels='{{ graph_labels|safe }}' data-rent='{{ rent_data|safe }}'
+        data-food='{{ food_data|safe }}' data-total-rent="{{ total_rent_fee }}" data-total-food="{{ total_food_fee }}"
+        style="display: none;">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // ═══════════════════════════════════════════════════════
+            // PARTICLE SYSTEM
+            // ═══════════════════════════════════════════════════════
+            function createParticles() {
+                const container = document.getElementById('particles');
+                const particleCount = 25;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 10 + 's';
+                    particle.style.animationDuration = (8 + Math.random() * 10) + 's';
+
+                    const colors = ['#10b981', '#f59e0b', '#8b5cf6', '#0ea5e9', '#14b8a6'];
+                    particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.boxShadow = `0 0 10px ${particle.style.background}`;
+
+                    container.appendChild(particle);
+                }
+            }
+            createParticles();
+
+            // ═══════════════════════════════════════════════════════
+            // MOBILE SIDEBAR TOGGLE
+            // ═══════════════════════════════════════════════════════
+            const mobileToggle = document.getElementById('mobileToggle');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('open');
+                    overlay.classList.toggle('active');
+                    const icon = mobileToggle.querySelector('i');
+                    icon.classList.toggle('fa-bars');
+                    icon.classList.toggle('fa-times');
+                });
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', () => {
+                    sidebar.classList.remove('open');
+                    overlay.classList.remove('active');
+                    const icon = mobileToggle.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-times');
+                });
+            }
+
+            // ═══════════════════════════════════════════════════════
+            // DATA RETRIEVAL
+            // ═══════════════════════════════════════════════════════
+            const dataEl = document.getElementById('analytics-data');
+            let labels, rentData, foodData;
+
+            try {
+                labels = JSON.parse(dataEl.dataset.labels || '["Jan", "Feb", "Mar", "Apr", "May", "Jun"]');
+                rentData = JSON.parse(dataEl.dataset.rent || '[1200, 1900, 1500, 2500, 2200, 3000]');
+                foodData = JSON.parse(dataEl.dataset.food || '[800, 1200, 1000, 1500, 1400, 2000]');
+            } catch (e) {
+                labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+                rentData = [1200, 1900, 1500, 2500, 2200, 3000];
+                foodData = [800, 1200, 1000, 1500, 1400, 2000];
+            }
+
+            const totalRent = parseInt(dataEl.dataset.totalRent) || rentData.reduce((a, b) => a + b, 0);
+            const totalFood = parseInt(dataEl.dataset.totalFood) || foodData.reduce((a, b) => a + b, 0);
+
+            // ═══════════════════════════════════════════════════════
+            // CHART CONFIGURATION
+            // ═══════════════════════════════════════════════════════
+            const chartColors = {
+                rent: '#f59e0b',
+                rentLight: 'rgba(245, 158, 11, 0.15)',
+                food: '#14b8a6',
+                foodLight: 'rgba(20, 184, 166, 0.15)',
+                gridColor: 'rgba(255, 255, 255, 0.05)',
+                textColor: '#94a3b8',
+            };
+
+            Chart.defaults.color = chartColors.textColor;
+            Chart.defaults.font.family = "'Inter', sans-serif";
+
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: {
+                    duration: 1500,
+                    easing: 'easeOutQuart'
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(26, 35, 50, 0.95)',
+                        titleFont: { family: 'Playfair Display', size: 14, weight: '700' },
+                        bodyFont: { family: 'Inter', size: 13 },
+                        padding: 16,
+                        cornerRadius: 14,
+                        displayColors: true,
+                        boxPadding: 8,
+                        borderColor: 'rgba(255, 255, 255, 0.1)',
+                        borderWidth: 1,
+                        callbacks: {
+                            label: function (context) {
+                                return context.dataset.label + ': ₹' + context.parsed.y.toLocaleString();
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: chartColors.gridColor,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            callback: function (value) { return '₹' + value.toLocaleString(); },
+                            font: { size: 12 },
+                            padding: 10
+                        }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            font: { size: 12, weight: '600' },
+                            color: '#f8fafc',
+                            padding: 10
+                        }
+                    }
+                }
+            };
+
+            // ═══════════════════════════════════════════════════════
+            // LINE CHART
+            // ═══════════════════════════════════════════════════════
+            const ctxLine = document.getElementById('lineChart').getContext('2d');
+
+            const gradRent = ctxLine.createLinearGradient(0, 0, 0, 400);
+            gradRent.addColorStop(0, 'rgba(245, 158, 11, 0.3)');
+            gradRent.addColorStop(1, 'rgba(245, 158, 11, 0.01)');
+
+            const gradFood = ctxLine.createLinearGradient(0, 0, 0, 400);
+            gradFood.addColorStop(0, 'rgba(20, 184, 166, 0.3)');
+            gradFood.addColorStop(1, 'rgba(20, 184, 166, 0.01)');
+
+            new Chart(ctxLine, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Rental Fees',
+                            data: rentData,
+                            borderColor: chartColors.rent,
+                            backgroundColor: gradRent,
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            pointBackgroundColor: '#0f1419',
+                            pointBorderColor: chartColors.rent,
+                            pointBorderWidth: 3,
+                            pointRadius: 6,
+                            pointHoverRadius: 10,
+                            pointHoverBackgroundColor: chartColors.rent,
+                        },
+                        {
+                            label: 'Food Fees',
+                            data: foodData,
+                            borderColor: chartColors.food,
+                            backgroundColor: gradFood,
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            pointBackgroundColor: '#0f1419',
+                            pointBorderColor: chartColors.food,
+                            pointBorderWidth: 3,
+                            pointRadius: 6,
+                            pointHoverRadius: 10,
+                            pointHoverBackgroundColor: chartColors.food,
+                        }
+                    ]
+                },
+                options: {
+                    ...commonOptions,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                }
+            });
+
+            // ═══════════════════════════════════════════════════════
+            // BAR CHART
+            // ═══════════════════════════════════════════════════════
+            const ctxBar = document.getElementById('barChart').getContext('2d');
+
+            let barChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Rental Fees',
+                            data: rentData,
+                            backgroundColor: chartColors.rent,
+                            borderRadius: 10,
+                            borderSkipped: false,
+                        },
+                        {
+                            label: 'Food Fees',
+                            data: foodData,
+                            backgroundColor: chartColors.food,
+                            borderRadius: 10,
+                            borderSkipped: false,
+                        }
+                    ]
+                },
+                options: commonOptions
+            });
+
+            // Chart type switcher
+            document.querySelectorAll('.chart-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.chart-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const type = this.dataset.type;
+                    barChart.destroy();
+
+                    barChart = new Chart(ctxBar, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [
+                                {
+                                    label: 'Rental Fees',
+                                    data: rentData,
+                                    backgroundColor: chartColors.rent,
+                                    borderRadius: 10,
+                                    borderSkipped: false,
+                                },
+                                {
+                                    label: 'Food Fees',
+                                    data: foodData,
+                                    backgroundColor: chartColors.food,
+                                    borderRadius: 10,
+                                    borderSkipped: false,
+                                }
+                            ]
+                        },
+                        options: {
+                            ...commonOptions,
+                            indexAxis: type === 'horizontalBar' ? 'y' : 'x',
+                        }
+                    });
+                });
+            });
+
+            // ═══════════════════════════════════════════════════════
+            // DOUGHNUT CHART
+            // ═══════════════════════════════════════════════════════
+            const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+
+            new Chart(ctxDoughnut, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Equipment Rentals', 'Food Products'],
+                    datasets: [{
+                        data: [totalRent, totalFood],
+                        backgroundColor: [chartColors.rent, chartColors.food],
+                        borderColor: ['rgba(245, 158, 11, 0.3)', 'rgba(20, 184, 166, 0.3)'],
+                        borderWidth: 2,
+                        hoverOffset: 15,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    animation: {
+                        animateRotate: true,
+                        animateScale: true,
+                        duration: 1500,
+                        easing: 'easeOutQuart'
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'rectRounded',
+                                font: {
+                                    size: 13,
+                                    weight: '600'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(26, 35, 50, 0.95)',
+                            titleFont: { family: 'Playfair Display', size: 14, weight: '700' },
+                            bodyFont: { family: 'Inter', size: 13 },
+                            padding: 16,
+                            cornerRadius: 14,
+                            callbacks: {
+                                label: function (context) {
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                    return `₹${context.parsed.toLocaleString()} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // ═══════════════════════════════════════════════════════
+            // COUNT-UP ANIMATION
+            // ═══════════════════════════════════════════════════════
+            function animateValue(element, start, end, duration, prefix = '') {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 4);
+                    const value = Math.floor(eased * (end - start) + start);
+                    element.textContent = prefix + value.toLocaleString();
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            // Animate stat numbers
+            setTimeout(() => {
+                const rentFeeEl = document.getElementById('rentFee');
+                const foodFeeEl = document.getElementById('foodFee');
+                const totalFeeEl = document.getElementById('totalFee');
+
+                if (rentFeeEl) {
+                    const rentValue = parseInt(rentFeeEl.textContent.replace(/[₹,]/g, '')) || totalRent;
+                    rentFeeEl.textContent = '₹0';
+                    animateValue(rentFeeEl, 0, rentValue, 2000, '₹');
+                }
+
+                if (foodFeeEl) {
+                    const foodValue = parseInt(foodFeeEl.textContent.replace(/[₹,]/g, '')) || totalFood;
+                    foodFeeEl.textContent = '₹0';
+                    animateValue(foodFeeEl, 0, foodValue, 2000, '₹');
+                }
+
+                if (totalFeeEl) {
+                    const totalValue = parseInt(totalFeeEl.textContent.replace(/[₹,]/g, '')) || (totalRent + totalFood);
+                    totalFeeEl.textContent = '₹0';
+                    animateValue(totalFeeEl, 0, totalValue, 2000, '₹');
+                }
+            }, 800);
+
+            // ═══════════════════════════════════════════════════════
+            // CARD HOVER EFFECTS
+            // ═══════════════════════════════════════════════════════
+            document.querySelectorAll('.stats-card').forEach(card => {
+                card.addEventListener('mouseenter', function (e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    this.style.setProperty('--mouse-x', `${x}px`);
+                    this.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            console.log('🌱 AgroConnect Analytics Page Loaded');
+        });
+    </script>
+</body>
+
+</html>

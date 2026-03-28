@@ -1,0 +1,41 @@
+# Environment variables - NEVER commit these
+.env
+*.env
+
+# Google Calendar & OAuth credentials
+manager/credentials/*.json
+manager/credentials/token.json
+credentials.json
+token.json
+*.json.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Django
+db.sqlite3
+*.log
+staticfiles/
+media/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

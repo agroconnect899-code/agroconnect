@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Delivery OTP - AgroConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f97316 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Background Decorations */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float-random 20s infinite ease-in-out;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            top: -5%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        .shape3 {
+            width: 150px;
+            height: 150px;
+            bottom: 10%;
+            left: 10%;
+            animation-delay: 4s;
+        }
+
+        .shape4 {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .shape5 {
+            width: 80px;
+            height: 80px;
+            top: 70%;
+            left: 40%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float-random {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 0.5;
+            }
+
+            25% {
+                transform: translate(30px, -30px) rotate(90deg) scale(1.1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translate(-20px, 20px) rotate(180deg) scale(0.9);
+                opacity: 0.5;
+            }
+
+            75% {
+                transform: translate(40px, 10px) rotate(270deg) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: glow-pulse 8s ease-in-out infinite;
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: #667eea;
+            top: -150px;
+            left: -100px;
+        }
+
+        .orb2 {
+            width: 300px;
+            height: 300px;
+            background: #f97316;
+            bottom: -100px;
+            right: -50px;
+            animation-delay: 4s;
+        }
+
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.1);
+            }
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) scale(0);
+            }
+
+            10% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: translateX(100px) scale(0.5);
+            }
+        }
+
+        /* Main Container */
+        .email-wrapper {
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .email-container {
+            background-color: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: cardEntry 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cardEntry {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Header Icon with Animated Border */
+        .header-icon-wrapper {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 25px;
+        }
+
+        .header-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(45deg, #fff, #f97316, #fff, #ec4899);
+            border-radius: 50%;
+            animation: spin-border 3s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes spin-border {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .header-icon {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+            }
+        }
+
+        .truck-icon {
+            font-size: 50px;
+            animation: truck-bounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+        }
+
+        @keyframes truck-bounce {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(8px);
+            }
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
+            text-shadow: 0 3px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 25px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+            animation: badge-pop 0.6s ease-out 0.5s backwards;
+        }
+
+        @keyframes badge-pop {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse-dot 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.3);
+            }
+        }
+
+        /* Decorative Wave */
+        .header-wave {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: #fff;
+            clip-path: ellipse(60% 100% at 50% 100%);
+        }
+
+        /* Content Section */
+        .content {
+            padding: 50px 45px;
+        }
+
+        .greeting {
+            font-size: 1.3rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            font-weight: 700;
+            animation: fadeInUp 0.6s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message {
+            font-size: 1rem;
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease-out 0.3s backwards;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        /* OTP Section */
+        .otp-section {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 35px 0;
+            border: 2px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out 0.4s backwards;
+        }
+
+        .otp-section::before {
+            content: '🔐';
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            font-size: 100px;
+            opacity: 0.05;
+        }
+
+        .otp-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .otp-label::before,
+        .otp-label::after {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea);
+            border-radius: 1px;
+        }
+
+        .otp-label::after {
+            background: linear-gradient(90deg, #667eea, transparent);
+        }
+
+        .otp-box-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .otp-box-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f97316, #ec4899);
+            border-radius: 18px;
+            animation: border-rotate 4s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes border-rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .otp-box {
+            position: relative;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 25px 50px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 15px;
+            display: inline-block;
+            border-radius: 14px;
+            color: #fff;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            font-family: 'Courier New', monospace;
+            z-index: 1;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .otp-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: otp-shine 3s infinite;
+        }
+
+        @keyframes otp-shine {
+            0% {
+                left: -100%;
+            }
+
+            50%,
+            100% {
+                left: 100%;
+            }
+        }
+
+        .otp-validity {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .otp-validity strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .timer-icon {
+            animation: tick 1s ease-in-out infinite;
+        }
+
+        @keyframes tick {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Info Cards */
+        .info-card {
+            border-radius: 16px;
+            padding: 25px;
+            margin: 25px 0;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            animation: fadeInUp 0.6s ease-out backwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .delivery-info {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-left: 5px solid #10b981;
+            animation-delay: 0.5s;
+        }
+
+        .delivery-info:hover {
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+        }
+
+        .info-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+
+        .delivery-info .info-icon {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .info-content h4 {
+            font-size: 1.05rem;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+
+        .delivery-info .info-content h4 {
+            color: #166534;
+        }
+
+        .info-content p {
+            font-size: 0.95rem;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .delivery-info .info-content p {
+            color: #15803d;
+        }
+
+        /* Warning Section */
+        .warning-section {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border-left: 5px solid #ef4444;
+            animation-delay: 0.7s;
+        }
+
+        .warning-section:hover {
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.2);
+        }
+
+        .warning-section .info-icon {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #fff;
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.3);
+            animation: warning-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes warning-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .warning-section .info-content h4 {
+            color: #991b1b;
+        }
+
+        .warning-section .info-content p {
+            color: #b91c1c;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 35px 0;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out 0.6s backwards;
+        }
+
+        .steps-section::before {
+            content: '📦';
+            position: absolute;
+            top: -15px;
+            right: -5px;
+            font-size: 80px;
+            opacity: 0.08;
+        }
+
+        .steps-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .steps-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            animation: stepSlide 0.5s ease-out backwards;
+        }
+
+        .step-item:nth-child(1) {
+            animation-delay: 0.7s;
+        }
+
+        .step-item:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        .step-item:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+
+        .step-item:nth-child(4) {
+            animation-delay: 1s;
+        }
+
+        @keyframes stepSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .step-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-right: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .step-text {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.7;
+            padding-top: 5px;
+        }
+
+        /* CTA Button */
+        .cta-section {
+            text-align: center;
+            margin: 40px 0 25px;
+            animation: fadeInUp 0.6s ease-out 0.8s backwards;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 18px 45px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 10px 35px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 45px rgba(102, 126, 234, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-icon {
+            font-size: 1.2rem;
+            animation: location-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes location-pulse {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        /* Divider */
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e2e8f0, #667eea, #e2e8f0, transparent);
+            margin: 35px 0;
+            border-radius: 1px;
+        }
+
+        /* Support Text */
+        .support-text {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.7;
+            animation: fadeInUp 0.6s ease-out 0.9s backwards;
+        }
+
+        .support-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .support-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .support-link:hover::after {
+            width: 100%;
+        }
+
+        /* Footer Section */
+        .footer {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 40px;
+            text-align: center;
+            border-top: 2px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f97316);
+        }
+
+        .footer-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-logo-icon {
+            font-size: 2rem;
+            -webkit-text-fill-color: initial;
+            animation: leaf-sway 3s ease-in-out infinite;
+        }
+
+        @keyframes leaf-sway {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(5deg);
+            }
+
+            75% {
+                transform: rotate(-5deg);
+            }
+        }
+
+        .footer-tagline {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) rotate(5deg);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer-links {
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px 25px;
+        }
+
+        .footer-link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #764ba2;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+            line-height: 1.8;
+        }
+
+        .copyright strong {
+            color: #64748b;
+        }
+
+        /* Emoji Bounce */
+        .emoji-bounce {
+            display: inline-block;
+            animation: emoji-wave 2s ease-in-out infinite;
+        }
+
+        @keyframes emoji-wave {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(15deg);
+            }
+
+            75% {
+                transform: rotate(-15deg);
+            }
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 25px 0;
+            animation: fadeInUp 0.6s ease-out 0.55s backwards;
+        }
+
+        .order-summary:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 25px rgba(102, 126, 234, 0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #e2e8f0;
+            margin-bottom: 15px;
+        }
+
+        .order-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        .order-id {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        /* Confetti Animation (Optional Celebration) */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti-fall 5s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media only screen and (max-width: 650px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .header {
+                padding: 40px 25px;
+            }
+
+            .header h1 {
+                font-size: 1.6rem;
+            }
+
+            .header-icon-wrapper {
+                width: 90px;
+                height: 90px;
+            }
+
+            .truck-icon {
+                font-size: 40px;
+            }
+
+            .content {
+                padding: 35px 25px;
+            }
+
+            .otp-section {
+                padding: 30px 20px;
+            }
+
+            .otp-box {
+                font-size: 1.8rem;
+                letter-spacing: 10px;
+                padding: 20px 30px;
+            }
+
+            .cta-button {
+                padding: 16px 35px;
+                font-size: 0.9rem;
+            }
+
+            .info-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .info-icon {
+                margin: 0 auto;
+            }
+
+            .step-item {
+                padding: 12px;
+            }
+
+            .steps-section {
+                padding: 25px 20px;
+            }
+
+            .footer {
+                padding: 30px 20px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .social-links {
+                gap: 10px;
+            }
+
+            .social-link {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .bg-decoration {
+                display: none;
+            }
+
+            .email-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Decorations -->
+    <div class="bg-decoration">
+        <!-- Glowing Orbs -->
+        <div class="glow-orb orb1"></div>
+        <div class="glow-orb orb2"></div>
+
+        <!-- Floating Shapes -->
+        <div class="floating-shape shape1"></div>
+        <div class="floating-shape shape2"></div>
+        <div class="floating-shape shape3"></div>
+        <div class="floating-shape shape4"></div>
+        <div class="floating-shape shape5"></div>
+    </div>
+
+    <div class="email-wrapper">
+        <div class="email-container">
+            <!-- Header Section -->
+            <div class="header">
+                <div class="header-icon-wrapper">
+                    <div class="header-icon">
+                        <span class="truck-icon">🚚</span>
+                    </div>
+                </div>
+                <h1>Your Order is On The Way!</h1>
+                <p class="header-subtitle">Exciting news - your delivery is almost there</p>
+                <span class="status-badge">
+                    <span class="status-dot"></span>
+                    Out for Delivery
+                </span>
+                <div class="header-wave"></div>
+            </div>
+
+            <!-- Content Section -->
+            <div class="content">
+                <p class="greeting">Hello {{ buyer_name|default:"there" }}! <span class="emoji-bounce">👋</span></p>
+
+                <p class="message">
+                    Great news! Your order has been dispatched and is now <span class="highlight">out for
+                        delivery</span>.
+                    Our delivery partner is on the way to your location. Please keep the following OTP ready to confirm
+                    receipt of your items.
+                </p>
+
+                <!-- OTP Section -->
+                <div class="otp-section">
+                    <p class="otp-label">Your Delivery OTP</p>
+                    <div class="otp-box-wrapper">
+                        <div class="otp-box">{{ otp }}</div>
+                    </div>
+                    <p class="otp-validity">
+                        <span class="timer-icon">⏱️</span>
+                        Valid for <strong>{{ expiry_time }} minutes</strong> from dispatch
+                    </p>
+                </div>
+
+                <!-- Delivery Info -->
+                <div class="info-card delivery-info">
+                    <div class="info-icon">✓</div>
+                    <div class="info-content">
+                        <h4>What happens next?</h4>
+                        <p>
+                            When our delivery agent arrives, they will ask for this OTP.
+                            Share it <strong>only after</strong> you have physically received and verified your order
+                            items.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Steps Section -->
+                <div class="steps-section">
+                    <p class="steps-title">
+                        <span>📦</span>
+                        How to Receive Your Order
+                    </p>
+                    <ul class="steps-list">
+                        <li class="step-item">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Wait for our delivery agent to arrive at your location</span>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">2</span>
+                            <span class="step-text">Check and verify all your order items carefully</span>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">3</span>
+                            <span class="step-text">Share the OTP with the agent to confirm successful delivery</span>
+                        </li>
+                        <li class="step-item">
+                            <span class="step-number">4</span>
+                            <span class="step-text">Enjoy your fresh products from AgroConnect! 🎉</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Warning Section -->
+                <div class="info-card warning-section">
+                    <div class="info-icon">⚠️</div>
+                    <div class="info-content">
+                        <h4>Important Safety Notice</h4>
+                        <p>
+                            <strong>Never share this OTP</strong> until you have physically received your order.
+                            Our delivery agents will <strong>never</strong> ask for OTP over phone calls or messages
+                            before delivery.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="cta-section">
+                    <a href="#" class="cta-button">
+                        <span class="cta-icon">📍</span>
+                        Track Your Delivery
+                    </a>
+                </div>
+
+                <div class="divider"></div>
+
+                <p class="support-text">
+                    Need help? Our support team is here for you 24/7.<br>
+                    <a href="mailto:support@agroconnect.com" class="support-link">Contact Support</a>
+                </p>
+            </div>
+
+            <!-- Footer Section -->
+            <div class="footer">
+                <div class="footer-logo">
+                    <span class="footer-logo-icon">🌾</span>
+                    AgroConnect
+                </div>
+
+                <p class="footer-tagline">
+                    Connecting farmers to customers,<br>delivering freshness to your doorstep.
+                </p>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Facebook">f</a>
+                    <a href="#" class="social-link" title="Twitter">𝕏</a>
+                    <a href="#" class="social-link" title="Instagram">📷</a>
+                    <a href="#" class="social-link" title="LinkedIn">in</a>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Help Center</a>
+                    <a href="#" class="footer-link">Contact Us</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                </div>
+
+                <p class="copyright">
+                    &copy; {% now "Y" %} <strong>AgroConnect</strong>. All rights reserved.<br>
+                    This is an automated message. Please do not reply directly to this email.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const bgDecoration = document.querySelector('.bg-decoration');
+            if (!bgDecoration) return;
+
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 6 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = Math.random() * 15 + 10 + 's';
+                bgDecoration.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Optional: Create celebration confetti
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f97316', '#10b981', '#ec4899'];
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 100);
+            }
+        }
+
+        // Trigger confetti after page loads
+        window.addEventListener('load', () => {
+            setTimeout(createConfetti, 1000);
+        });
+    </script>
+</body>
+
+</html>

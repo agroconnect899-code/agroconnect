@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Agent Dashboard - AgroConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #64ffda;
+            --accent-orange: #f97316;
+            --bg-color: #f0f4f8;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --success: #10b981;
+            --success-dark: #059669;
+            --warning: #f59e0b;
+            --warning-dark: #d97706;
+            --info: #3b82f6;
+            --danger: #ef4444;
+            --navy-dark: #0a192f;
+            --navy-primary: #112240;
+            --border-color: #e2e8f0;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            --gradient-3: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-4: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f97316 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating Shapes */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 85%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 30%;
+            left: 90%;
+            animation-delay: 4s;
+        }
+
+        .shape:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 80%;
+            left: 10%;
+            animation-delay: 6s;
+        }
+
+        .shape:nth-child(5) {
+            width: 60px;
+            height: 60px;
+            top: 50%;
+            left: 50%;
+            animation-delay: 8s;
+        }
+
+        .shape:nth-child(6) {
+            width: 90px;
+            height: 90px;
+            top: 15%;
+            left: 70%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.5;
+            }
+
+            25% {
+                transform: translateY(-20px) rotate(90deg) scale(1.1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translateY(-40px) rotate(180deg) scale(1);
+                opacity: 0.5;
+            }
+
+            75% {
+                transform: translateY(-20px) rotate(270deg) scale(0.9);
+                opacity: 0.7;
+            }
+        }
+
+        /* Main Content Wrapper */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Styles */
+        .agent-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .agent-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: truck-drive 3s infinite ease-in-out;
+        }
+
+        @keyframes truck-drive {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+        }
+
+        .brand h4 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links a.active {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* Main Container */
+        .main-container {
+            padding: 30px 0 50px;
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: var(--white);
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-card-inner {
+            background: var(--gradient-1);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-card-inner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .welcome-card-inner::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-text h2 {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .welcome-text h2 .wave {
+            animation: wave 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(20deg);
+            }
+
+            75% {
+                transform: rotate(-20deg);
+            }
+        }
+
+        .welcome-text p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .status-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .status-badge:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .status-badge.clickable {
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .status-badge i.pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Stats Cards */
+        .stats-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .stat-card .stat-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 1.2rem;
+            color: var(--white);
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Profile Image */
+        .profile-section {
+            text-align: center;
+        }
+
+        .profile-image-wrapper {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .profile-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            background: linear-gradient(45deg, var(--accent), var(--accent-orange), var(--primary));
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .profile-image-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-initial {
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), transparent);
+            border-radius: 3px;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .section-header h4 {
+            margin: 0;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1.4rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-header .task-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--white);
+            margin-left: auto;
+        }
+
+        /* Task Cards */
+        .task-card {
+            background: var(--white);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .task-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .task-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .task-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .task-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .task-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .task-card-header {
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .task-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: skewX(-20deg);
+        }
+
+        .task-card-header.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .task-card-header.picked-up {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .task-card-header.pending {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+        }
+
+        .task-card-header .task-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .task-card-header .task-title i {
+            font-size: 1.3rem;
+        }
+
+        .task-badge {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .task-card-body {
+            padding: 25px;
+            background: var(--white);
+        }
+
+        .task-info-grid {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .task-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .task-info-item:hover {
+            background: #f1f5f9;
+            transform: translateX(5px);
+        }
+
+        .task-info-item .info-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .task-info-item .info-icon.pickup {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: var(--white);
+        }
+
+        .task-info-item .info-icon.delivery {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: var(--white);
+        }
+
+        .task-info-item .info-content {
+            flex: 1;
+        }
+
+        .task-info-item .info-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .task-info-item .info-value {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Alert Custom */
+        .alert-custom {
+            border-radius: 14px;
+            border: none;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-custom .alert-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .alert-custom .alert-content {
+            flex: 1;
+        }
+
+        .alert-custom .alert-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .alert-custom .alert-text {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .alert-warning-custom {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+        }
+
+        .alert-warning-custom .alert-icon {
+            background: #f59e0b;
+            color: var(--white);
+        }
+
+        .alert-info-custom {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e3a8a;
+        }
+
+        .alert-info-custom .alert-icon {
+            background: #3b82f6;
+            color: var(--white);
+        }
+
+        /* OTP Form */
+        .otp-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--border-color);
+        }
+
+        .otp-form {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .otp-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .otp-input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .otp-input-wrapper input {
+            width: 100%;
+            padding: 16px 20px 16px 48px;
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .otp-input-wrapper input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .otp-input-wrapper input::placeholder {
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            border: none;
+            border-radius: 14px;
+            padding: 16px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-custom:hover::before {
+            left: 100%;
+        }
+
+        .btn-success-custom {
+            background: var(--gradient-3);
+            color: var(--white);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-primary-custom {
+            background: var(--gradient-1);
+            color: var(--white);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-warning-custom {
+            background: var(--gradient-2);
+            color: var(--white);
+            box-shadow: 0 5px 20px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn-warning-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-custom.w-100 {
+            width: 100%;
+        }
+
+        .btn-custom:active {
+            transform: translateY(-1px);
+        }
+
+        /* Loading State */
+        .btn-custom.loading {
+            pointer-events: none;
+            position: relative;
+        }
+
+        .btn-custom.loading .btn-text {
+            visibility: hidden;
+        }
+
+        .btn-custom.loading::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            top: 50%;
+            left: 50%;
+            margin-left: -11px;
+            margin-top: -11px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Completed Section */
+        .completed-section {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out 0.3s;
+            animation-fill-mode: both;
+        }
+
+        .completed-header {
+            padding: 25px;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .completed-header .header-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-3);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .completed-header h4 {
+            margin: 0;
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        .completed-header .count {
+            margin-left: auto;
+            background: var(--gradient-3);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .completed-list {
+            max-height: 550px;
+            overflow-y: auto;
+        }
+
+        .completed-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .completed-list::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .completed-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .completed-item {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .completed-item:hover {
+            background: #f8fafc;
+            padding-left: 30px;
+        }
+
+        .completed-item:last-child {
+            border-bottom: none;
+        }
+
+        .completed-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--success);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .completed-info {
+            flex: 1;
+        }
+
+        .completed-info h6 {
+            margin: 0 0 5px 0;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .completed-time {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .completed-badge {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: var(--success);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+        }
+
+        .empty-state .empty-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .empty-state .empty-icon i {
+            font-size: 2.5rem;
+            color: var(--text-light);
+        }
+
+        .empty-state h5 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Alert Messages */
+        .alert {
+            border-radius: 16px;
+            border: none;
+            padding: 18px 24px;
+            margin-bottom: 25px;
+            animation: slideDown 0.4s ease-out;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .alert i {
+            font-size: 1.3rem;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+            border-left: 4px solid var(--success);
+        }
+
+        .alert-danger,
+        .alert-error {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+            border-left: 4px solid var(--info);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .profile-section {
+                margin-top: 30px;
+            }
+
+            .stats-row {
+                flex-wrap: wrap;
+            }
+
+            .stat-card {
+                min-width: calc(50% - 10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .welcome-card-inner {
+                padding: 25px;
+            }
+
+            .welcome-text h2 {
+                font-size: 1.5rem;
+            }
+
+            .profile-image-wrapper {
+                width: 90px;
+                height: 90px;
+            }
+
+            .otp-form {
+                flex-direction: column;
+            }
+
+            .nav-links a {
+                padding: 8px 12px;
+            }
+
+            .nav-links a span {
+                display: none;
+            }
+
+            .section-header h4 {
+                font-size: 1.2rem;
+            }
+
+            .task-card-body {
+                padding: 20px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card .stat-value {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-container {
+                padding: 20px 0;
+            }
+
+            .stats-row {
+                gap: 10px;
+            }
+
+            .stat-card {
+                min-width: calc(50% - 5px);
+            }
+
+            .brand h4 {
+                font-size: 1.1rem;
+            }
+
+            .brand span {
+                display: none;
+            }
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast-custom {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 300px;
+            animation: slideInRight 0.5s ease-out;
+            margin-bottom: 10px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Quick Actions Floating Button */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            box-shadow: 0 5px 30px rgba(102, 126, 234, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="main-wrapper">
+        {% if request.session.agent_id %}
+        <!-- Header Navigation -->
+        <nav class="agent-header">
+            <div class="container">
+                <a href="{% url 'agent_dashboard' %}" class="brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h4>AgroDelivery</h4>
+                        <span>Agent Portal</span>
+                    </div>
+                </a>
+                <div class="nav-links">
+                    <a href="{% url 'agent_dashboard' %}" class="active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="{% url 'agent_profile_update' %}">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="{% url 'agent_logout' %}">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        {% endif %}
+
+        <div class="container main-container">
+            <!-- Alert Messages -->
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                <i
+                    class="fas {% if message.tags == 'success' %}fa-check-circle{% elif message.tags == 'error' or message.tags == 'danger' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+                <div>
+                    <strong>{{ message }}</strong>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+                <div class="welcome-card-inner">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <div class="welcome-content">
+                                <div class="welcome-text">
+                                    <h2>
+                                        <span class="wave">👋</span>
+                                        Welcome back, {{ agent.name }}!
+                                    </h2>
+                                    <p>Ready to deliver excellence today? Your dashboard awaits!</p>
+                                </div>
+
+                                <div class="status-badges">
+                                    <div class="status-badge">
+                                        {% if agent.is_available %}
+                                        <i class="fas fa-circle pulse" style="color: #10b981; font-size: 10px;"></i>
+                                        <span>Available for Deliveries</span>
+                                        {% else %}
+                                        <i class="fas fa-circle pulse" style="color: #ef4444; font-size: 10px;"></i>
+                                        <span>Currently Unavailable</span>
+                                        {% endif %}
+                                    </div>
+                                    <a href="{% url 'agent_profile_update' %}" class="status-badge clickable">
+                                        <i class="fas fa-pen-to-square"></i>
+                                        <span>Edit Profile</span>
+                                    </a>
+                                </div>
+
+                                <div class="stats-row">
+                                    <div class="stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <div class="stat-value">{{ pending_tasks|length }}</div>
+                                        <div class="stat-label">Pending</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="stat-value">{{ active_tasks|length }}</div>
+                                        <div class="stat-label">In Transit</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-box-open"></i>
+                                        </div>
+                                        <div class="stat-value">{{ picked_up_tasks|length }}</div>
+                                        <div class="stat-label">Picked Up</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-check-double"></i>
+                                        </div>
+                                        <div class="stat-value">{{ completed_tasks|length }}</div>
+                                        <div class="stat-label">Completed</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="profile-section">
+                                <div class="profile-image-wrapper">
+                                    {% if agent.profile_image %}
+                                    <img src="{{ agent.profile_image.url }}" alt="{{ agent.name }}">
+                                    {% else %}
+                                    <div class="profile-initial">
+                                        {{ agent.name|slice:":1"|upper }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <!-- Active/Assigned Tasks Column -->
+                <div class="col-lg-8 mb-4">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h4>Current Assignments</h4>
+                        <span class="task-count">{{ total_active_tasks }} Active</span>
+                    </div>
+
+                    <!-- Out for Delivery Tasks -->
+                    {% for task in active_tasks %}
+                    <div class="task-card">
+                        <div class="task-card-header active">
+                            <span class="task-title">
+                                <i class="fas fa-truck-moving"></i>
+                                {% if task.equipment_request %}
+                                {{ task.equipment_request.equipment.name }} (Rent)
+                                {% elif task.food_payment %}
+                                {{ task.food_payment.food_product.product_name }} ({{ task.food_payment.quantity }}kg)
+                                {% else %}
+                                Task #{{ task.id }}
+                                {% endif %}
+                            </span>
+                            <span class="task-badge">
+                                <i class="fas fa-shipping-fast"></i>
+                                Out for Delivery
+                            </span>
+                        </div>
+                        <div class="task-card-body">
+                            <div class="task-info-grid">
+                                <div class="task-info-item">
+                                    <div class="info-icon pickup">
+                                        <i class="fas fa-store"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <div class="info-label">Pickup Location</div>
+                                        <div class="info-value">{{ task.pickup_address }}</div>
+                                    </div>
+                                </div>
+                                <div class="task-info-item">
+                                    <div class="info-icon delivery">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <div class="info-label">Delivery Address</div>
+                                        <div class="info-value">{{ task.delivery_address }}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert-custom alert-warning-custom">
+                                <div class="alert-icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <div class="alert-content">
+                                    <div class="alert-title">OTP Verification Required</div>
+                                    <div class="alert-text">An OTP has been sent to the buyer. Ask for the 6-digit code
+                                        upon delivery.</div>
+                                </div>
+                            </div>
+
+                            <div class="otp-section">
+                                <form action="{% url 'agent_update_status' task.id %}" method="post" class="otp-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="status" value="delivered">
+                                    <div class="otp-input-wrapper">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="text" name="otp" placeholder="Enter OTP" pattern="\d{6}"
+                                            maxlength="6" required autocomplete="off">
+                                    </div>
+                                    <button type="submit" class="btn-custom btn-success-custom">
+                                        <span class="btn-text">
+                                            <i class="fas fa-check-circle"></i>
+                                            Verify & Complete
+                                        </span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Picked Up Tasks -->
+                    {% for task in picked_up_tasks %}
+                    <div class="task-card">
+                        <div class="task-card-header picked-up">
+                            <span class="task-title">
+                                <i class="fas fa-box-open"></i>
+                                {% if task.equipment_request %}
+                                {{ task.equipment_request.equipment.name }} (Rent)
+                                {% elif task.food_payment %}
+                                {{ task.food_payment.food_product.product_name }} ({{ task.food_payment.quantity }}kg)
+                                {% else %}
+                                Task #{{ task.id }}
+                                {% endif %}
+                            </span>
+                            <span class="task-badge">
+                                <i class="fas fa-check"></i>
+                                Picked Up
+                            </span>
+                        </div>
+                        <div class="task-card-body">
+                            <div class="task-info-grid">
+                                <div class="task-info-item">
+                                    <div class="info-icon pickup">
+                                        <i class="fas fa-store"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <div class="info-label">Pickup Location</div>
+                                        <div class="info-value">{{ task.pickup_address }}</div>
+                                    </div>
+                                </div>
+                                <div class="task-info-item">
+                                    <div class="info-icon delivery">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <div class="info-label">Delivery Address</div>
+                                        <div class="info-value">{{ task.delivery_address }}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert-custom alert-info-custom">
+                                <div class="alert-icon">
+                                    <i class="fas fa-info"></i>
+                                </div>
+                                <div class="alert-content">
+                                    <div class="alert-title">Ready to Deliver</div>
+                                    <div class="alert-text">Items picked up successfully. Start delivery to send OTP to
+                                        the buyer.</div>
+                                </div>
+                            </div>
+
+                            <form action="{% url 'agent_update_status' task.id %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="status" value="out_for_delivery">
+                                <button type="submit" class="btn-custom btn-primary-custom w-100">
+                                    <span class="btn-text">
+                                        <i class="fas fa-route"></i>
+                                        Start Delivery & Send OTP
+                                    </span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Pending/Assigned Tasks -->
+                    {% for task in pending_tasks %}
+                    <div class="task-card">
+                        <div class="task-card-header pending">
+                            <span class="task-title">
+                                <i class="fas fa-clipboard-list"></i>
+                                {% if task.equipment_request %}
+                                {{ task.equipment_request.equipment.name }} (Rent)
+                                {% elif task.food_payment %}
+                                {{ task.food_payment.food_product.product_name }} ({{ task.food_payment.quantity }}kg)
+                                {% else %}
+                                Task #{{ task.id }}
+                                {% endif %}
+                            </span>
+                            <span class="task-badge">
+                                <i class="fas fa-clock"></i>
+                                New Assignment
+                            </span>
+                        </div>
+                        <div class="task-card-body">
+                            <div class="task-info-grid">
+                                <div class="task-info-item">
+                                    <div class="info-icon pickup">
+                                        <i class="fas fa-store"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <div class="info-label">Pickup Location</div>
+                                        <div class="info-value">{{ task.pickup_address }}</div>
+                                    </div>
+                                </div>
+                                <div class="task-info-item">
+                                    <div class="info-icon delivery">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <div class="info-label">Delivery Address</div>
+                                        <div class="info-value">{{ task.delivery_address }}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form action="{% url 'agent_update_status' task.id %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="status" value="picked_up">
+                                <button type="submit" class="btn-custom btn-warning-custom w-100">
+                                    <span class="btn-text">
+                                        <i class="fas fa-hand-holding-box"></i>
+                                        Confirm Pickup
+                                    </span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    {% empty %}
+                    {% if not active_tasks and not picked_up_tasks %}
+                    <div class="task-card">
+                        <div class="task-card-body">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="fas fa-party-horn"></i>
+                                </div>
+                                <h5>All Caught Up! 🎉</h5>
+                                <p>No tasks currently assigned to you. Take a break or check back later for new
+                                    deliveries!</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+
+                <!-- Completed Tasks Column -->
+                <div class="col-lg-4">
+                    <div class="completed-section">
+                        <div class="completed-header">
+                            <div class="header-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h4>Recent Completions</h4>
+                            <span class="count">{{ completed_tasks|length }}</span>
+                        </div>
+
+                        <div class="completed-list">
+                            {% for task in completed_tasks %}
+                            <div class="completed-item">
+                                <div class="completed-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="completed-info">
+                                    <h6>
+                                        {% if task.equipment_request %}
+                                        {{ task.equipment_request.equipment.name }}
+                                        {% elif task.food_payment %}
+                                        {{ task.food_payment.food_product.product_name }}
+                                        {% else %}
+                                        Task #{{ task.id }}
+                                        {% endif %}
+                                    </h6>
+                                    <div class="completed-time">
+                                        <i class="fas fa-clock"></i>
+                                        {{ task.delivered_at|date:"M d, Y - H:i" }}
+                                    </div>
+                                </div>
+                                <span class="completed-badge">Delivered</span>
+                            </div>
+                            {% empty %}
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="fas fa-inbox"></i>
+                                </div>
+                                <h5>No Completions Yet</h5>
+                                <p>Your completed deliveries will appear here</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions FAB -->
+    <div class="fab-container">
+        <button class="fab" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to Top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form submit loading state
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function (e) {
+                const btn = this.querySelector('button[type="submit"]');
+                if (btn) {
+                    btn.classList.add('loading');
+                    btn.disabled = true;
+                }
+            });
+        });
+
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+
+        // OTP input validation - only numbers
+        document.querySelectorAll('input[name="otp"]').forEach(input => {
+            input.addEventListener('input', function (e) {
+                this.value = this.value.replace(/[^0-9]/g, '');
+
+                // Auto-submit when 6 digits entered (optional)
+                if (this.value.length === 6) {
+                    this.style.borderColor = '#10b981';
+                    this.style.boxShadow = '0 0 0 4px rgba(16, 185, 129, 0.1)';
+                }
+            });
+
+            input.addEventListener('keypress', function (e) {
+                if (!/[0-9]/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Add entrance animations to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.task-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.5s ease-out';
+            observer.observe(card);
+        });
+
+        // Trigger animations after page load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.task-card').forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+
+        // Show/hide FAB based on scroll
+        const fab = document.querySelector('.fab');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                fab.style.opacity = '1';
+                fab.style.transform = 'scale(1)';
+            } else {
+                fab.style.opacity = '0';
+                fab.style.transform = 'scale(0)';
+            }
+        });
+
+        // Initial FAB state
+        fab.style.opacity = '0';
+        fab.style.transform = 'scale(0)';
+        fab.style.transition = 'all 0.3s ease';
+
+        // Add hover effect to stat cards
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Confetti effect for completed tasks (optional fun feature)
+        const completedCount = {{ completed_tasks| length }};
+        if (completedCount > 0) {
+            console.log(`🎉 Great job! You've completed ${completedCount} deliveries!`);
+        }
+    </script>
+</body>
+
+</html>

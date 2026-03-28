@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login OTP - AgroConnect</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8faf7 0%, #e8f5e9 100%);
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            width: 100% !important;
+            min-height: 100vh;
+        }
+
+        .email-wrapper {
+            background: linear-gradient(135deg, #f8faf7 0%, #e8f5e9 100%);
+            padding: 40px 20px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .email-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(255, 152, 0, 0.12),
+                0 8px 24px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 152, 0, 0.15);
+            max-width: 560px;
+            margin: 0 auto;
+            text-align: left;
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Animated gradient border */
+        .email-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #FF9800, #FFC107, #FF9800);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Decorative elements */
+        .email-container::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 152, 0, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #FF9800, #FFC107);
+            border-radius: 50%;
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 24px rgba(255, 152, 0, 0.35),
+                0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            line-height: 90px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        /* Pulsing animation for logo */
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(135deg, #FF9800, #FFC107);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse 2s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.1;
+            }
+        }
+
+        .tractor-emoji {
+            font-size: 48px;
+            line-height: 90px;
+            vertical-align: middle;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FF9800, #FFC107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 10px 0 0 0;
+            letter-spacing: 1.5px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: #999;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        h2 {
+            color: #FF9800;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FF9800, transparent);
+            border-radius: 2px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .greeting {
+            font-size: 17px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .otp-section {
+            text-align: center;
+            margin: 35px 0;
+            position: relative;
+        }
+
+        .otp-label {
+            font-size: 14px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .otp-display {
+            font-size: 42px;
+            font-weight: 700;
+            color: #FF9800;
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.08), rgba(255, 193, 7, 0.08));
+            border: 2px dashed rgba(255, 152, 0, 0.3);
+            border-radius: 16px;
+            padding: 25px 35px;
+            margin: 15px auto;
+            display: inline-block;
+            letter-spacing: 8px;
+            text-align: center;
+            max-width: 100%;
+            word-break: break-all;
+            box-shadow: 0 4px 16px rgba(255, 152, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .otp-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .timer-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 152, 0, 0.05);
+            padding: 10px 18px;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #FF9800;
+            border: 1px solid rgba(255, 152, 0, 0.15);
+        }
+
+        .timer-icon {
+            font-size: 18px;
+        }
+
+        strong {
+            color: #FF9800;
+            font-weight: 600;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 4px solid #FF9800;
+            padding: 18px 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #e65100;
+            box-shadow: 0 2px 8px rgba(255, 152, 0, 0.1);
+        }
+
+        .warning-box::before {
+            content: '⚠️ ';
+            margin-right: 8px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 4px solid #2196F3;
+            padding: 18px 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #0d47a1;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.1);
+        }
+
+        .info-box::before {
+            content: 'ℹ️ ';
+            margin-right: 8px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 152, 0, 0.2), transparent);
+            margin: 30px 0;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: #999;
+            margin-top: 35px;
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 152, 0, 0.1);
+        }
+
+        .team-signature {
+            font-weight: 600;
+            color: #FF9800;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .support-links {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+        }
+
+        .support-link {
+            display: inline-block;
+            color: #FF9800;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            border-radius: 25px;
+            margin: 5px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .support-link:hover {
+            background: #FF9800;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+        }
+
+        .social-icons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background: linear-gradient(135deg, #FF9800, #FFC107);
+            color: white;
+            border-radius: 50%;
+            margin: 0 5px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+        }
+
+        /* Responsive adjustments */
+        @media only screen and (max-width: 600px) {
+            .email-wrapper {
+                padding: 20px 10px;
+            }
+
+            .email-container {
+                padding: 35px 25px;
+                margin: 0;
+                border-radius: 20px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            .otp-display {
+                font-size: 34px;
+                padding: 20px 25px;
+                letter-spacing: 6px;
+            }
+
+            p {
+                font-size: 15px;
+            }
+
+            .logo-icon {
+                width: 75px;
+                height: 75px;
+                line-height: 75px;
+            }
+
+            .tractor-emoji {
+                font-size: 40px;
+                line-height: 75px;
+            }
+
+            .brand-name {
+                font-size: 24px;
+            }
+
+            .support-link {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .warning-box,
+            .info-box {
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            }
+
+            .email-wrapper {
+                background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            }
+
+            .email-container {
+                background: rgba(40, 40, 40, 0.98);
+                border-color: rgba(255, 152, 0, 0.3);
+            }
+
+            p {
+                color: #ccc;
+            }
+
+            .greeting {
+                color: #fff;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <!-- Logo Section -->
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <span class="tractor-emoji">🚜</span>
+                </div>
+                <div class="brand-name">AgroConnect</div>
+                <div class="tagline">Connecting Farmers, Growing Together</div>
+            </div>
+
+            <!-- Header -->
+            <h2>🔐 Login Verification</h2>
+
+            <!-- Greeting -->
+            <p class="greeting">Dear Valued User,</p>
+
+            <!-- Main Content -->
+            <p>We received a request to log in to your <strong>AgroConnect</strong> account. To proceed securely, please
+                use the One-Time Password (OTP) below:</p>
+
+            <!-- OTP Section -->
+            <div class="otp-section">
+                <div class="otp-label">Your Verification Code</div>
+                <div class="otp-display">{{ otp }}</div>
+                <div class="timer-info">
+                    <span class="timer-icon">⏱️</span>
+                    <span>Valid for <strong>5 minutes</strong></span>
+                </div>
+            </div>
+
+            <!-- Warning Box -->
+            <div class="warning-box">
+                <strong>Security Notice:</strong> Never share this OTP with anyone, including AgroConnect staff. We will
+                never ask for your OTP via phone or email.
+            </div>
+
+            <!-- Info Box -->
+            <div class="info-box">
+                If you did not request this login, please secure your account immediately by changing your password or
+                contact our support team.
+            </div>
+
+            <!-- Divider -->
+            <div class="divider"></div>
+
+            <!-- Closing -->
+            <p>Thank you for being part of the AgroConnect community. We're committed to providing you with a secure and
+                seamless experience.</p>
+
+            <p>Happy Farming! 🌾</p>
+
+            <!-- Support Links -->
+            <div class="support-links">
+                <a href="#" class="support-link">📞 Contact Support</a>
+                <a href="#" class="support-link">❓ Help Center</a>
+            </div>
+
+            <!-- Social Media Icons -->
+            <div class="social-icons">
+                <a href="#" class="social-icon">f</a>
+                <a href="#" class="social-icon">t</a>
+                <a href="#" class="social-icon">in</a>
+                <a href="#" class="social-icon">✉</a>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-text">
+                <p>This is an automated message, please do not reply to this email.</p>
+                <p class="team-signature">With warm regards,<br><strong>The AgroConnect Team</strong></p>
+                <p style="font-size: 12px; margin-top: 15px; color: #bbb;">
+                    © 2024 AgroConnect. All rights reserved.<br>
+                    📍 Address Line, City, Country | 📧 support@agroconnect.com
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

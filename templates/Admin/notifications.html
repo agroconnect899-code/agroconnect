@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - AgroConnect Admin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f1419;
+            --bg-secondary: #1a2332;
+            --bg-tertiary: #243044;
+            --bg-card: rgba(26, 35, 50, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+
+            --accent-emerald: #10b981;
+            --accent-emerald-light: #34d399;
+            --accent-emerald-dark: #059669;
+            --accent-gold: #f59e0b;
+            --accent-gold-light: #fbbf24;
+            --accent-rose: #f43f5e;
+            --accent-violet: #8b5cf6;
+            --accent-sky: #0ea5e9;
+            --accent-cyan: #06b6d4;
+            --accent-orange: #f97316;
+            --accent-pink: #ec4899;
+
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(16, 185, 129, 0.3);
+
+            --gradient-emerald: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+            --gradient-gold: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --gradient-rose: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+            --gradient-violet: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            --gradient-sky: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            --gradient-pink: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            --gradient-mesh: radial-gradient(at 40% 20%, hsla(160, 84%, 39%, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(189, 100%, 56%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(355, 100%, 93%, 0.05) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, hsla(340, 100%, 76%, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(269, 100%, 77%, 0.1) 0px, transparent 50%);
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.15);
+            --shadow-glow-pink: 0 0 40px rgba(236, 72, 153, 0.15);
+
+            --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            border: 2px solid var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-emerald);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           ANIMATED BACKGROUND
+        ═══════════════════════════════════════════════════════ */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-mesh);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+
+        @keyframes meshMove {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(-20px, 20px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(20px, -10px) scale(0.98);
+            }
+
+            75% {
+                transform: translate(-10px, -20px) scale(1.02);
+            }
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-pink) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-violet) 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--accent-emerald) 0%, transparent 70%);
+            top: 50%;
+            left: 40%;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(50px, -50px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(-30px, 30px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(40px, 60px) rotate(270deg);
+            }
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 30s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 10s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1);
+            }
+        }
+
+        /* Progress Bar */
+        .progress-bar-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    var(--accent-pink),
+                    var(--accent-violet),
+                    var(--accent-emerald),
+                    var(--accent-gold),
+                    var(--accent-pink));
+            background-size: 300% 100%;
+            z-index: 10001;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           LAYOUT
+        ═══════════════════════════════════════════════════════ */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           SIDEBAR
+        ═══════════════════════════════════════════════════════ */
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            animation: slideInLeft 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Logo */
+        .logo {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--gradient-emerald);
+            border-radius: 2px;
+        }
+
+        .logo-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            border-radius: 20px;
+            background: var(--gradient-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: logoPulse 3s ease-in-out infinite;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 23px;
+            background: var(--gradient-emerald);
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+        }
+
+        .logo-icon-wrapper i {
+            font-size: 32px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo h1 {
+            color: var(--text-primary);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            padding: 1.5rem 1rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .nav-section-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            padding: 0 1rem;
+            margin-bottom: 0.8rem;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+        }
+
+        .nav-section-label:first-child {
+            margin-top: 0;
+        }
+
+        .nav-item {
+            margin-bottom: 4px;
+            opacity: 0;
+            animation: navItemSlide 0.5s ease forwards;
+        }
+
+        @keyframes navItemSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .nav-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .nav-item:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .nav-item:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .nav-item:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .nav-item:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .nav-item:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        .nav-item:nth-child(7) {
+            animation-delay: 0.4s;
+        }
+
+        .nav-item:nth-child(8) {
+            animation-delay: 0.45s;
+        }
+
+        .nav-item:nth-child(9) {
+            animation-delay: 0.5s;
+        }
+
+        .nav-item:nth-child(10) {
+            animation-delay: 0.55s;
+        }
+
+        .nav-item a,
+        .nav-item span {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition-base);
+            font-weight: 500;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item a::before,
+        .nav-item span::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), transparent);
+            transition: width 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .nav-item:hover a::before,
+        .nav-item:hover span::before {
+            width: 100%;
+        }
+
+        .nav-item:hover a,
+        .nav-item:hover span {
+            color: var(--accent-emerald);
+            transform: translateX(8px);
+        }
+
+        .nav-item.active a,
+        .nav-item.active span {
+            background: var(--gradient-pink);
+            color: white;
+            box-shadow: var(--shadow-glow-pink);
+            font-weight: 600;
+        }
+
+        .nav-item i {
+            width: 20px;
+            font-size: 1rem;
+            text-align: center;
+            transition: var(--transition-base);
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--gradient-rose);
+            color: white;
+            font-size: 0.65rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 1.2rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .sidebar-footer-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.8rem;
+            border-radius: 12px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--gradient-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .admin-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 12px;
+            height: 12px;
+            background: #22c55e;
+            border-radius: 50%;
+            border: 2px solid var(--bg-secondary);
+            animation: statusOnline 2s ease-in-out infinite;
+        }
+
+        @keyframes statusOnline {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .admin-info .name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .admin-info .role {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           MAIN CONTENT
+        ═══════════════════════════════════════════════════════ */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease 0.3s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-pink) 50%, var(--accent-violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: textShimmer 3s linear infinite;
+        }
+
+        @keyframes textShimmer {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .page-title p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .btn-back {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            transition: var(--transition-base);
+        }
+
+        .btn-back:hover {
+            color: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+            transform: translateX(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-clear {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--gradient-rose);
+            color: white;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition-base);
+            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+        }
+
+        .btn-clear:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(244, 63, 94, 0.4);
+            color: white;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           STATS SUMMARY
+        ═══════════════════════════════════════════════════════ */
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 2.5rem;
+        }
+
+        .summary-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            padding: 24px;
+            border-radius: 18px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            opacity: 0;
+            animation: cardSlideUp 0.6s ease forwards;
+            transition: var(--transition-smooth);
+        }
+
+        .summary-card:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+
+        .summary-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .summary-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .summary-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .summary-card:nth-child(1) .summary-icon {
+            background: rgba(236, 72, 153, 0.15);
+            color: var(--accent-pink);
+        }
+
+        .summary-card:nth-child(2) .summary-icon {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+        }
+
+        .summary-card:nth-child(3) .summary-icon {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--accent-violet);
+        }
+
+        .summary-info .summary-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .summary-info .summary-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           NOTIFICATIONS CONTAINER
+        ═══════════════════════════════════════════════════════ */
+        .notifications-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            opacity: 0;
+            animation: cardSlideUp 0.6s ease 0.6s forwards;
+        }
+
+        .notifications-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-pink);
+        }
+
+        .notifications-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notifications-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notifications-header h3 i {
+            color: var(--accent-pink);
+            background: rgba(236, 72, 153, 0.1);
+            padding: 10px;
+            border-radius: 12px;
+            animation: bellRing 2s ease-in-out infinite;
+        }
+
+        @keyframes bellRing {
+
+            0%,
+            100% {
+                transform: rotate(0);
+            }
+
+            10% {
+                transform: rotate(15deg);
+            }
+
+            20% {
+                transform: rotate(-15deg);
+            }
+
+            30% {
+                transform: rotate(10deg);
+            }
+
+            40% {
+                transform: rotate(-10deg);
+            }
+
+            50% {
+                transform: rotate(0);
+            }
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-tab {
+            padding: 8px 18px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .filter-tab:hover {
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+        }
+
+        .filter-tab.active {
+            background: var(--gradient-pink);
+            border-color: transparent;
+            color: white;
+        }
+
+        /* Notifications List */
+        .notifications-list {
+            padding: 16px;
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 18px;
+            padding: 20px 24px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            margin-bottom: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: notificationSlide 0.5s ease forwards;
+        }
+
+        .notifications-list .notification-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .notifications-list .notification-item:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .notifications-list .notification-item:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .notifications-list .notification-item:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .notifications-list .notification-item:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .notifications-list .notification-item:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        @keyframes notificationSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .notification-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            border-radius: 18px 0 0 18px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .notification-item.unread {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.08) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border-color: rgba(236, 72, 153, 0.2);
+        }
+
+        .notification-item.unread::before {
+            background: var(--gradient-pink);
+            opacity: 1;
+        }
+
+        .notification-item:hover {
+            transform: translateX(8px);
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .notification-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Notification Icon */
+        .notification-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .notification-icon.unread::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+            border: 2px solid var(--bg-secondary);
+            animation: unreadPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes unreadPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(236, 72, 153, 0);
+            }
+        }
+
+        .notification-icon.approval {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+        }
+
+        .notification-icon.order {
+            background: rgba(14, 165, 233, 0.15);
+            color: var(--accent-sky);
+        }
+
+        .notification-icon.alert {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-gold);
+        }
+
+        .notification-icon.message {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--accent-violet);
+        }
+
+        .notification-icon.system {
+            background: rgba(236, 72, 153, 0.15);
+            color: var(--accent-pink);
+        }
+
+        /* Notification Content */
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-text {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .notification-text strong {
+            color: var(--accent-pink);
+        }
+
+        .notification-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .notification-meta i {
+            margin-right: 5px;
+        }
+
+        .notification-time {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .notification-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            background: var(--bg-tertiary);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Notification Actions */
+        .notification-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notification-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .notification-action-btn:hover {
+            background: rgba(244, 63, 94, 0.1);
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+        }
+
+        .notification-action-btn.mark-read:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent-emerald);
+            color: var(--accent-emerald);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           EMPTY STATE
+        ═══════════════════════════════════════════════════════ */
+        .empty-state {
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 35px;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            font-size: 3rem;
+            color: var(--text-muted);
+            opacity: 0.6;
+            position: relative;
+        }
+
+        .empty-icon::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 38px;
+            background: var(--gradient-pink);
+            z-index: -1;
+            opacity: 0.2;
+            filter: blur(15px);
+        }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           MOBILE TOGGLE
+        ═══════════════════════════════════════════════════════ */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10001;
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-base);
+        }
+
+        .mobile-toggle:hover {
+            color: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 999;
+            backdrop-filter: blur(8px);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════════════════ */
+        @media (max-width: 1024px) {
+            .stats-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                box-shadow: 10px 0 50px rgba(0, 0, 0, 0.3);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem 1rem;
+                padding-top: 5rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .header-actions a {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .page-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .notifications-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .filter-tabs {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+
+            .notification-item {
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .notification-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════════════════ */
+        .dashboard-footer {
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .dashboard-footer a {
+            color: var(--accent-emerald);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar-top"></div>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="grid-pattern"></div>
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- ═══════════════════════════════════════════════════════
+             SIDEBAR
+        ═══════════════════════════════════════════════════════ -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon-wrapper">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h1>AgroConnect</h1>
+                <p>Admin Portal</p>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-section-label">Main</div>
+                <div class="nav-item">
+                    <a href="{% url 'dashboard_view' %}"><i class="fas fa-th-large"></i> Dashboard</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_approval' %}"><i class="fas fa-clipboard-check"></i> Approvals</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_food_approval' %}"><i class="fas fa-utensils"></i> Food Approvals</a>
+                </div>
+
+                <div class="nav-section-label">Management</div>
+                <div class="nav-item">
+                    <a href="/manage/controll/"><i class="fas fa-tractor"></i> Equipments</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/manage/sellers/"><i class="fas fa-users"></i> Sellers</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_meetings' %}"><i class="fas fa-video"></i> Manage Meetings</a>
+                </div>
+
+                <div class="nav-section-label">Analytics</div>
+                <div class="nav-item">
+                    <a href="{% url 'profit_analytics' %}"><i class="fas fa-chart-pie"></i> Analytics</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_list_agents' %}"><i class="fas fa-truck"></i> Delivery Agents</a>
+                </div>
+
+                <div class="nav-section-label">System</div>
+                <div class="nav-item active">
+                    <a href="{% url 'admin_notifications' %}"><i class="fas fa-bell"></i> Notifications
+                        {% if notifications %}
+                        <span class="nav-badge">{{ notifications|length }}</span>
+                        {% endif %}
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <span><i class="fas fa-cog"></i> Settings</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-content">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-info">
+                        <div class="name">Administrator</div>
+                        <div class="role">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             MAIN CONTENT
+        ═══════════════════════════════════════════════════════ -->
+        <div class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>🔔 Notifications</h2>
+                    <p>Stay updated with the latest platform activities</p>
+                </div>
+                <div class="header-actions">
+                    {% if notifications %}
+                    <a href="{% url 'clear_admin_notifications' %}" class="btn-clear"
+                        onclick="return confirm('Clear all notifications? This cannot be undone.')">
+                        <i class="fas fa-trash-alt"></i> Clear All
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'dashboard_view' %}" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Summary -->
+            <div class="stats-summary">
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-value" id="totalNotifications">{{ notifications|length }}</div>
+                        <div class="summary-label">Total Notifications</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-value" id="unreadCount">0</div>
+                        <div class="summary-label">Unread</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="summary-info">
+                        <div class="summary-value" id="readCount">0</div>
+                        <div class="summary-label">Read</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Container -->
+            <div class="notifications-container">
+                <div class="notifications-header">
+                    <h3><i class="fas fa-inbox"></i> All Notifications</h3>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All</button>
+                        <button class="filter-tab" data-filter="unread">Unread</button>
+                        <button class="filter-tab" data-filter="read">Read</button>
+                    </div>
+                </div>
+
+                {% if notifications %}
+                <div class="notifications-list" id="notificationsList">
+                    {% for notification in notifications %}
+                    <a href="{% url 'mark_admin_notification_read' notification.id %}"
+                        class="notification-item {% if not notification.is_read %}unread{% endif %}"
+                        data-status="{% if notification.is_read %}read{% else %}unread{% endif %}">
+
+                        <div class="notification-icon system {% if not notification.is_read %}unread{% endif %}">
+                            <i class="fas fa-bell"></i>
+                        </div>
+
+                        <div class="notification-content">
+                            <div class="notification-text">{{ notification.message }}</div>
+                            <div class="notification-meta">
+                                <span class="notification-time">
+                                    <i class="fas fa-clock"></i>
+                                    {{ notification.created_at|timesince }} ago
+                                </span>
+                                {% if not notification.is_read %}
+                                <span class="notification-type"
+                                    style="background: rgba(236, 72, 153, 0.2); color: var(--accent-pink);">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem;"></i> New
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="notification-actions" onclick="event.stopPropagation();">
+                            {% if not notification.is_read %}
+                            <button class="notification-action-btn mark-read" title="Mark as read">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            {% endif %}
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-bell-slash"></i>
+                    </div>
+                    <h3>No Notifications</h3>
+                    <p>You're all caught up! New notifications will appear here when there's activity.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Footer -->
+            <div class="dashboard-footer">
+                <p>© 2025 <a href="#">AgroConnect</a>. Cultivating connections, harvesting success. 🌾</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════
+        // PARTICLE SYSTEM
+        // ═══════════════════════════════════════════════════════
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 25;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (8 + Math.random() * 10) + 's';
+
+                const colors = ['#ec4899', '#8b5cf6', '#10b981', '#0ea5e9', '#f59e0b'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.boxShadow = `0 0 10px ${particle.style.background}`;
+
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ═══════════════════════════════════════════════════════
+        // MOBILE SIDEBAR TOGGLE
+        // ═══════════════════════════════════════════════════════
+        const mobileToggle = document.getElementById('mobileToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // CALCULATE STATS
+        // ═══════════════════════════════════════════════════════
+        function calculateStats() {
+            const notifications = document.querySelectorAll('.notification-item');
+            let unread = 0;
+            let read = 0;
+
+            notifications.forEach(item => {
+                if (item.dataset.status === 'unread') {
+                    unread++;
+                } else {
+                    read++;
+                }
+            });
+
+            animateValue('unreadCount', 0, unread, 1000);
+            animateValue('readCount', 0, read, 1000);
+            animateValue('totalNotifications', 0, notifications.length, 1000);
+        }
+
+        function animateValue(id, start, end, duration) {
+            const el = document.getElementById(id);
+            if (!el) return;
+
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 4);
+                el.textContent = Math.floor(eased * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        setTimeout(calculateStats, 500);
+
+        // ═══════════════════════════════════════════════════════
+        // FILTER FUNCTIONALITY
+        // ═══════════════════════════════════════════════════════
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                filterTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.dataset.filter;
+                const notifications = document.querySelectorAll('.notification-item');
+
+                notifications.forEach(item => {
+                    const status = item.dataset.status;
+
+                    if (filter === 'all' || status === filter) {
+                        item.style.display = 'flex';
+                        item.style.animation = 'notificationSlide 0.4s ease forwards';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // NOTIFICATION HOVER EFFECTS
+        // ═══════════════════════════════════════════════════════
+        document.querySelectorAll('.notification-item').forEach(item => {
+            item.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateX(8px)';
+            });
+            item.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // MARK AS READ ANIMATION
+        // ═══════════════════════════════════════════════════════
+        document.querySelectorAll('.notification-action-btn.mark-read').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                const item = this.closest('.notification-item');
+
+                item.classList.remove('unread');
+                item.dataset.status = 'read';
+
+                const icon = item.querySelector('.notification-icon');
+                icon.classList.remove('unread');
+
+                const newBadge = item.querySelector('.notification-type');
+                if (newBadge) {
+                    newBadge.style.animation = 'fadeOut 0.3s ease forwards';
+                    setTimeout(() => newBadge.remove(), 300);
+                }
+
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.style.background = 'rgba(16, 185, 129, 0.2)';
+                this.style.color = 'var(--accent-emerald)';
+                this.style.borderColor = 'var(--accent-emerald)';
+
+                setTimeout(() => {
+                    this.style.animation = 'fadeOut 0.3s ease forwards';
+                    setTimeout(() => this.remove(), 300);
+                }, 500);
+
+                // Update counts
+                calculateStats();
+
+                showNotification('Notification marked as read', 'success');
+            });
+        });
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: scale(1); }
+                to { opacity: 0; transform: scale(0.8); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ═══════════════════════════════════════════════════════
+        // TOAST NOTIFICATION
+        // ═══════════════════════════════════════════════════════
+        function showNotification(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                padding: 16px 24px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #10b981, #059669)' : 'linear-gradient(135deg, #ec4899, #db2777)'};
+                color: white;
+                border-radius: 14px;
+                font-weight: 600;
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+                animation: slideInRight 0.4s ease;
+            `;
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>${message}`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.4s ease forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Add toast animations
+        const toastStyle = document.createElement('style');
+        toastStyle.textContent = `
+            @keyframes slideInRight {
+                from { opacity: 0; transform: translateX(100px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            @keyframes slideOutRight {
+                from { opacity: 1; transform: translateX(0); }
+                to { opacity: 0; transform: translateX(100px); }
+            }
+        `;
+        document.head.appendChild(toastStyle);
+
+        // ═══════════════════════════════════════════════════════
+        // REAL-TIME NOTIFICATION CHECK (Optional)
+        // ═══════════════════════════════════════════════════════
+        function checkNewNotifications() {
+            // This could be enhanced with AJAX polling or WebSockets
+            // For now, it just adds a visual indicator
+            console.log('Checking for new notifications...');
+        }
+
+        // Check every 30 seconds
+        // setInterval(checkNewNotifications, 30000);
+
+        console.log('🌱 AgroConnect Notifications Page Loaded');
+    </script>
+</body>
+
+</html>

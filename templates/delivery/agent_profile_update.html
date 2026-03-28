@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile - AgroConnect Delivery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #f97316;
+            --accent-pink: #ec4899;
+            --success: #10b981;
+            --success-dark: #059669;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --bg-light: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            --gradient-3: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f97316 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: var(--gradient-main);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ==================== BACKGROUND DECORATIONS ==================== */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Floating Shapes */
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float-random 20s infinite ease-in-out;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            top: -5%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        .shape3 {
+            width: 150px;
+            height: 150px;
+            bottom: 10%;
+            left: 10%;
+            animation-delay: 4s;
+        }
+
+        .shape4 {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .shape5 {
+            width: 80px;
+            height: 80px;
+            top: 70%;
+            left: 40%;
+            animation-delay: 3s;
+        }
+
+        .shape6 {
+            width: 120px;
+            height: 120px;
+            top: 15%;
+            left: 60%;
+            animation-delay: 5s;
+        }
+
+        @keyframes float-random {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+                opacity: 0.5;
+            }
+
+            25% {
+                transform: translate(30px, -30px) rotate(90deg) scale(1.1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translate(-20px, 20px) rotate(180deg) scale(0.9);
+                opacity: 0.5;
+            }
+
+            75% {
+                transform: translate(40px, 10px) rotate(270deg) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        /* Glowing Orbs */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: glow-pulse 8s ease-in-out infinite;
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: #667eea;
+            top: -150px;
+            left: -100px;
+        }
+
+        .orb2 {
+            width: 300px;
+            height: 300px;
+            background: #f97316;
+            bottom: -100px;
+            right: -50px;
+            animation-delay: 4s;
+        }
+
+        .orb3 {
+            width: 250px;
+            height: 250px;
+            background: #ec4899;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 2s;
+        }
+
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.1);
+            }
+        }
+
+        /* Grid Lines */
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: grid-move 30s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(60px, 60px);
+            }
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) scale(0);
+            }
+
+            10% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: translateX(100px) scale(0.5);
+            }
+        }
+
+        /* ==================== HEADER ==================== */
+        .agent-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .agent-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: truck-drive 3s infinite ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes truck-drive {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+        }
+
+        .brand h4 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .brand span {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ==================== MAIN CONTAINER ==================== */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            padding: 40px 20px 60px;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* ==================== PROFILE CARD ==================== */
+        .profile-card {
+            background: var(--white);
+            border-radius: 28px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            animation: cardEntry 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cardEntry {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ==================== CARD HEADER ==================== */
+        .card-header-custom {
+            background: var(--gradient-1);
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header-custom::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .card-header-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Header Icon */
+        .header-icon-wrapper {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 25px;
+        }
+
+        .header-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(45deg, var(--white), var(--accent), var(--white), var(--accent-pink));
+            border-radius: 50%;
+            animation: spin-border 3s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes spin-border {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .header-icon {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+            }
+        }
+
+        .header-icon i {
+            font-size: 2.8rem;
+            color: var(--white);
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+            animation: icon-float 3s ease-in-out infinite;
+        }
+
+        @keyframes icon-float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .card-header-custom h3 {
+            color: var(--white);
+            font-weight: 700;
+            margin: 0;
+            font-size: 2rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 3px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header-custom p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 12px 0 0;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================== PROGRESS STEPS ==================== */
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            animation: step-appear 0.6s ease-out backwards;
+        }
+
+        .step:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .step:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .step:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes step-appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step.active {
+            background: rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .step.completed {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--white);
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .step.completed .step-number {
+            background: var(--white);
+            color: var(--success);
+        }
+
+        .step.active .step-number {
+            background: var(--white);
+            color: var(--primary);
+            animation: pulse-number 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-number {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Connector Lines */
+        .step-connector {
+            width: 40px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-connector.completed {
+            background: var(--success);
+        }
+
+        .step-connector.active::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            background: var(--white);
+            animation: connector-progress 2s ease-in-out infinite;
+        }
+
+        @keyframes connector-progress {
+
+            0%,
+            100% {
+                transform: translateX(-100%);
+            }
+
+            50% {
+                transform: translateX(200%);
+            }
+        }
+
+        /* ==================== CARD BODY ==================== */
+        .card-body-custom {
+            padding: 50px;
+        }
+
+        /* ==================== FORM SECTIONS ==================== */
+        .form-section {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .form-section:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .form-section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .form-section:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: var(--gradient-1);
+            border-radius: 1px;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .section-title h5 {
+            margin: 0;
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        /* ==================== FORM STYLES ==================== */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .form-label i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .required-star {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .form-control {
+            width: 100%;
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px 20px 16px 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+        }
+
+        .form-control:focus~.input-icon {
+            color: var(--primary);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .form-control::placeholder {
+            color: #a0aec0;
+        }
+
+        /* Input Validation */
+        .input-wrapper.valid .form-control {
+            border-color: var(--success);
+        }
+
+        .input-wrapper.valid .input-icon {
+            color: var(--success);
+        }
+
+        .input-wrapper.invalid .form-control {
+            border-color: var(--danger);
+        }
+
+        .input-wrapper.invalid .input-icon {
+            color: var(--danger);
+        }
+
+        .error-feedback {
+            color: var(--danger);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .error-feedback.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ==================== FILE UPLOAD ==================== */
+        .file-upload-wrapper {
+            position: relative;
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            background: var(--bg-light);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .file-upload-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .file-upload-wrapper:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+        }
+
+        .file-upload-wrapper:hover::before {
+            opacity: 0.03;
+        }
+
+        .file-upload-wrapper.dragover {
+            border-color: var(--primary);
+            background: rgba(102, 126, 234, 0.05);
+            transform: scale(1.02);
+        }
+
+        .file-upload-wrapper.has-file {
+            border-color: var(--success);
+            border-style: solid;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .file-upload-content {
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .file-upload-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--border-color), #cbd5e1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.4s ease;
+        }
+
+        .file-upload-wrapper:hover .file-upload-icon {
+            background: var(--gradient-1);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .file-upload-wrapper.has-file .file-upload-icon {
+            background: var(--gradient-3);
+        }
+
+        .file-upload-icon i {
+            font-size: 2rem;
+            color: var(--text-light);
+            transition: all 0.4s ease;
+        }
+
+        .file-upload-wrapper:hover .file-upload-icon i,
+        .file-upload-wrapper.has-file .file-upload-icon i {
+            color: var(--white);
+        }
+
+        .file-upload-text {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .file-upload-hint {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Preview Image */
+        .file-preview {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .file-preview.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .file-preview img {
+            max-width: 120px;
+            max-height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid var(--success);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ==================== CURRENT FILE DISPLAY ==================== */
+        .current-file {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #86efac;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .current-file-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .current-file-image:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .current-file-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .current-file-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .current-file-info {
+            flex: 1;
+        }
+
+        .current-file-info h6 {
+            margin: 0 0 8px 0;
+            font-weight: 600;
+            color: #166534;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .current-file-info h6 i {
+            color: var(--success);
+        }
+
+        .current-file-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #15803d;
+        }
+
+        .current-file-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--white);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .current-file-link:hover {
+            background: var(--gradient-1);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* ==================== SUBMIT BUTTON ==================== */
+        .btn-submit {
+            width: 100%;
+            border: none;
+            border-radius: 16px;
+            padding: 20px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: var(--white);
+            background: var(--gradient-1);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-2px);
+        }
+
+        /* Loading State */
+        .btn-submit.loading {
+            pointer-events: none;
+        }
+
+        .btn-submit.loading .btn-text {
+            visibility: hidden;
+        }
+
+        .btn-submit.loading::after {
+            content: '';
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ==================== TIPS CARD ==================== */
+        .tips-card {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 35px;
+            border-left: 5px solid var(--warning);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out 0.4s backwards;
+        }
+
+        .tips-card::before {
+            content: '💡';
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            font-size: 80px;
+            opacity: 0.15;
+        }
+
+        .tips-card h6 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #92400e;
+            font-weight: 700;
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+        }
+
+        .tips-card h6 i {
+            color: var(--warning);
+            font-size: 1.3rem;
+        }
+
+        .tips-card ul {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .tips-card li {
+            color: #78350f;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .tips-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 22px;
+            height: 22px;
+            background: var(--warning);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .tips-card li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ==================== ALERTS ==================== */
+        .alert {
+            border-radius: 16px;
+            border: none;
+            padding: 18px 24px;
+            margin-bottom: 25px;
+            animation: alertSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        @keyframes alertSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .alert i {
+            font-size: 1.4rem;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+
+        .alert-danger,
+        .alert-error {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 992px) {
+            .card-body-custom {
+                padding: 35px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card-header-custom {
+                padding: 35px 25px;
+            }
+
+            .card-header-custom h3 {
+                font-size: 1.6rem;
+            }
+
+            .card-body-custom {
+                padding: 25px 20px;
+            }
+
+            .progress-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .step-connector {
+                display: none;
+            }
+
+            .nav-links a span {
+                display: none;
+            }
+
+            .nav-links a {
+                padding: 10px 14px;
+            }
+
+            .header-icon-wrapper {
+                width: 90px;
+                height: 90px;
+            }
+
+            .header-icon i {
+                font-size: 2.2rem;
+            }
+
+            .current-file {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .current-file-info {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-container {
+                padding: 20px 15px 40px;
+            }
+
+            .step {
+                padding: 10px 15px;
+                font-size: 0.8rem;
+            }
+
+            .section-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .section-title h5 {
+                font-size: 1rem;
+            }
+
+            .tips-card {
+                padding: 20px;
+            }
+        }
+
+        /* ==================== FLOATING ACTION BUTTON ==================== */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            box-shadow: 0 5px 30px rgba(102, 126, 234, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .fab.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Decoration -->
+    <div class="bg-decoration">
+        <!-- Glowing Orbs -->
+        <div class="glow-orb orb1"></div>
+        <div class="glow-orb orb2"></div>
+        <div class="glow-orb orb3"></div>
+
+        <!-- Grid Lines -->
+        <div class="grid-lines"></div>
+
+        <!-- Floating Shapes -->
+        <div class="floating-shape shape1"></div>
+        <div class="floating-shape shape2"></div>
+        <div class="floating-shape shape3"></div>
+        <div class="floating-shape shape4"></div>
+        <div class="floating-shape shape5"></div>
+        <div class="floating-shape shape6"></div>
+    </div>
+
+    {% if request.session.agent_id %}
+    <!-- Header -->
+    <nav class="agent-header">
+        <div class="container">
+            <a href="{% url 'agent_dashboard' %}" class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-truck-fast"></i>
+                </div>
+                <div>
+                    <h4>AgroDelivery</h4>
+                    <span>Agent Portal</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="{% url 'agent_dashboard' %}">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'agent_logout' %}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div class="main-container">
+        <div class="container">
+            <!-- Alert Messages -->
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                <i
+                    class="fas {% if message.tags == 'success' %}fa-check-circle{% elif message.tags == 'error' or message.tags == 'danger' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+                <span>{{ message }}</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="profile-card">
+                        <!-- Card Header -->
+                        <div class="card-header-custom">
+                            <div class="header-icon-wrapper">
+                                <div class="header-icon">
+                                    <i class="fas fa-user-astronaut"></i>
+                                </div>
+                            </div>
+                            <h3>Complete Your Profile</h3>
+                            <p>Just a few more details to start receiving delivery tasks</p>
+
+                            <!-- Progress Steps -->
+                            <div class="progress-steps">
+                                <div class="step completed">
+                                    <span class="step-number"><i class="fas fa-check"></i></span>
+                                    <span>Account Created</span>
+                                </div>
+                                <div class="step-connector completed"></div>
+                                <div class="step active">
+                                    <span class="step-number">2</span>
+                                    <span>Profile Details</span>
+                                </div>
+                                <div class="step-connector active"></div>
+                                <div class="step">
+                                    <span class="step-number">3</span>
+                                    <span>Start Delivering</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body-custom">
+                            <form method="post" enctype="multipart/form-data" id="profileForm">
+                                {% csrf_token %}
+
+                                <!-- Personal Information Section -->
+                                <div class="form-section">
+                                    <div class="section-title">
+                                        <div class="section-icon">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <h5>Personal Information</h5>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-phone"></i>
+                                                Phone Number
+                                                <span class="required-star">*</span>
+                                            </label>
+                                            <div class="input-wrapper" id="phoneWrapper">
+                                                <input type="tel" name="phone" class="form-control" id="phoneInput"
+                                                    placeholder="Enter 10-digit number"
+                                                    value="{{ form.instance.phone|default:'' }}" required minlength="10"
+                                                    maxlength="10" pattern="\d{10}"
+                                                    title="Please enter exactly 10 digits">
+                                                <i class="fas fa-mobile-alt input-icon"></i>
+                                            </div>
+                                            <div class="error-feedback" id="phoneError">
+                                                Phone number must be exactly 10 digits
+                                            </div>
+                                            {% if form.phone.errors %}
+                                            <div class="error-feedback show" style="display: block;">
+                                                {{ form.phone.errors.0 }}
+                                            </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                Location (City/Area)
+                                                <span class="required-star">*</span>
+                                            </label>
+                                            <div class="input-wrapper" id="locationWrapper">
+                                                <input type="text" name="location" class="form-control"
+                                                    id="locationInput" placeholder="Enter your city or area"
+                                                    value="{{ form.instance.location|default:'' }}" required>
+                                                <i class="fas fa-location-dot input-icon"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Vehicle Information Section -->
+                                <div class="form-section">
+                                    <div class="section-title">
+                                        <div class="section-icon">
+                                            <i class="fas fa-motorcycle"></i>
+                                        </div>
+                                        <h5>Vehicle Information</h5>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <i class="fas fa-id-card"></i>
+                                            Vehicle Number
+                                            <span class="required-star">*</span>
+                                        </label>
+                                        <div class="input-wrapper" id="vehicleWrapper">
+                                            <input type="text" name="vehicle_number" class="form-control"
+                                                id="vehicleInput"
+                                                placeholder="Enter vehicle registration (e.g., KA20EX6645)"
+                                                value="{{ form.instance.vehicle_number|default:'' }}" required
+                                                style="text-transform: uppercase;">
+                                            <i class="fas fa-car input-icon"></i>
+                                        </div>
+                                        <div class="error-feedback" id="vehicleError">
+                                            Vehicle number must be in format like KA20E6645 or KA20EX6645
+                                        </div>
+                                        {% if form.vehicle_number.errors %}
+                                        <div class="error-feedback show" style="display: block;">
+                                            {{ form.vehicle_number.errors.0 }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Documents Section -->
+                                <div class="form-section">
+                                    <div class="section-title">
+                                        <div class="section-icon">
+                                            <i class="fas fa-file-alt"></i>
+                                        </div>
+                                        <h5>Documents & Photos</h5>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <!-- Profile Image -->
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-camera"></i>
+                                                Profile Photo
+                                            </label>
+
+                                            {% if form.instance.profile_image %}
+                                            <div class="current-file">
+                                                <img src="{{ form.instance.profile_image.url }}" alt="Current Profile"
+                                                    class="current-file-image">
+                                                <div class="current-file-info">
+                                                    <h6><i class="fas fa-check-circle"></i> Current Photo</h6>
+                                                    <p>Upload new photo to replace</p>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+
+                                            <div class="file-upload-wrapper" id="profileUpload">
+                                                <input type="file" name="profile_image" accept="image/*"
+                                                    id="profileInput">
+                                                <div class="file-upload-content">
+                                                    <div class="file-upload-icon">
+                                                        <i class="fas fa-cloud-upload-alt"></i>
+                                                    </div>
+                                                    <p class="file-upload-text" id="profileFileName">Click or drag to
+                                                        upload photo</p>
+                                                    <p class="file-upload-hint">JPG, PNG up to 5MB</p>
+                                                </div>
+                                                <div class="file-preview" id="profilePreview">
+                                                    <img src="" alt="Preview" id="profilePreviewImg">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Identity Proof -->
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-id-badge"></i>
+                                                Identity Proof (License/ID)
+                                            </label>
+
+                                            {% if form.instance.proof_document %}
+                                            <div class="current-file">
+                                                <div class="current-file-icon">
+                                                    <i class="fas fa-file-alt"></i>
+                                                </div>
+                                                <div class="current-file-info">
+                                                    <h6><i class="fas fa-check-circle"></i> Document Uploaded</h6>
+                                                    <a href="{{ form.instance.proof_document.url }}" target="_blank"
+                                                        class="current-file-link">
+                                                        <i class="fas fa-eye"></i> View Document
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+
+                                            <div class="file-upload-wrapper" id="proofUpload">
+                                                <input type="file" name="proof_document" accept=".pdf,.jpg,.jpeg,.png"
+                                                    id="proofInput">
+                                                <div class="file-upload-content">
+                                                    <div class="file-upload-icon">
+                                                        <i class="fas fa-file-upload"></i>
+                                                    </div>
+                                                    <p class="file-upload-text" id="proofFileName">Click or drag to
+                                                        upload document</p>
+                                                    <p class="file-upload-hint">PDF, JPG, PNG up to 10MB</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" class="btn-submit" id="submitBtn">
+                                    <span class="btn-text">
+                                        <i class="fas fa-rocket"></i>
+                                        Save Profile & Get Started
+                                    </span>
+                                </button>
+
+                                <!-- Tips Card -->
+                                <div class="tips-card">
+                                    <h6>
+                                        <i class="fas fa-lightbulb"></i>
+                                        Quick Tips for Faster Approval
+                                    </h6>
+                                    <ul>
+                                        <li>Use a clear, professional photo with good lighting</li>
+                                        <li>Double-check your vehicle number for accuracy</li>
+                                        <li>Upload a valid government-issued ID (Aadhaar, PAN, License)</li>
+                                        <li>Keep your phone number updated for delivery notifications</li>
+                                    </ul>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab" id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+            title="Scroll to Top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const bgDecoration = document.querySelector('.bg-decoration');
+            if (!bgDecoration) return;
+
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 6 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = Math.random() * 15 + 10 + 's';
+                bgDecoration.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // File upload handlers with preview
+        function setupFileUpload(inputId, wrapperId, textId, previewId = null, previewImgId = null) {
+            const input = document.getElementById(inputId);
+            const wrapper = document.getElementById(wrapperId);
+            const text = document.getElementById(textId);
+            const preview = previewId ? document.getElementById(previewId) : null;
+            const previewImg = previewImgId ? document.getElementById(previewImgId) : null;
+
+            if (!input || !wrapper || !text) return;
+
+            input.addEventListener('change', function () {
+                if (this.files && this.files[0]) {
+                    const file = this.files[0];
+                    const fileName = file.name;
+                    text.textContent = fileName;
+                    wrapper.classList.add('has-file');
+
+                    // Show image preview if applicable
+                    if (preview && previewImg && file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            previewImg.src = e.target.result;
+                            preview.classList.add('show');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            });
+
+            // Drag and drop effects
+            ['dragenter', 'dragover'].forEach(event => {
+                wrapper.addEventListener(event, function (e) {
+                    e.preventDefault();
+                    this.classList.add('dragover');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(event => {
+                wrapper.addEventListener(event, function (e) {
+                    e.preventDefault();
+                    this.classList.remove('dragover');
+                });
+            });
+        }
+
+        setupFileUpload('profileInput', 'profileUpload', 'profileFileName', 'profilePreview', 'profilePreviewImg');
+        setupFileUpload('proofInput', 'proofUpload', 'proofFileName');
+
+        // Form submit loading state
+        const form = document.getElementById('profileForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        if (form && submitBtn) {
+            form.addEventListener('submit', function (e) {
+                // Validate required fields
+                const phone = document.getElementById('phoneInput').value;
+                const location = document.getElementById('locationInput').value;
+                const vehicle = document.getElementById('vehicleInput').value;
+
+                if (!phone || !location || !vehicle) {
+                    e.preventDefault();
+                    return;
+                }
+
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+            });
+        }
+
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                if (bootstrap && bootstrap.Alert) {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }
+            });
+        }, 5000);
+
+        // Input focus animations
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function () {
+                this.closest('.input-wrapper').style.transform = 'scale(1.02)';
+                this.closest('.input-wrapper').style.transition = 'transform 0.3s ease';
+            });
+            input.addEventListener('blur', function () {
+                this.closest('.input-wrapper').style.transform = 'scale(1)';
+
+                // Add valid class if has value
+                if (this.value.trim()) {
+                    this.closest('.input-wrapper').classList.add('valid');
+                } else {
+                    this.closest('.input-wrapper').classList.remove('valid');
+                }
+            });
+        });
+
+        // Vehicle number validation
+        const vehicleInput = document.getElementById('vehicleInput');
+        const vehicleWrapper = document.getElementById('vehicleWrapper');
+        const vehicleError = document.getElementById('vehicleError');
+
+        if (vehicleInput && vehicleWrapper && vehicleError) {
+            vehicleInput.addEventListener('input', function () {
+                // Normalize: remove spaces and hyphens
+                let val = this.value.toUpperCase().replace(/[-\s]/g, '');
+                this.value = val;
+
+                // Format: KA20EX6645 or KA20E6645 (2 letters, 2 digits, 1-2 letters, 4 digits)
+                const pattern = /^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$/;
+
+                if (val === '') {
+                    vehicleWrapper.classList.remove('valid', 'invalid');
+                    vehicleError.classList.remove('show');
+                } else if (pattern.test(val)) {
+                    vehicleWrapper.classList.remove('invalid');
+                    vehicleWrapper.classList.add('valid');
+                    vehicleError.classList.remove('show');
+                } else {
+                    vehicleWrapper.classList.remove('valid');
+                    vehicleWrapper.classList.add('invalid');
+                    vehicleError.classList.add('show');
+                }
+            });
+        }
+
+        // Phone number validation
+        const phoneInput = document.getElementById('phoneInput');
+        const phoneWrapper = document.getElementById('phoneWrapper');
+        const phoneError = document.getElementById('phoneError');
+
+        if (phoneInput && phoneWrapper && phoneError) {
+            phoneInput.addEventListener('input', function () {
+                // Remove non-digit characters and limit to 10 digits
+                let val = this.value.replace(/\D/g, '').substring(0, 10);
+                this.value = val;
+
+                if (val === '') {
+                    phoneWrapper.classList.remove('valid', 'invalid');
+                    phoneError.classList.remove('show');
+                } else if (val.length === 10) {
+                    phoneWrapper.classList.remove('invalid');
+                    phoneWrapper.classList.add('valid');
+                    phoneError.classList.remove('show');
+                } else {
+                    phoneWrapper.classList.remove('valid');
+                    phoneWrapper.classList.add('invalid');
+                    phoneError.classList.add('show');
+                }
+            });
+        }
+
+        // Scroll to top button
+        const fab = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                fab.classList.add('show');
+            } else {
+                fab.classList.remove('show');
+            }
+        });
+
+        // Add ripple effect to submit button
+        submitBtn.addEventListener('click', function (e) {
+            if (this.classList.contains('loading')) return;
+
+            const rect = this.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            const size = Math.max(rect.width, rect.height);
+
+            ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                left: ${e.clientX - rect.left - size / 2}px;
+                top: ${e.clientY - rect.top - size / 2}px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                pointer-events: none;
+            `;
+
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to { transform: scale(4); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Animate sections on scroll
+        const sections = document.querySelectorAll('.form-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>

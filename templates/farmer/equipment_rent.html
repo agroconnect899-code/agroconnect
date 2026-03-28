@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroConnect - Equipment for Rent</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #059669;
+            --secondary-green: #10b981;
+            --light-green: #34d399;
+            --mint: #6ee7b7;
+            --pale-mint: #a7f3d0;
+
+            --sky-blue: #0ea5e9;
+            --light-blue: #38bdf8;
+            --pale-blue: #7dd3fc;
+
+            --golden: #f59e0b;
+            --orange: #fb923c;
+            --coral: #f97316;
+
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --light-gray: #f1f5f9;
+            --gray: #94a3b8;
+            --dark-gray: #475569;
+            --dark: #1e293b;
+
+            --danger: #ef4444;
+            --success: #22c55e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==================== BEAUTIFUL BACKGROUND ==================== */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Gradient Sky */
+        .sky-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg,
+                    #dbeafe 0%,
+                    #bfdbfe 20%,
+                    #93c5fd 40%,
+                    #60a5fa 60%,
+                    #3b82f6 80%,
+                    #2563eb 100%);
+        }
+
+        /* Soft clouds */
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 100px;
+            filter: blur(1px);
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 180px;
+            height: 50px;
+            top: 8%;
+            left: 10%;
+            animation: floatCloud 60s linear infinite;
+        }
+
+        .cloud-1::before {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 25px;
+        }
+
+        .cloud-1::after {
+            width: 90px;
+            height: 90px;
+            top: -45px;
+            left: 70px;
+        }
+
+        .cloud-2 {
+            width: 150px;
+            height: 45px;
+            top: 15%;
+            left: 50%;
+            animation: floatCloud 55s linear infinite;
+            animation-delay: -20s;
+        }
+
+        .cloud-2::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 20px;
+        }
+
+        .cloud-2::after {
+            width: 75px;
+            height: 75px;
+            top: -38px;
+            left: 60px;
+        }
+
+        .cloud-3 {
+            width: 200px;
+            height: 55px;
+            top: 5%;
+            left: 70%;
+            animation: floatCloud 65s linear infinite;
+            animation-delay: -35s;
+        }
+
+        .cloud-3::before {
+            width: 80px;
+            height: 80px;
+            top: -40px;
+            left: 30px;
+        }
+
+        .cloud-3::after {
+            width: 100px;
+            height: 100px;
+            top: -50px;
+            left: 85px;
+        }
+
+        .cloud-4 {
+            width: 130px;
+            height: 40px;
+            top: 20%;
+            left: 30%;
+            animation: floatCloud 50s linear infinite;
+            animation-delay: -10s;
+        }
+
+        .cloud-4::before {
+            width: 55px;
+            height: 55px;
+            top: -28px;
+            left: 18px;
+        }
+
+        .cloud-4::after {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 55px;
+        }
+
+        @keyframes floatCloud {
+            0% {
+                transform: translateX(100vw);
+            }
+
+            100% {
+                transform: translateX(-300px);
+            }
+        }
+
+        /* Rolling Hills */
+        .hills {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%;
+        }
+
+        .hill {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .hill-1 {
+            width: 120%;
+            height: 100%;
+            left: -10%;
+            background: linear-gradient(180deg, #86efac 0%, #4ade80 30%, #22c55e 70%, #16a34a 100%);
+        }
+
+        .hill-2 {
+            width: 80%;
+            height: 70%;
+            left: 50%;
+            background: linear-gradient(180deg, #6ee7b7 0%, #34d399 30%, #10b981 70%, #059669 100%);
+        }
+
+        .hill-3 {
+            width: 70%;
+            height: 55%;
+            left: -15%;
+            background: linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 30%, #34d399 70%, #10b981 100%);
+        }
+
+        .hill-4 {
+            width: 60%;
+            height: 45%;
+            right: -10%;
+            background: linear-gradient(180deg, #bbf7d0 0%, #86efac 30%, #4ade80 70%, #22c55e 100%);
+        }
+
+        /* Grass texture */
+        .grass-pattern {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35%;
+            opacity: 0.3;
+            background-image: repeating-linear-gradient(90deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(22, 163, 74, 0.3) 10px,
+                    rgba(22, 163, 74, 0.3) 11px);
+        }
+
+        /* Floating leaves */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            font-size: 1.4rem;
+            opacity: 0.5;
+            animation: floatLeaf 20s ease-in-out infinite;
+        }
+
+        .floating-leaf:nth-child(1) {
+            top: 25%;
+            left: 5%;
+            color: #22c55e;
+            animation-delay: 0s;
+        }
+
+        .floating-leaf:nth-child(2) {
+            top: 40%;
+            left: 92%;
+            color: #16a34a;
+            animation-delay: -4s;
+            font-size: 1.2rem;
+        }
+
+        .floating-leaf:nth-child(3) {
+            top: 20%;
+            left: 85%;
+            color: #4ade80;
+            animation-delay: -8s;
+            font-size: 1.6rem;
+        }
+
+        .floating-leaf:nth-child(4) {
+            top: 50%;
+            left: 8%;
+            color: #86efac;
+            animation-delay: -12s;
+        }
+
+        .floating-leaf:nth-child(5) {
+            top: 60%;
+            left: 95%;
+            color: #22c55e;
+            animation-delay: -16s;
+            font-size: 1.3rem;
+        }
+
+        .floating-leaf:nth-child(6) {
+            top: 35%;
+            left: 3%;
+            color: #10b981;
+            animation-delay: -6s;
+            font-size: 1.1rem;
+        }
+
+        @keyframes floatLeaf {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(-5deg);
+            }
+
+            75% {
+                transform: translateY(-25px) rotate(15deg);
+            }
+        }
+
+        /* Birds */
+        .birds {
+            position: absolute;
+            top: 10%;
+            left: 0;
+            width: 100%;
+            height: 25%;
+            pointer-events: none;
+        }
+
+        .bird {
+            position: absolute;
+            font-size: 0.9rem;
+            color: #1e3a5f;
+            opacity: 0.4;
+            animation: flyBird 25s linear infinite;
+        }
+
+        .bird:nth-child(1) {
+            top: 30%;
+            animation-duration: 22s;
+        }
+
+        .bird:nth-child(2) {
+            top: 50%;
+            animation-duration: 28s;
+            animation-delay: -10s;
+            font-size: 0.7rem;
+        }
+
+        .bird:nth-child(3) {
+            top: 70%;
+            animation-duration: 30s;
+            animation-delay: -18s;
+            font-size: 0.8rem;
+        }
+
+        @keyframes flyBird {
+            0% {
+                left: -5%;
+                transform: translateY(0);
+            }
+
+            25% {
+                transform: translateY(-12px);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
+
+            75% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                left: 105%;
+                transform: translateY(0);
+            }
+        }
+
+        /* Small flowers on hills */
+        .flowers {
+            position: absolute;
+            bottom: 15%;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 1rem;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(1) {
+            bottom: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .flower:nth-child(2) {
+            bottom: 25%;
+            left: 25%;
+            animation-delay: -0.5s;
+            font-size: 0.8rem;
+        }
+
+        .flower:nth-child(3) {
+            bottom: 18%;
+            left: 40%;
+            animation-delay: -1s;
+        }
+
+        .flower:nth-child(4) {
+            bottom: 22%;
+            left: 55%;
+            animation-delay: -1.5s;
+            font-size: 0.9rem;
+        }
+
+        .flower:nth-child(5) {
+            bottom: 20%;
+            left: 70%;
+            animation-delay: -2s;
+        }
+
+        .flower:nth-child(6) {
+            bottom: 24%;
+            left: 85%;
+            animation-delay: -2.5s;
+            font-size: 0.85rem;
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: translateX(-5px);
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+        }
+
+        /* Content */
+        .content {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            border-radius: 24px;
+            padding: 45px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease 0.1s both;
+            text-align: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.05));
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(96, 165, 250, 0.04));
+            border-radius: 50%;
+            transform: translate(-30%, 30%);
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.15));
+            border-radius: 50px;
+            margin-bottom: 20px;
+        }
+
+        .page-badge i {
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+
+        .page-badge span {
+            color: var(--primary-green);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .page-title span {
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--gray);
+            font-size: 1.05rem;
+            max-width: 550px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Warning Alert */
+        .warning-alert {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border: 1px solid #fcd34d;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.6s ease 0.15s both;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .warning-alert .alert-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--golden), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .warning-alert .alert-content {
+            flex: 1;
+        }
+
+        .warning-alert .alert-content strong {
+            color: #b45309;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .warning-alert .alert-content span {
+            color: #92400e;
+            font-size: 0.9rem;
+        }
+
+        .warning-alert .alert-content a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .warning-alert .alert-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-md);
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-input-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px 14px 48px;
+            background: var(--light-gray);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            color: var(--dark);
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--gray);
+        }
+
+        .search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn.primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+        }
+
+        .search-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(5, 150, 105, 0.4);
+        }
+
+        .search-btn.secondary {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        .search-btn.secondary:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        .search-btn.location {
+            background: linear-gradient(135deg, var(--golden), var(--orange));
+            color: white;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .search-btn.location:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+        }
+
+        .search-results-info {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .search-results-info strong {
+            color: var(--primary-green);
+        }
+
+        /* Equipment Grid */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 25px;
+            animation: fadeInUp 0.6s ease 0.25s both;
+        }
+
+        /* Equipment Card */
+        .equipment-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: var(--shadow-md);
+            border: 2px solid transparent;
+        }
+
+        .equipment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            z-index: 2;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--mint);
+        }
+
+        .equipment-card.booked {
+            opacity: 0.75;
+            pointer-events: none;
+        }
+
+        .equipment-card.booked::before {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+        }
+
+        .equipment-card.booked::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 5;
+        }
+
+        /* Image Rotator */
+        .image-rotator {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .rotator-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.6s ease, transform 0.4s ease;
+        }
+
+        .rotator-frame.active {
+            opacity: 1;
+        }
+
+        .equipment-card:hover .rotator-frame.active {
+            transform: scale(1.08);
+        }
+
+        .no-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            gap: 10px;
+        }
+
+        .no-image i {
+            font-size: 3rem;
+            color: #cbd5e1;
+        }
+
+        .no-image span {
+            font-size: 0.9rem;
+        }
+
+        /* Booked Overlay */
+        .booked-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Card Content */
+        .card-content {
+            padding: 24px;
+        }
+
+        .equipment-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .equipment-name i {
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+
+        .equipment-price {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+        }
+
+        .price-tag small {
+            font-weight: 500;
+            opacity: 0.9;
+            font-size: 0.85rem;
+        }
+
+        .equipment-location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .equipment-location i {
+            color: var(--golden);
+        }
+
+        .equipment-location span {
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .distance-badge {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #b45309;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #fcd34d;
+        }
+
+        .view-details {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 18px;
+            margin-top: 18px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .view-details span {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .view-details-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+            transition: all 0.3s ease;
+        }
+
+        .equipment-card:hover .view-details-arrow {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+        }
+
+        .equipment-card:hover .view-details span {
+            color: var(--primary-green);
+        }
+
+        /* Availability Badge */
+        .availability-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 3;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .availability-badge.available {
+            background: linear-gradient(135deg, var(--success), #4ade80);
+            color: white;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+        }
+
+        .availability-badge.booked {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.6s ease 0.25s both;
+        }
+
+        .empty-state-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 3rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: var(--gray);
+            font-size: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 0.9rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer a {
+            color: #fef3c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+            }
+
+            .brand-name {
+                font-size: 1.3rem;
+            }
+
+            .page-header {
+                padding: 30px 25px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 0 15px;
+                margin: 20px auto;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-input-wrapper {
+                width: 100%;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .back-btn span {
+                display: none;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .equipment-name {
+                font-size: 1.1rem;
+            }
+
+            .card-content {
+                padding: 20px;
+            }
+
+            .warning-alert {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #047857, var(--primary-green));
+        }
+
+        /* Loading State */
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body data-profile-complete="{% if profile_complete %}true{% else %}false{% endif %}">
+    <!-- Beautiful Background -->
+    <div class="background">
+        <div class="sky-gradient"></div>
+
+        <!-- Clouds -->
+        <div class="clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+        </div>
+
+        <!-- Birds -->
+        <div class="birds">
+            <div class="bird">🐦</div>
+            <div class="bird">🐦</div>
+            <div class="bird">🐦</div>
+        </div>
+
+        <!-- Rolling Hills -->
+        <div class="hills">
+            <div class="hill hill-1"></div>
+            <div class="hill hill-2"></div>
+            <div class="hill hill-3"></div>
+            <div class="hill hill-4"></div>
+            <div class="grass-pattern"></div>
+        </div>
+
+        <!-- Flowers -->
+        <div class="flowers">
+            <div class="flower">🌸</div>
+            <div class="flower">🌼</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌻</div>
+            <div class="flower">🌷</div>
+            <div class="flower">🌸</div>
+        </div>
+
+        <!-- Floating Leaves -->
+        <div class="floating-elements">
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="{% static 'images/logo.jpg' %}" alt="Logo">
+                </div>
+                <span class="brand-name">AgroConnect</span>
+            </div>
+
+            <a href="{% url 'dashboard' %}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Dashboard</span>
+            </a>
+        </nav>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Page Header -->
+            <section class="page-header">
+                <div class="page-header-content">
+                    <div class="page-badge">
+                        <i class="fas fa-tractor"></i>
+                        <span>Farm Equipment Rental</span>
+                    </div>
+                    <h1 class="page-title">Equipment Available for <span>Rent</span> 🚜</h1>
+                    <p class="page-subtitle">
+                        Browse and rent high-quality farm machinery from verified farmers near you.
+                        Find tractors, harvesters, and more!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Profile Warning -->
+            {% if not profile_complete %}
+            <div class="warning-alert">
+                <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="alert-content">
+                    <strong>Complete Your Profile</strong>
+                    <span>
+                        Please complete your profile to request rentals. Missing: {{ missing_fields|join:", " }}.
+                        <a href="{% url 'profile' %}">Go to Profile →</a>
+                    </span>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <form id="rent-search-form" method="get" action="" class="search-form">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" name="q" value="{{ q|default:'' }}" class="search-input"
+                            placeholder="Search by name or brand (e.g., Tractor, John Deere)">
+                    </div>
+                    <button type="submit" class="search-btn primary">
+                        <i class="fas fa-search"></i>
+                        <span>Search</span>
+                    </button>
+                    {% if q %}
+                    <a href="?" class="search-btn secondary">
+                        <i class="fas fa-times"></i>
+                        <span>Clear</span>
+                    </a>
+                    {% endif %}
+                    <button type="button" id="useMyLocation" class="search-btn location">
+                        <i class="fas fa-map-marker-alt loc-icon"></i>
+                        <span class="loc-text">Use My Location</span>
+                    </button>
+                </form>
+                {% if q %}
+                <div class="search-results-info">
+                    Showing results for: <strong>{{ q }}</strong>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Equipment Grid -->
+            <div class="equipment-grid">
+                {% for equipment in equipments %}
+                {% if equipment.is_booked %}
+                <!-- Booked Equipment Card -->
+                <div class="equipment-card booked">
+                    <span class="availability-badge booked">Booked</span>
+                    <div class="image-rotator" data-interval="2500">
+                        {% if equipment.images.all %}
+                        {% for img in equipment.images.all %}
+                        <img class="rotator-frame {% if forloop.first %}active{% endif %}" src="{{ img.image.url }}"
+                            alt="{{ equipment.name }}">
+                        {% endfor %}
+                        {% else %}
+                        <div class="no-image">
+                            <i class="fas fa-image"></i>
+                            <span>No Image Available</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-content">
+                        <h3 class="equipment-name">
+                            <i class="fas fa-tractor"></i>
+                            {{ equipment.name }}
+                        </h3>
+                        <div class="equipment-price">
+                            <div class="price-tag">
+                                ₹{{ equipment.rent_price_per_day }}
+                                <small>/day</small>
+                            </div>
+                        </div>
+                        {% if equipment.seller.location or equipment.distance_km %}
+                        <div class="equipment-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>
+                                {% if equipment.seller.location %}{{ equipment.seller.location }}{% endif %}
+                            </span>
+                            {% if equipment.distance_km %}
+                            <span class="distance-badge">{{ equipment.distance_km|floatformat:1 }} km away</span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="booked-overlay">
+                        <i class="fas fa-ban"></i>
+                        Already Booked
+                    </div>
+                </div>
+                {% else %}
+                <!-- Available Equipment Card -->
+                <a href="{% url 'equipment_detail' equipment.id %}" class="equipment-card">
+                    <span class="availability-badge available">Available</span>
+                    <div class="image-rotator" data-interval="2500">
+                        {% if equipment.images.all %}
+                        {% for img in equipment.images.all %}
+                        <img class="rotator-frame {% if forloop.first %}active{% endif %}" src="{{ img.image.url }}"
+                            alt="{{ equipment.name }}">
+                        {% endfor %}
+                        {% else %}
+                        <div class="no-image">
+                            <i class="fas fa-image"></i>
+                            <span>No Image Available</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-content">
+                        <h3 class="equipment-name">
+                            <i class="fas fa-tractor"></i>
+                            {{ equipment.name }}
+                        </h3>
+                        <div class="equipment-price">
+                            <div class="price-tag">
+                                ₹{{ equipment.rent_price_per_day }}
+                                <small>/day</small>
+                            </div>
+                        </div>
+                        {% if equipment.seller.location or equipment.distance_km %}
+                        <div class="equipment-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>
+                                {% if equipment.seller.location %}{{ equipment.seller.location }}{% endif %}
+                            </span>
+                            {% if equipment.distance_km %}
+                            <span class="distance-badge">{{ equipment.distance_km|floatformat:1 }} km away</span>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        <div class="view-details">
+                            <span>View Details</span>
+                            <div class="view-details-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% endif %}
+                {% empty %}
+                <!-- Empty State -->
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <div class="empty-state-icon">🚜</div>
+                    <h3>No Equipment Available</h3>
+                    <p>There's no equipment available for rent at the moment. Please check back later!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2024 <a href="#">AgroConnect</a>. Growing Together 🌱</p>
+        </footer>
+    </div>
+
+    <script>
+        // Profile check
+        (function () {
+            const profileComplete = document.body.dataset.profileComplete === 'true';
+            if (!profileComplete) {
+                const cards = document.querySelectorAll('.equipment-card[href]');
+                cards.forEach(a => {
+                    a.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        alert('Please complete your profile before making a rent request. You will be redirected to your profile page.');
+                        window.location.href = "{% url 'profile' %}";
+                    });
+                });
+            }
+        })();
+
+        // Location functionality
+        const btn = document.getElementById('useMyLocation');
+        if (btn && 'geolocation' in navigator) {
+            btn.addEventListener('click', () => {
+                const text = btn.querySelector('.loc-text');
+                const icon = btn.querySelector('.loc-icon');
+                const prev = text ? text.textContent : '';
+
+                if (text) text.textContent = 'Getting location…';
+                if (icon) icon.className = 'loading-spinner';
+                btn.disabled = true;
+
+                navigator.geolocation.getCurrentPosition(
+                    pos => {
+                        const { latitude, longitude } = pos.coords;
+                        const url = new URL(window.location.href);
+                        url.searchParams.set('lat', latitude.toString());
+                        url.searchParams.set('lng', longitude.toString());
+                        window.location.href = url.toString();
+                    },
+                    err => {
+                        alert('Unable to get your location: ' + (err && err.message ? err.message : 'Unknown error'));
+                        if (text) text.textContent = prev;
+                        if (icon) icon.className = 'fas fa-map-marker-alt loc-icon';
+                        btn.disabled = false;
+                    },
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                );
+            });
+        }
+
+        // Image rotator per card
+        const rotators = document.querySelectorAll('.image-rotator');
+        rotators.forEach(rot => {
+            const frames = rot.querySelectorAll('.rotator-frame');
+            if (!frames || frames.length <= 1) return;
+            let idx = 0;
+            const intervalMs = parseInt(rot.getAttribute('data-interval') || '2500', 10);
+            setInterval(() => {
+                frames[idx].classList.remove('active');
+                idx = (idx + 1) % frames.length;
+                frames[idx].classList.add('active');
+            }, intervalMs);
+        });
+    </script>
+</body>
+
+</html>

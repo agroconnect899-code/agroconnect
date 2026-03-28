@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Notifications - AgroConnect</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #059669;
+            --secondary-green: #10b981;
+            --light-green: #34d399;
+            --mint: #6ee7b7;
+            --pale-mint: #a7f3d0;
+
+            --sky-blue: #0ea5e9;
+            --light-blue: #38bdf8;
+            --pale-blue: #7dd3fc;
+
+            --golden: #f59e0b;
+            --orange: #fb923c;
+            --coral: #f97316;
+
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --light-gray: #f1f5f9;
+            --gray: #94a3b8;
+            --dark-gray: #475569;
+            --dark: #1e293b;
+
+            --danger: #ef4444;
+            --success: #22c55e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==================== BEAUTIFUL BACKGROUND ==================== */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sky-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 20%, #93c5fd 40%, #60a5fa 60%, #3b82f6 80%, #2563eb 100%);
+        }
+
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 100px;
+            filter: blur(1px);
+        }
+
+        .cloud-1 {
+            width: 180px;
+            height: 50px;
+            top: 8%;
+            left: 10%;
+            animation: floatCloud 60s linear infinite;
+        }
+
+        .cloud-2 {
+            width: 150px;
+            height: 45px;
+            top: 15%;
+            left: 50%;
+            animation: floatCloud 55s linear infinite;
+        }
+
+        .cloud-3 {
+            width: 200px;
+            height: 55px;
+            top: 5%;
+            left: 70%;
+            animation: floatCloud 65s linear infinite;
+        }
+
+        .cloud-4 {
+            width: 130px;
+            height: 40px;
+            top: 20%;
+            left: 30%;
+            animation: floatCloud 50s linear infinite;
+        }
+
+        @keyframes floatCloud {
+            0% {
+                transform: translateX(100vw);
+            }
+
+            100% {
+                transform: translateX(-300px);
+            }
+        }
+
+        .hills {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%;
+        }
+
+        .hill {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .hill-1 {
+            width: 120%;
+            height: 100%;
+            left: -10%;
+            background: linear-gradient(180deg, #86efac 0%, #4ade80 30%, #22c55e 70%, #16a34a 100%);
+        }
+
+        .hill-2 {
+            width: 80%;
+            height: 70%;
+            left: 50%;
+            background: linear-gradient(180deg, #6ee7b7 0%, #34d399 30%, #10b981 70%, #059669 100%);
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-title i {
+            color: var(--primary-green);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            background: white;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .notification-item.unread {
+            border-left-color: var(--primary-green);
+            background: rgba(5, 150, 105, 0.03);
+        }
+
+        .notification-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .notification-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-message {
+            color: var(--dark);
+            font-weight: 500;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .notification-time {
+            color: var(--gray);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-link {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .action-link:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 28px;
+            padding: 40px;
+            max-width: 400px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background">
+        <div class="sky-gradient"></div>
+        <div class="clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+        <div class="hills">
+            <div class="hill hill-1"></div>
+            <div class="hill hill-2"></div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <nav class="navbar">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a href="{% url 'dashboard' %}"
+                    style="text-decoration: none; color: var(--primary-green); font-size: 1.2rem;">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <span class="brand-name">AgroConnect</span>
+            </div>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline" style="padding: 8px 16px;">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+        </nav>
+
+        <div class="content">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-bell"></i>
+                        Notifications
+                    </h2>
+                    <div style="display: flex; gap: 12px;">
+                        {% if notifications %}
+                        <a href="{% url 'mark_all_notifications_read' %}" class="btn btn-outline">
+                            <i class="fas fa-check-double"></i> Mark All
+                        </a>
+                        <button onclick="showClearModal()" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="notifications-list">
+                    {% if notifications %}
+                    {% for n in notifications %}
+                    <div class="notification-item {% if not n.is_read %}unread{% endif %}">
+                        <div class="notification-icon">
+                            {% if n.equipment_request %}
+                            <i class="fas fa-tractor"></i>
+                            {% else %}
+                            <i class="fas fa-bell"></i>
+                            {% endif %}
+                        </div>
+                        <div class="notification-content">
+                            <p class="notification-message">{{ n.message }}</p>
+                            <div class="notification-time">
+                                <i class="fas fa-clock"></i>
+                                {{ n.created_at|timesince }} ago
+                            </div>
+                        </div>
+                        <div class="notification-actions">
+                            {% if not n.is_read %}
+                            <a href="{% url 'mark_notification_as_read' n.id %}" class="action-link"
+                                title="Mark as read">
+                                <i class="fas fa-check"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="empty-state">
+                        <span class="empty-icon">🍃</span>
+                        <h3>All Caught Up!</h3>
+                        <p style="color: var(--gray);">No new notifications at the moment.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="clearModal" class="modal-overlay">
+        <div class="modal">
+            <div style="font-size: 3rem; color: var(--danger); margin-bottom: 20px;">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h3>Clear All Notifications?</h3>
+            <p style="color: var(--gray); margin-bottom: 30px;">This action cannot be undone.</p>
+            <div style="display: flex; gap: 12px; justify-content: center;">
+                <button onclick="hideClearModal()" class="btn btn-outline">Cancel</button>
+                <button onclick="confirmClear()" class="btn btn-danger">Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showClearModal() {
+            document.getElementById('clearModal').classList.add('show');
+        }
+        function hideClearModal() {
+            document.getElementById('clearModal').classList.remove('show');
+        }
+        function confirmClear() {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = "{% url 'clear_all_notifications' %}";
+            const csrf = document.createElement('input');
+            csrf.type = 'hidden';
+            csrf.name = 'csrfmiddlewaretoken';
+            csrf.value = '{{ csrf_token }}';
+            form.appendChild(csrf);
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+</body>
+
+</html>

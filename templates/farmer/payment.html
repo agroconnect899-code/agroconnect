@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay Deposit - AgroConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        :root {
+            --primary-green: #059669;
+            --secondary-green: #10b981;
+            --light-green: #34d399;
+            --mint: #6ee7b7;
+            --pale-mint: #a7f3d0;
+
+            --sky-blue: #0ea5e9;
+            --light-blue: #38bdf8;
+            --pale-blue: #7dd3fc;
+
+            --golden: #f59e0b;
+            --orange: #fb923c;
+            --coral: #f97316;
+
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --light-gray: #f1f5f9;
+            --gray: #94a3b8;
+            --dark-gray: #475569;
+            --dark: #1e293b;
+
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --purple: #8b5cf6;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==================== BEAUTIFUL BACKGROUND ==================== */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Gradient Sky */
+        .sky-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg,
+                    #dbeafe 0%,
+                    #bfdbfe 20%,
+                    #93c5fd 40%,
+                    #60a5fa 60%,
+                    #3b82f6 80%,
+                    #2563eb 100%);
+        }
+
+        /* Soft clouds */
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 100px;
+            filter: blur(1px);
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 180px;
+            height: 50px;
+            top: 8%;
+            left: 10%;
+            animation: floatCloud 60s linear infinite;
+        }
+
+        .cloud-1::before {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 25px;
+        }
+
+        .cloud-1::after {
+            width: 90px;
+            height: 90px;
+            top: -45px;
+            left: 70px;
+        }
+
+        .cloud-2 {
+            width: 150px;
+            height: 45px;
+            top: 15%;
+            left: 50%;
+            animation: floatCloud 55s linear infinite;
+            animation-delay: -20s;
+        }
+
+        .cloud-2::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 20px;
+        }
+
+        .cloud-2::after {
+            width: 75px;
+            height: 75px;
+            top: -38px;
+            left: 60px;
+        }
+
+        .cloud-3 {
+            width: 200px;
+            height: 55px;
+            top: 5%;
+            left: 70%;
+            animation: floatCloud 65s linear infinite;
+            animation-delay: -35s;
+        }
+
+        .cloud-3::before {
+            width: 80px;
+            height: 80px;
+            top: -40px;
+            left: 30px;
+        }
+
+        .cloud-3::after {
+            width: 100px;
+            height: 100px;
+            top: -50px;
+            left: 85px;
+        }
+
+        .cloud-4 {
+            width: 130px;
+            height: 40px;
+            top: 20%;
+            left: 30%;
+            animation: floatCloud 50s linear infinite;
+            animation-delay: -10s;
+        }
+
+        .cloud-4::before {
+            width: 55px;
+            height: 55px;
+            top: -28px;
+            left: 18px;
+        }
+
+        .cloud-4::after {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 55px;
+        }
+
+        @keyframes floatCloud {
+            0% {
+                transform: translateX(100vw);
+            }
+
+            100% {
+                transform: translateX(-300px);
+            }
+        }
+
+        /* Rolling Hills */
+        .hills {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%;
+        }
+
+        .hill {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .hill-1 {
+            width: 120%;
+            height: 100%;
+            left: -10%;
+            background: linear-gradient(180deg, #86efac 0%, #4ade80 30%, #22c55e 70%, #16a34a 100%);
+        }
+
+        .hill-2 {
+            width: 80%;
+            height: 70%;
+            left: 50%;
+            background: linear-gradient(180deg, #6ee7b7 0%, #34d399 30%, #10b981 70%, #059669 100%);
+        }
+
+        .hill-3 {
+            width: 70%;
+            height: 55%;
+            left: -15%;
+            background: linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 30%, #34d399 70%, #10b981 100%);
+        }
+
+        .hill-4 {
+            width: 60%;
+            height: 45%;
+            right: -10%;
+            background: linear-gradient(180deg, #bbf7d0 0%, #86efac 30%, #4ade80 70%, #22c55e 100%);
+        }
+
+        /* Grass texture */
+        .grass-pattern {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35%;
+            opacity: 0.3;
+            background-image: repeating-linear-gradient(90deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(22, 163, 74, 0.3) 10px,
+                    rgba(22, 163, 74, 0.3) 11px);
+        }
+
+        /* Floating leaves */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            font-size: 1.4rem;
+            opacity: 0.5;
+            animation: floatLeaf 20s ease-in-out infinite;
+        }
+
+        .floating-leaf:nth-child(1) {
+            top: 25%;
+            left: 5%;
+            color: #22c55e;
+            animation-delay: 0s;
+        }
+
+        .floating-leaf:nth-child(2) {
+            top: 40%;
+            left: 92%;
+            color: #16a34a;
+            animation-delay: -4s;
+            font-size: 1.2rem;
+        }
+
+        .floating-leaf:nth-child(3) {
+            top: 20%;
+            left: 85%;
+            color: #4ade80;
+            animation-delay: -8s;
+            font-size: 1.6rem;
+        }
+
+        .floating-leaf:nth-child(4) {
+            top: 50%;
+            left: 8%;
+            color: #86efac;
+            animation-delay: -12s;
+        }
+
+        .floating-leaf:nth-child(5) {
+            top: 60%;
+            left: 95%;
+            color: #22c55e;
+            animation-delay: -16s;
+            font-size: 1.3rem;
+        }
+
+        .floating-leaf:nth-child(6) {
+            top: 35%;
+            left: 3%;
+            color: #10b981;
+            animation-delay: -6s;
+            font-size: 1.1rem;
+        }
+
+        @keyframes floatLeaf {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(-5deg);
+            }
+
+            75% {
+                transform: translateY(-25px) rotate(15deg);
+            }
+        }
+
+        /* Birds */
+        .birds {
+            position: absolute;
+            top: 10%;
+            left: 0;
+            width: 100%;
+            height: 25%;
+            pointer-events: none;
+        }
+
+        .bird {
+            position: absolute;
+            font-size: 0.9rem;
+            color: #1e3a5f;
+            opacity: 0.4;
+            animation: flyBird 25s linear infinite;
+        }
+
+        .bird:nth-child(1) {
+            top: 30%;
+            animation-duration: 22s;
+        }
+
+        .bird:nth-child(2) {
+            top: 50%;
+            animation-duration: 28s;
+            animation-delay: -10s;
+            font-size: 0.7rem;
+        }
+
+        .bird:nth-child(3) {
+            top: 70%;
+            animation-duration: 30s;
+            animation-delay: -18s;
+            font-size: 0.8rem;
+        }
+
+        @keyframes flyBird {
+            0% {
+                left: -5%;
+                transform: translateY(0);
+            }
+
+            25% {
+                transform: translateY(-12px);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
+
+            75% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                left: 105%;
+                transform: translateY(0);
+            }
+        }
+
+        /* Small flowers on hills */
+        .flowers {
+            position: absolute;
+            bottom: 15%;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 1rem;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(1) {
+            bottom: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .flower:nth-child(2) {
+            bottom: 25%;
+            left: 25%;
+            animation-delay: -0.5s;
+            font-size: 0.8rem;
+        }
+
+        .flower:nth-child(3) {
+            bottom: 18%;
+            left: 40%;
+            animation-delay: -1s;
+        }
+
+        .flower:nth-child(4) {
+            bottom: 22%;
+            left: 55%;
+            animation-delay: -1.5s;
+            font-size: 0.9rem;
+        }
+
+        .flower:nth-child(5) {
+            bottom: 20%;
+            left: 70%;
+            animation-delay: -2s;
+        }
+
+        .flower:nth-child(6) {
+            bottom: 24%;
+            left: 85%;
+            animation-delay: -2.5s;
+            font-size: 0.85rem;
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* Floating payment icons */
+        .floating-coins {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-coin {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.15;
+            color: var(--golden);
+            animation: floatUp 22s ease-in-out infinite;
+        }
+
+        .floating-coin:nth-child(1) {
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-coin:nth-child(2) {
+            left: 18%;
+            animation-delay: -5s;
+            font-size: 1.2rem;
+        }
+
+        .floating-coin:nth-child(3) {
+            left: 70%;
+            animation-delay: -10s;
+            font-size: 1.8rem;
+        }
+
+        .floating-coin:nth-child(4) {
+            left: 88%;
+            animation-delay: -15s;
+        }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -10%;
+                transform: rotate(0deg) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.15;
+            }
+
+            90% {
+                opacity: 0.15;
+            }
+
+            100% {
+                bottom: 110%;
+                transform: rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* Floating credit cards */
+        .floating-cards {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-card {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.12;
+            color: var(--primary-green);
+            animation: floatCard 28s ease-in-out infinite;
+        }
+
+        .floating-card:nth-child(1) {
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+        .floating-card:nth-child(2) {
+            left: 45%;
+            animation-delay: -10s;
+            font-size: 1.4rem;
+        }
+
+        .floating-card:nth-child(3) {
+            left: 82%;
+            animation-delay: -18s;
+            font-size: 2rem;
+        }
+
+        @keyframes floatCard {
+            0% {
+                bottom: -15%;
+                transform: rotate(-10deg) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.12;
+            }
+
+            50% {
+                transform: rotate(10deg) scale(1.1);
+            }
+
+            90% {
+                opacity: 0.12;
+            }
+
+            100% {
+                bottom: 115%;
+                transform: rotate(-5deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .back-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .back-btn:hover i {
+            transform: translateX(-5px);
+        }
+
+        /* Content */
+        .content {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        /* Payment Card */
+        .payment-card {
+            background: white;
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(52, 211, 153, 0.04));
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .payment-card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Payment Header */
+        .payment-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .payment-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            border-radius: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            font-size: 2.2rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(5, 150, 105, 0.35);
+            animation: cardPulse 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes cardPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(5, 150, 105, 0.35);
+            }
+
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(5, 150, 105, 0.45);
+            }
+        }
+
+        .payment-icon::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px solid rgba(16, 185, 129, 0.25);
+            border-radius: 30px;
+            animation: iconRing 2s ease-in-out infinite;
+        }
+
+        @keyframes iconRing {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.08);
+                opacity: 0.5;
+            }
+        }
+
+        .payment-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .payment-title span {
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .payment-subtitle {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Equipment Section */
+        .equipment-section {
+            background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .equipment-section::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            border-radius: 5px 0 0 5px;
+        }
+
+        .equipment-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .equipment-label i {
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+
+        .equipment-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-left: 5px;
+        }
+
+        .equipment-name i {
+            color: var(--primary-green);
+            font-size: 1rem;
+        }
+
+        /* Amount Section */
+        .amount-section {
+            background: var(--light-gray);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 28px;
+            border: 2px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .amount-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .amount-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .amount-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .amount-row.total {
+            border-top: 2px dashed var(--mint);
+            margin-top: 15px;
+            padding-top: 18px;
+        }
+
+        .amount-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .amount-label i {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .amount-label i.deposit {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: var(--golden);
+        }
+
+        .amount-label i.fee {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: var(--info);
+        }
+
+        .amount-label i.total {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+        }
+
+        .amount-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .total-amount {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .total-label {
+            color: var(--gray);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .total-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .total-description {
+            color: var(--gray);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .total-description i {
+            color: var(--primary-green);
+        }
+
+        /* Payment Button */
+        .payment-button {
+            width: 100%;
+            padding: 18px 36px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(5, 150, 105, 0.35);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .payment-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .payment-button:hover::before {
+            left: 100%;
+        }
+
+        .payment-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(5, 150, 105, 0.45);
+        }
+
+        .payment-button:active {
+            transform: translateY(-1px);
+        }
+
+        .payment-button i {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .payment-button:hover i {
+            transform: scale(1.15);
+        }
+
+        /* Loading State */
+        .payment-button.loading {
+            opacity: 0.9;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .payment-button.loading i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Success State */
+        .payment-button.success {
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* Security Section */
+        .security-section {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            border-radius: 18px;
+            padding: 22px;
+            margin-top: 25px;
+            border: 1px solid #86efac;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .security-section::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+            border-radius: 5px 0 0 5px;
+        }
+
+        .security-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .security-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+        }
+
+        .security-title {
+            color: #15803d;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .security-text {
+            color: #166534;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            padding-left: 54px;
+        }
+
+        .security-badges {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            padding-left: 54px;
+            flex-wrap: wrap;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: white;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+            border: 1px solid #86efac;
+        }
+
+        .security-badge i {
+            color: #22c55e;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            font-size: 0.9rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer a {
+            color: #fef3c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #047857, var(--primary-green));
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand-name {
+                font-size: 1.3rem;
+            }
+
+            .content {
+                padding: 0 15px;
+                margin: 20px auto;
+            }
+
+            .payment-card {
+                padding: 30px 22px;
+            }
+
+            .payment-title {
+                font-size: 1.6rem;
+            }
+
+            .total-value {
+                font-size: 2.2rem;
+            }
+
+            .payment-button {
+                padding: 16px 28px;
+                font-size: 1rem;
+            }
+
+            .amount-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .amount-value {
+                padding-left: 50px;
+            }
+
+            .security-text,
+            .security-badges {
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .payment-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 1.8rem;
+            }
+
+            .equipment-name {
+                font-size: 1.1rem;
+            }
+
+            .total-value {
+                font-size: 2rem;
+            }
+
+            .security-badges {
+                flex-direction: column;
+            }
+
+            .back-btn span {
+                display: none;
+            }
+
+            .back-btn {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Beautiful Background -->
+    <div class="background">
+        <div class="sky-gradient"></div>
+
+        <!-- Clouds -->
+        <div class="clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+        </div>
+
+        <!-- Birds -->
+        <div class="birds">
+            <div class="bird">🐦</div>
+            <div class="bird">🐦</div>
+            <div class="bird">🐦</div>
+        </div>
+
+        <!-- Rolling Hills -->
+        <div class="hills">
+            <div class="hill hill-1"></div>
+            <div class="hill hill-2"></div>
+            <div class="hill hill-3"></div>
+            <div class="hill hill-4"></div>
+            <div class="grass-pattern"></div>
+        </div>
+
+        <!-- Flowers -->
+        <div class="flowers">
+            <div class="flower">🌸</div>
+            <div class="flower">🌼</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌻</div>
+            <div class="flower">🌷</div>
+            <div class="flower">🌸</div>
+        </div>
+
+        <!-- Floating Leaves -->
+        <div class="floating-elements">
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+        </div>
+
+        <!-- Floating Coins -->
+        <div class="floating-coins">
+            <div class="floating-coin"><i class="fas fa-coins"></i></div>
+            <div class="floating-coin"><i class="fas fa-coins"></i></div>
+            <div class="floating-coin"><i class="fas fa-coins"></i></div>
+            <div class="floating-coin"><i class="fas fa-money-bill-wave"></i></div>
+        </div>
+
+        <!-- Floating Credit Cards -->
+        <div class="floating-cards">
+            <div class="floating-card"><i class="fas fa-credit-card"></i></div>
+            <div class="floating-card"><i class="fas fa-credit-card"></i></div>
+            <div class="floating-card"><i class="fas fa-credit-card"></i></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="{% static 'images/logo.jpg' %}" alt="Logo">
+                </div>
+                <span class="brand-name">AgroConnect</span>
+            </div>
+
+            <a href="{% url 'dashboard' %}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Dashboard</span>
+            </a>
+        </nav>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Payment Card -->
+            <div class="payment-card">
+                <div class="payment-card-content">
+                    <!-- Header -->
+                    <div class="payment-header">
+                        <div class="payment-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h1 class="payment-title">Secure <span>Payment</span> 💳</h1>
+                        <p class="payment-subtitle">Complete your equipment rental deposit</p>
+                    </div>
+
+                    <!-- Equipment Section -->
+                    <div class="equipment-section">
+                        <div class="equipment-label">
+                            <i class="fas fa-tractor"></i>
+                            <span>Equipment Details</span>
+                        </div>
+                        <div class="equipment-name">
+                            <i class="fas fa-check-circle"></i>
+                            {{ req.equipment.name }}
+                        </div>
+                    </div>
+
+                    <!-- Amount Section -->
+                    <div class="amount-section">
+                        <div class="amount-row">
+                            <div class="amount-label">
+                                <i class="fas fa-shield-alt deposit"></i>
+                                <span>Security Deposit</span>
+                            </div>
+                            <div class="amount-value">₹{{ deposit_amount }}</div>
+                        </div>
+
+                        <div class="amount-row">
+                            <div class="amount-label">
+                                <i class="fas fa-percentage fee"></i>
+                                <span>Platform Service Fee</span>
+                            </div>
+                            <div class="amount-value">₹{{ platform_fee }}</div>
+                        </div>
+
+                        <div class="total-amount">
+                            <div class="total-label">Total Payable</div>
+                            <div class="total-value">₹{{ amount }}</div>
+                            <div class="total-description">
+                                <i class="fas fa-lock"></i>
+                                Secure payment via Razorpay
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Button -->
+                    <button id="payBtn" class="payment-button">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Proceed to Pay ₹{{ amount }}</span>
+                    </button>
+
+                    <!-- Security Section -->
+                    <div class="security-section">
+                        <div class="security-header">
+                            <div class="security-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="security-title">100% Secure Payment</div>
+                        </div>
+                        <p class="security-text">
+                            Your payment is protected with 256-bit SSL encryption. We use Razorpay's secure payment
+                            gateway to ensure your financial information remains safe.
+                        </p>
+                        <div class="security-badges">
+                            <div class="security-badge">
+                                <i class="fas fa-lock"></i>
+                                <span>SSL Encrypted</span>
+                            </div>
+                            <div class="security-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span>PCI DSS Compliant</span>
+                            </div>
+                            <div class="security-badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Secure Gateway</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 <a href="#">AgroConnect</a>. Growing Together 🌱</p>
+        </footer>
+    </div>
+
+    <script>
+        // Parallax effect on mouse move for floating elements
+        document.addEventListener('mousemove', function (e) {
+            const leaves = document.querySelectorAll('.floating-leaf');
+            const coins = document.querySelectorAll('.floating-coin');
+            const cards = document.querySelectorAll('.floating-card');
+            const x = (e.clientX / window.innerWidth - 0.5) * 10;
+            const y = (e.clientY / window.innerHeight - 0.5) * 10;
+
+            leaves.forEach((leaf, index) => {
+                const speed = (index + 1) * 0.3;
+                leaf.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+
+            coins.forEach((coin, index) => {
+                const speed = (index + 1) * 0.2;
+                coin.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+
+            cards.forEach((card, index) => {
+                const speed = (index + 1) * 0.25;
+                card.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Razorpay Integration
+        var options = {
+            "key": "{{ razorpay_key }}",
+            "amount": "{{ amount|floatformat:2|add:'0' }}",
+            "currency": "{{ currency }}",
+            "name": "AgroConnect",
+            "description": "Deposit Payment for {{ req.equipment.name }}",
+            "order_id": "{{ order_id }}",
+            "handler": function (response) {
+                showPaymentSuccess();
+                setTimeout(() => {
+                    window.location.href = "{{ callback_url }}?razorpay_payment_id=" + response.razorpay_payment_id + "&razorpay_order_id=" + response.razorpay_order_id;
+                }, 2000);
+            },
+            "prefill": {
+                "name": "{{ req.buyer.name }}",
+                "email": "{{ req.buyer.email }}"
+            },
+            "theme": {
+                "color": "#059669"
+            },
+            "modal": {
+                "ondismiss": function () {
+                    resetPaymentButton();
+                }
+            }
+        };
+
+        var rzp1 = new Razorpay(options);
+
+        document.getElementById('payBtn').onclick = function (e) {
+            e.preventDefault();
+            setLoadingState();
+            rzp1.open();
+        }
+
+        function setLoadingState() {
+            const button = document.getElementById('payBtn');
+            button.classList.add('loading');
+            button.innerHTML = '<i class="fas fa-spinner"></i> <span>Processing...</span>';
+        }
+
+        function resetPaymentButton() {
+            const button = document.getElementById('payBtn');
+            button.classList.remove('loading');
+            button.innerHTML = '<i class="fas fa-credit-card"></i> <span>Proceed to Pay ₹{{ amount }}</span>';
+        }
+
+        function showPaymentSuccess() {
+            const button = document.getElementById('payBtn');
+            button.classList.remove('loading');
+            button.classList.add('success');
+            button.innerHTML = '<i class="fas fa-check-circle"></i> <span>Payment Successful!</span>';
+
+            // Add confetti effect
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#22c55e', '#10b981', '#fbbf24', '#3b82f6', '#8b5cf6'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    width: 10px;
+                    height: 10px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    left: ${Math.random() * 100}vw;
+                    top: -10px;
+                    border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+                    z-index: 10000;
+                    animation: confettiFall ${2 + Math.random() * 2}s ease-out forwards;
+                    animation-delay: ${Math.random() * 0.5}s;
+                `;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // Add confetti animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confettiFall {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Handle payment errors
+        rzp1.on('payment.failed', function (response) {
+            resetPaymentButton();
+
+            // Show error notification
+            showErrorNotification(response.error.description);
+        });
+
+        function showErrorNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                background: white;
+                color: #dc2626;
+                padding: 20px 28px;
+                border-radius: 16px;
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                font-family: 'Poppins', sans-serif;
+                animation: slideInRight 0.5s ease;
+                box-shadow: 0 10px 40px rgba(220, 38, 38, 0.25);
+                border-left: 5px solid #dc2626;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-exclamation-circle" style="font-size: 1.5rem;"></i>
+                <div>
+                    <div style="font-weight: 700; margin-bottom: 4px; color: #1e293b;">Payment Failed</div>
+                    <div style="font-size: 0.9rem; color: #64748b;">${message}</div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease forwards';
+                setTimeout(() => notification.remove(), 500);
+            }, 5000);
+        }
+
+        // Add slide animations
+        const slideStyle = document.createElement('style');
+        slideStyle.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(slideStyle);
+    </script>
+
+    {% csrf_token %}
+</body>
+
+</html>

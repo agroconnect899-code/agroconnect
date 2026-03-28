@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - {{ product.product_name }} | AgroConnect</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        :root {
+            --primary-green: #059669;
+            --secondary-green: #10b981;
+            --light-green: #34d399;
+            --mint: #6ee7b7;
+            --pale-mint: #a7f3d0;
+
+            --sky-blue: #0ea5e9;
+            --light-blue: #38bdf8;
+
+            --golden: #f59e0b;
+            --orange: #fb923c;
+
+            --white: #ffffff;
+            --light-gray: #f1f5f9;
+            --gray: #94a3b8;
+            --dark-gray: #475569;
+            --dark: #1e293b;
+
+            --danger: #ef4444;
+            --success: #22c55e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==================== BEAUTIFUL BACKGROUND ==================== */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sky-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 20%, #93c5fd 40%, #60a5fa 60%, #3b82f6 80%, #2563eb 100%);
+        }
+
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 100px;
+            filter: blur(1px);
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 180px;
+            height: 50px;
+            top: 8%;
+            left: 10%;
+            animation: floatCloud 60s linear infinite;
+        }
+
+        .cloud-1::before {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 25px;
+        }
+
+        .cloud-1::after {
+            width: 90px;
+            height: 90px;
+            top: -45px;
+            left: 70px;
+        }
+
+        .cloud-2 {
+            width: 150px;
+            height: 45px;
+            top: 15%;
+            left: 50%;
+            animation: floatCloud 55s linear infinite;
+            animation-delay: -20s;
+        }
+
+        .cloud-2::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 20px;
+        }
+
+        .cloud-2::after {
+            width: 75px;
+            height: 75px;
+            top: -38px;
+            left: 60px;
+        }
+
+        .cloud-3 {
+            width: 200px;
+            height: 55px;
+            top: 5%;
+            left: 70%;
+            animation: floatCloud 65s linear infinite;
+            animation-delay: -35s;
+        }
+
+        .cloud-3::before {
+            width: 80px;
+            height: 80px;
+            top: -40px;
+            left: 30px;
+        }
+
+        .cloud-3::after {
+            width: 100px;
+            height: 100px;
+            top: -50px;
+            left: 85px;
+        }
+
+        @keyframes floatCloud {
+            0% {
+                transform: translateX(100vw);
+            }
+
+            100% {
+                transform: translateX(-300px);
+            }
+        }
+
+        .hills {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+        }
+
+        .hill {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .hill-1 {
+            width: 120%;
+            height: 100%;
+            left: -10%;
+            background: linear-gradient(180deg, #86efac 0%, #4ade80 30%, #22c55e 70%, #16a34a 100%);
+        }
+
+        .hill-2 {
+            width: 80%;
+            height: 70%;
+            left: 50%;
+            background: linear-gradient(180deg, #6ee7b7 0%, #34d399 30%, #10b981 70%, #059669 100%);
+        }
+
+        .hill-3 {
+            width: 70%;
+            height: 55%;
+            left: -15%;
+            background: linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 30%, #34d399 70%, #10b981 100%);
+        }
+
+        .hill-4 {
+            width: 60%;
+            height: 45%;
+            right: -10%;
+            background: linear-gradient(180deg, #bbf7d0 0%, #86efac 30%, #4ade80 70%, #22c55e 100%);
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.4;
+            animation: floatLeaf 20s ease-in-out infinite;
+        }
+
+        .floating-leaf:nth-child(1) {
+            top: 25%;
+            left: 5%;
+            color: #22c55e;
+        }
+
+        .floating-leaf:nth-child(2) {
+            top: 40%;
+            left: 92%;
+            color: #16a34a;
+            animation-delay: -4s;
+        }
+
+        .floating-leaf:nth-child(3) {
+            top: 50%;
+            left: 8%;
+            color: #4ade80;
+            animation-delay: -8s;
+        }
+
+        .floating-leaf:nth-child(4) {
+            top: 35%;
+            left: 85%;
+            color: #86efac;
+            animation-delay: -12s;
+        }
+
+        @keyframes floatLeaf {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(10deg);
+            }
+        }
+
+        .birds {
+            position: absolute;
+            top: 10%;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            pointer-events: none;
+        }
+
+        .bird {
+            position: absolute;
+            font-size: 0.8rem;
+            color: #1e3a5f;
+            opacity: 0.3;
+            animation: flyBird 25s linear infinite;
+        }
+
+        .bird:nth-child(1) {
+            top: 30%;
+            animation-duration: 22s;
+        }
+
+        .bird:nth-child(2) {
+            top: 60%;
+            animation-duration: 28s;
+            animation-delay: -10s;
+        }
+
+        @keyframes flyBird {
+            0% {
+                left: -5%;
+            }
+
+            100% {
+                left: 105%;
+            }
+        }
+
+        .flowers {
+            position: absolute;
+            bottom: 12%;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 1rem;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(1) {
+            left: 8%;
+        }
+
+        .flower:nth-child(2) {
+            left: 25%;
+            animation-delay: -0.5s;
+            font-size: 0.8rem;
+        }
+
+        .flower:nth-child(3) {
+            left: 45%;
+            animation-delay: -1s;
+        }
+
+        .flower:nth-child(4) {
+            left: 65%;
+            animation-delay: -1.5s;
+            font-size: 0.9rem;
+        }
+
+        .flower:nth-child(5) {
+            left: 85%;
+            animation-delay: -2s;
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-container {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+        }
+
+        .content {
+            max-width: 1150px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.15));
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+
+        .page-badge i {
+            color: var(--primary-green);
+        }
+
+        .page-badge span {
+            color: var(--primary-green);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .page-title span {
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            animation: fadeInUp 0.6s ease 0.15s both;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            border-color: var(--mint);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            z-index: 2;
+        }
+
+        .product-image-section {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .product-main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-main-image {
+            transform: scale(1.05);
+        }
+
+        .no-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            color: var(--gray);
+            gap: 10px;
+        }
+
+        .no-image-placeholder i {
+            font-size: 3.5rem;
+            color: #cbd5e1;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 3;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-name i {
+            color: var(--primary-green);
+            font-size: 1.1rem;
+        }
+
+        .product-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .product-price-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .price-tag-large {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .price-tag-large small {
+            font-weight: 500;
+            opacity: 0.9;
+            font-size: 0.85rem;
+        }
+
+        .product-details-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--light-gray);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover {
+            background: #e2e8f0;
+            transform: translateX(4px);
+        }
+
+        .detail-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+        }
+
+        .detail-content {
+            flex: 1;
+        }
+
+        .detail-label {
+            font-size: 0.7rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .detail-value {
+            font-size: 0.9rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        /* Order Card */
+        .order-card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .order-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--golden), var(--orange));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .order-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .order-header-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--golden), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .order-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-label i {
+            color: var(--primary-green);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--light-gray);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--gray);
+        }
+
+        .summary-section {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(5, 150, 105, 0.15);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .summary-row:not(:last-child) {
+            border-bottom: 1px dashed #a7f3d0;
+        }
+
+        .summary-row .label {
+            color: var(--dark-gray);
+        }
+
+        .summary-row .value {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .summary-row.fee {
+            font-size: 0.8rem;
+        }
+
+        .summary-row.fee .label,
+        .summary-row.fee .value {
+            color: var(--gray);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            margin-top: 8px;
+            border-top: 2px solid rgba(5, 150, 105, 0.3);
+        }
+
+        .total-row .label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .total-row .value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-green);
+        }
+
+        .error-msg {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px;
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border: 1px solid #fca5a5;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            color: #dc2626;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .error-msg.show {
+            display: flex;
+        }
+
+        .btn-pay {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 26px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(5, 150, 105, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-pay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-pay:hover::before {
+            left: 100%;
+        }
+
+        .btn-pay:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(5, 150, 105, 0.45);
+        }
+
+        .btn-pay:disabled {
+            background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-pay:disabled::before {
+            display: none;
+        }
+
+        .cancel-link {
+            display: block;
+            text-align: center;
+            margin-top: 14px;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .cancel-link:hover {
+            color: var(--danger);
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--light-gray);
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .secure-badge i {
+            color: var(--primary-green);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.85rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer a {
+            color: #fef3c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 15px;
+            }
+
+            .brand-name {
+                font-size: 1.2rem;
+            }
+
+            .content {
+                padding: 0 12px;
+                margin: 20px auto;
+            }
+
+            .page-title {
+                font-size: 1.6rem;
+            }
+
+            .product-info,
+            .order-card {
+                padding: 18px;
+            }
+
+            .product-name {
+                font-size: 1.15rem;
+            }
+
+            .price-tag-large {
+                font-size: 1.05rem;
+                padding: 8px 16px;
+            }
+
+            .nav-btn span {
+                display: none;
+            }
+
+            .product-image-section {
+                height: 200px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Beautiful Background -->
+    <div class="background">
+        <div class="sky-gradient"></div>
+
+        <div class="clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+
+        <div class="birds">
+            <div class="bird">🐦</div>
+            <div class="bird">🐦</div>
+        </div>
+
+        <div class="hills">
+            <div class="hill hill-1"></div>
+            <div class="hill hill-2"></div>
+            <div class="hill hill-3"></div>
+            <div class="hill hill-4"></div>
+        </div>
+
+        <div class="flowers">
+            <div class="flower">🌸</div>
+            <div class="flower">🌼</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌻</div>
+            <div class="flower">🌷</div>
+        </div>
+
+        <div class="floating-elements">
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="{% static 'images/logo.jpg' %}" alt="Logo">
+                </div>
+                <span class="brand-name">AgroConnect</span>
+            </div>
+            <a href="{% url 'food_products_purchase' %}" class="nav-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Back to Products</span>
+            </a>
+        </nav>
+
+        <div class="content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-badge">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Secure Checkout</span>
+                </div>
+                <h1 class="page-title">Complete Your <span>Order</span> 🛒</h1>
+            </div>
+
+            <!-- Checkout Container -->
+            <div class="checkout-container">
+                <!-- Product Card -->
+                <div class="product-card">
+                    <div class="product-image-section">
+                        <span class="product-badge"><i class="fas fa-leaf"></i> Fresh</span>
+                        {% with images=product.images.all %}
+                        {% if images %}
+                        <img src="{{ images.0.image.url }}" alt="{{ product.product_name }}" class="product-main-image">
+                        {% else %}
+                        <div class="no-image-placeholder">
+                            <i class="fas fa-image"></i>
+                            <span>No Image Available</span>
+                        </div>
+                        {% endif %}
+                        {% endwith %}
+                    </div>
+
+                    <div class="product-info">
+                        <h2 class="product-name">
+                            <i class="fas fa-seedling"></i>
+                            {{ product.product_name }}
+                        </h2>
+
+                        {% if product.description %}
+                        <p class="product-description">{{ product.description }}</p>
+                        {% endif %}
+
+                        <div class="product-price-display">
+                            <div class="price-tag-large">
+                                ₹{{ product.price_per_kg }} <small>/kg</small>
+                            </div>
+                        </div>
+
+                        <div class="product-details-list">
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Available Quantity</div>
+                                    <div class="detail-value">{{ available_qty }} kg</div>
+                                </div>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Best Before</div>
+                                    <div class="detail-value">{{ product.used_by_date|default:"N/A" }}</div>
+                                </div>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Seller</div>
+                                    <div class="detail-value">{{ product.seller.email }}</div>
+                                </div>
+                            </div>
+
+                            {% if product.seller.location %}
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <div class="detail-label">Location</div>
+                                    <div class="detail-value">{{ product.seller.location }}</div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Card -->
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-header-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <h3>Order Summary</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="quantity">
+                            <i class="fas fa-balance-scale"></i>
+                            Quantity (kg)
+                        </label>
+                        <input type="number" id="quantity" name="quantity" class="form-input" min="1"
+                            max="{{ available_qty }}" step="0.5" value="1" placeholder="Enter quantity"
+                            oninput="updateTotal()">
+                    </div>
+
+                    <div class="summary-section">
+                        <div class="summary-row">
+                            <span class="label">Price per kg</span>
+                            <span class="value">₹{{ product.price_per_kg }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">Subtotal</span>
+                            <span class="value" id="subtotal-price">₹{{ product.price_per_kg }}</span>
+                        </div>
+                        <div class="summary-row fee">
+                            <span class="label">Platform Fee (2%)</span>
+                            <span class="value" id="platform-fee">₹0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span class="label">Total Amount</span>
+                            <span class="value" id="total-price">₹{{ product.price_per_kg }}</span>
+                        </div>
+                    </div>
+
+                    <div id="error-msg" class="error-msg">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="error-text"></span>
+                    </div>
+
+                    <button id="pay-btn" class="btn-pay" onclick="initiatePayment()">
+                        <i class="fas fa-lock"></i>
+                        Pay Securely Now
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <a href="{% url 'food_products_purchase' %}" class="cancel-link">
+                        <i class="fas fa-times"></i> Cancel Order
+                    </a>
+
+                    <div class="secure-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>100% Secure Payment via Razorpay</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2024 <a href="#">AgroConnect</a>. Growing Together 🌱</p>
+        </footer>
+    </div>
+
+    <script>
+        const pricePerKg = {{ product.price_per_kg }};
+        const availableQty = {{ available_qty }};
+        const productId = {{ product.id }};
+
+        function updateTotal() {
+            const qtyInput = document.getElementById('quantity');
+            const payBtn = document.getElementById('pay-btn');
+            const errorMsg = document.getElementById('error-msg');
+            const errorText = document.getElementById('error-text');
+            let qty = parseFloat(qtyInput.value);
+
+            if (isNaN(qty) || qty <= 0) {
+                document.getElementById('subtotal-price').innerText = '₹0.00';
+                document.getElementById('platform-fee').innerText = '₹0.00';
+                document.getElementById('total-price').innerText = '₹0.00';
+                errorText.innerText = "Please enter a valid quantity.";
+                errorMsg.classList.add('show');
+                payBtn.disabled = true;
+                return;
+            }
+
+            if (qty > availableQty) {
+                errorText.innerText = `Only ${availableQty} kg available!`;
+                errorMsg.classList.add('show');
+                payBtn.disabled = true;
+            } else {
+                errorMsg.classList.remove('show');
+                payBtn.disabled = false;
+            }
+
+            const subtotal = qty * pricePerKg;
+            const fee = subtotal * 0.02;
+            const total = subtotal + fee;
+
+            document.getElementById('subtotal-price').innerText = '₹' + subtotal.toFixed(2);
+            document.getElementById('platform-fee').innerText = '₹' + fee.toFixed(2);
+            document.getElementById('total-price').innerText = '₹' + total.toFixed(2);
+        }
+
+        async function initiatePayment() {
+            const qty = parseFloat(document.getElementById('quantity').value);
+            const btn = document.getElementById('pay-btn');
+
+            btn.innerHTML = `<span class="spinner"></span> Processing...`;
+            btn.disabled = true;
+
+            try {
+                const response = await fetch("{% url 'food_payment_process' %}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCookie('csrftoken')
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        quantity: qty
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.error);
+                }
+
+                var options = {
+                    "key": data.key_id,
+                    "amount": data.amount,
+                    "currency": "INR",
+                    "name": "AgroConnect",
+                    "description": "Purchase " + data.product_name,
+                    "image": "{% static 'images/logo.jpg' %}",
+                    "order_id": data.order_id,
+                    "handler": function (response) {
+                        verifyPayment(response, qty, data.amount);
+                    },
+                    "prefill": {
+                        "email": data.user_email
+                    },
+                    "theme": {
+                        "color": "#059669"
+                    }
+                };
+
+                var rzp1 = new Razorpay(options);
+                rzp1.on('payment.failed', function (response) {
+                    alert("Payment Failed: " + response.error.description);
+                    resetPayButton();
+                });
+                rzp1.open();
+
+            } catch (error) {
+                alert("Error: " + error.message);
+                resetPayButton();
+            }
+        }
+
+        async function verifyPayment(rzpResponse, qty, amount) {
+            const btn = document.getElementById('pay-btn');
+            btn.innerHTML = `<span class="spinner"></span> Verifying...`;
+
+            try {
+                const response = await fetch("{% url 'food_payment_success' %}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCookie('csrftoken')
+                    },
+                    body: JSON.stringify({
+                        razorpay_payment_id: rzpResponse.razorpay_payment_id,
+                        razorpay_order_id: rzpResponse.razorpay_order_id,
+                        razorpay_signature: rzpResponse.razorpay_signature,
+                        product_id: productId,
+                        quantity: qty,
+                        amount: amount
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    btn.innerHTML = `<i class="fas fa-check-circle"></i> Payment Successful!`;
+                    btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+                    setTimeout(() => {
+                        window.location.href = "{% url 'food_products_purchase' %}";
+                    }, 1500);
+                } else {
+                    alert("Verification Failed: " + data.error);
+                    resetPayButton();
+                }
+            } catch (error) {
+                alert("Network Error: " + error.message);
+                resetPayButton();
+            }
+        }
+
+        function resetPayButton() {
+            const btn = document.getElementById('pay-btn');
+            btn.innerHTML = `<i class="fas fa-lock"></i> Pay Securely Now <i class="fas fa-arrow-right"></i>`;
+            btn.disabled = false;
+            btn.style.background = '';
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Initial calculation
+        updateTotal();
+    </script>
+</body>
+
+</html>

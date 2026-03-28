@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Equipment | AgroConnect</title>
+    <!-- Fonts & Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --secondary: #10b981;
+            --accent: #fbbf24;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --card-radius: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(120deg, #ecfdf5 0%, #d1fae5 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ============================================
+           WORKSHOP/MACHINERY ANIMATED BACKGROUND
+           Tools, Gears & Equipment Theme
+           ============================================ */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(180deg,
+                    #f1f5f9 0%,
+                    #e2e8f0 30%,
+                    #cbd5e1 70%,
+                    #94a3b8 100%);
+        }
+
+        /* Rotating Gears */
+        .gear {
+            position: absolute;
+            opacity: 0.08;
+            animation: rotateGear linear infinite;
+        }
+
+        .gear svg {
+            width: 100%;
+            height: 100%;
+            fill: #475569;
+        }
+
+        .gear-1 {
+            top: 10%;
+            left: 5%;
+            width: 120px;
+            height: 120px;
+            animation-duration: 15s;
+        }
+
+        .gear-2 {
+            top: 15%;
+            right: 8%;
+            width: 80px;
+            height: 80px;
+            animation-duration: 12s;
+            animation-direction: reverse;
+        }
+
+        .gear-3 {
+            bottom: 20%;
+            left: 10%;
+            width: 100px;
+            height: 100px;
+            animation-duration: 20s;
+        }
+
+        .gear-4 {
+            top: 50%;
+            right: 15%;
+            width: 60px;
+            height: 60px;
+            animation-duration: 10s;
+            animation-direction: reverse;
+        }
+
+        .gear-5 {
+            bottom: 30%;
+            right: 25%;
+            width: 90px;
+            height: 90px;
+            animation-duration: 18s;
+        }
+
+        @keyframes rotateGear {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Floating Tools */
+        .tool {
+            position: absolute;
+            opacity: 0.12;
+            animation: floatTool 20s ease-in-out infinite;
+        }
+
+        .tool svg {
+            width: 100%;
+            height: 100%;
+            fill: #334155;
+        }
+
+        .tool-wrench {
+            top: 25%;
+            left: 15%;
+            width: 60px;
+            height: 60px;
+            animation-delay: 0s;
+        }
+
+        .tool-hammer {
+            top: 40%;
+            left: 30%;
+            width: 50px;
+            height: 50px;
+            animation-delay: -5s;
+            transform: rotate(45deg);
+        }
+
+        .tool-screwdriver {
+            top: 60%;
+            right: 20%;
+            width: 55px;
+            height: 55px;
+            animation-delay: -10s;
+        }
+
+        .tool-pliers {
+            bottom: 25%;
+            left: 40%;
+            width: 45px;
+            height: 45px;
+            animation-delay: -15s;
+        }
+
+        @keyframes floatTool {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(20px, -30px) rotate(15deg);
+            }
+
+            50% {
+                transform: translate(-15px, 20px) rotate(-10deg);
+            }
+
+            75% {
+                transform: translate(25px, -15px) rotate(20deg);
+            }
+        }
+
+        /* Workshop Grid Pattern */
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(71, 85, 105, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(71, 85, 105, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        /* Floating Bolts/Screws */
+        .bolt {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            opacity: 0.15;
+            animation: boltSpin 8s linear infinite;
+        }
+
+        .bolt::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #475569 30%, transparent 30%, transparent 40%, #475569 40%, #475569 50%, transparent 50%);
+            border-radius: 50%;
+        }
+
+        .bolt::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60%;
+            height: 2px;
+            background: #475569;
+        }
+
+        .bolt:nth-child(1) {
+            top: 15%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .bolt:nth-child(2) {
+            top: 35%;
+            left: 45%;
+            animation-delay: -2s;
+        }
+
+        .bolt:nth-child(3) {
+            top: 55%;
+            left: 70%;
+            animation-delay: -4s;
+        }
+
+        .bolt:nth-child(4) {
+            top: 75%;
+            left: 35%;
+            animation-delay: -6s;
+        }
+
+        .bolt:nth-child(5) {
+            top: 25%;
+            right: 15%;
+            animation-delay: -3s;
+        }
+
+        .bolt:nth-child(6) {
+            bottom: 20%;
+            right: 40%;
+            animation-delay: -5s;
+        }
+
+        @keyframes boltSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Welding Sparks */
+        .spark {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, #fbbf24 0%, #f59e0b 50%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkFly 3s ease-out infinite;
+        }
+
+        .spark:nth-child(1) {
+            top: 30%;
+            left: 25%;
+            animation-delay: 0s;
+        }
+
+        .spark:nth-child(2) {
+            top: 35%;
+            left: 28%;
+            animation-delay: 0.2s;
+        }
+
+        .spark:nth-child(3) {
+            top: 32%;
+            left: 30%;
+            animation-delay: 0.4s;
+        }
+
+        .spark:nth-child(4) {
+            top: 28%;
+            left: 22%;
+            animation-delay: 0.6s;
+        }
+
+        .spark:nth-child(5) {
+            bottom: 40%;
+            right: 30%;
+            animation-delay: 1s;
+        }
+
+        .spark:nth-child(6) {
+            bottom: 42%;
+            right: 33%;
+            animation-delay: 1.2s;
+        }
+
+        .spark:nth-child(7) {
+            bottom: 38%;
+            right: 28%;
+            animation-delay: 1.4s;
+        }
+
+        @keyframes sparkFly {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            40% {
+                transform: translate(var(--spark-x, 30px), var(--spark-y, -40px)) scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translate(calc(var(--spark-x, 30px) * 2), calc(var(--spark-y, -40px) * 2)) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .spark:nth-child(1) {
+            --spark-x: 25px;
+            --spark-y: -35px;
+        }
+
+        .spark:nth-child(2) {
+            --spark-x: 35px;
+            --spark-y: -25px;
+        }
+
+        .spark:nth-child(3) {
+            --spark-x: 20px;
+            --spark-y: -40px;
+        }
+
+        .spark:nth-child(4) {
+            --spark-x: 30px;
+            --spark-y: -30px;
+        }
+
+        .spark:nth-child(5) {
+            --spark-x: -30px;
+            --spark-y: -35px;
+        }
+
+        .spark:nth-child(6) {
+            --spark-x: -25px;
+            --spark-y: -40px;
+        }
+
+        .spark:nth-child(7) {
+            --spark-x: -35px;
+            --spark-y: -25px;
+        }
+
+        /* Oil Drops */
+        .oil-drop {
+            position: absolute;
+            width: 8px;
+            height: 12px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.3) 0%, rgba(15, 23, 42, 0.4) 100%);
+            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+            opacity: 0.2;
+            animation: oilDrip 6s ease-in infinite;
+        }
+
+        .oil-drop:nth-child(1) {
+            top: 10%;
+            left: 35%;
+            animation-delay: 0s;
+        }
+
+        .oil-drop:nth-child(2) {
+            top: 15%;
+            left: 60%;
+            animation-delay: 2s;
+        }
+
+        .oil-drop:nth-child(3) {
+            top: 12%;
+            right: 25%;
+            animation-delay: 4s;
+        }
+
+        @keyframes oilDrip {
+
+            0%,
+            90% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.2;
+            }
+
+            80% {
+                opacity: 0.2;
+            }
+
+            100% {
+                transform: translateY(300px);
+                opacity: 0;
+            }
+        }
+
+        /* Conveyor Belt */
+        .conveyor-belt {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: repeating-linear-gradient(90deg,
+                    rgba(71, 85, 105, 0.08) 0px,
+                    rgba(71, 85, 105, 0.08) 10px,
+                    rgba(100, 116, 139, 0.08) 10px,
+                    rgba(100, 116, 139, 0.08) 20px);
+            animation: conveyorMove 20s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes conveyorMove {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 200px 0;
+            }
+        }
+
+        /* Workshop Floor */
+        .workshop-floor {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(180deg,
+                    transparent 0%,
+                    rgba(71, 85, 105, 0.05) 30%,
+                    rgba(100, 116, 139, 0.08) 100%);
+        }
+
+        /* Toolbox */
+        .toolbox {
+            position: absolute;
+            bottom: 80px;
+            opacity: 0.1;
+        }
+
+        .toolbox-body {
+            width: 80px;
+            height: 50px;
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .toolbox-handle {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 20px;
+            border: 4px solid #475569;
+            border-bottom: none;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .toolbox:nth-child(1) {
+            left: 15%;
+        }
+
+        .toolbox:nth-child(2) {
+            left: 45%;
+            transform: scale(0.8);
+        }
+
+        .toolbox:nth-child(3) {
+            right: 20%;
+            transform: scale(0.9);
+        }
+
+        /* Mechanical Arm Animation */
+        .mech-arm {
+            position: absolute;
+            top: 20%;
+            right: 5%;
+            width: 150px;
+            height: 100px;
+            opacity: 0.1;
+        }
+
+        .arm-segment {
+            position: absolute;
+            background: #475569;
+            border-radius: 3px;
+        }
+
+        .arm-base {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 15px;
+        }
+
+        .arm-link1 {
+            bottom: 15px;
+            left: 50%;
+            transform-origin: bottom center;
+            width: 8px;
+            height: 50px;
+            animation: armMove1 4s ease-in-out infinite;
+        }
+
+        .arm-link2 {
+            bottom: 65px;
+            left: 50%;
+            transform-origin: bottom center;
+            width: 6px;
+            height: 40px;
+            animation: armMove2 4s ease-in-out infinite;
+        }
+
+        @keyframes armMove1 {
+
+            0%,
+            100% {
+                transform: translateX(-50%) rotate(-10deg);
+            }
+
+            50% {
+                transform: translateX(-50%) rotate(10deg);
+            }
+        }
+
+        @keyframes armMove2 {
+
+            0%,
+            100% {
+                transform: translateX(-50%) rotate(15deg);
+            }
+
+            50% {
+                transform: translateX(-50%) rotate(-15deg);
+            }
+        }
+
+        /* Pressure Gauge */
+        .pressure-gauge {
+            position: absolute;
+            top: 40%;
+            left: 8%;
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(71, 85, 105, 0.15);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .gauge-needle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 25px;
+            background: #ef4444;
+            transform-origin: bottom center;
+            animation: gaugeNeedle 3s ease-in-out infinite;
+        }
+
+        @keyframes gaugeNeedle {
+
+            0%,
+            100% {
+                transform: translate(-50%, -100%) rotate(-45deg);
+            }
+
+            50% {
+                transform: translate(-50%, -100%) rotate(45deg);
+            }
+        }
+
+        /* ============================================
+           GLASSMORPHISM COMPONENTS
+           ============================================ */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: sticky;
+            top: 20px;
+            margin: 0 20px;
+            padding: 15px 30px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .navbar-brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.2);
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-icon-btn {
+            position: relative;
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.5);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        .nav-icon-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            color: var(--primary);
+        }
+
+        .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        .profile-wrapper {
+            position: relative;
+        }
+
+        .profile-trigger {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .profile-trigger:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid white;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+        }
+
+        .profile-info {
+            display: none;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            .profile-info {
+                display: flex;
+            }
+        }
+
+        .profile-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .profile-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 220px;
+            background: white;
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(-10px);
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dropdown-menu.active {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.2s;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-item:hover {
+            background: #f0fdf4;
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* --- DASHBOARD GRID --- */
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            height: calc(100vh - 140px);
+            position: sticky;
+            top: 110px;
+            border-radius: var(--card-radius);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .nav-links li {
+            margin-bottom: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 20px;
+            color: #475569;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.6);
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .nav-link.active i {
+            color: white;
+        }
+
+        .nav-link i {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover i {
+            color: var(--primary);
+        }
+
+        /* Main Content Area */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            border-radius: var(--card-radius);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid white;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 L90 50 L50 90 L10 50 Z' fill='%23059669' opacity='0.05'/%3E%3C/svg%3E") no-repeat center right;
+            background-size: contain;
+            pointer-events: none;
+        }
+
+        .page-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary-dark), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 1.05rem;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        /* Stats Summary */
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-mini {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px 20px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .stat-mini:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-mini-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            color: var(--primary-dark);
+        }
+
+        .stat-mini-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+
+        .stat-rent .stat-mini-value {
+            color: #10b981;
+        }
+
+        .stat-sale .stat-mini-value {
+            color: #f59e0b;
+        }
+
+        /* ============================================
+           TRANSPARENT EQUIPMENT CARDS
+           ============================================ */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 25px;
+        }
+
+        .equipment-card {
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        /* Card Header - Always Visible */
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+            border-radius: var(--card-radius) var(--card-radius) 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M20 20l-10-10h20z'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .equipment-name-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .equipment-title-section {
+            flex: 1;
+        }
+
+        .equipment-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .equipment-code {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-family: 'Courier New', monospace;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .edit-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        /* Card Body - Transparent by default */
+        .card-body {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.3;
+            transform: translateY(10px);
+        }
+
+        /* Card Footer - Transparent by default */
+        .card-footer {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 20px 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.3;
+            transform: translateY(10px);
+            border-radius: 0 0 var(--card-radius) var(--card-radius);
+        }
+
+        /* Hover State - Full Visibility */
+        .equipment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(5, 150, 105, 0.2);
+        }
+
+        .equipment-card:hover .card-body,
+        .equipment-card:hover .card-footer {
+            background: rgba(255, 255, 255, 0.95);
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover indicator */
+        .hover-hint {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+
+        .equipment-card:hover .hover-hint {
+            opacity: 0;
+        }
+
+        .hover-hint i {
+            animation: bounceUpDown 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounceUpDown {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Equipment Details */
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: rgba(5, 150, 105, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .detail-row i {
+            color: var(--primary);
+            font-size: 1.1rem;
+            width: 20px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--primary);
+            margin-right: 5px;
+        }
+
+        .detail-value {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* Description */
+        .description-section {
+            background: rgba(139, 195, 74, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #8bc34a;
+            margin-bottom: 15px;
+        }
+
+        .description-section .detail-label {
+            color: #8bc34a;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .description-text {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Pricing */
+        .pricing-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .price-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .price-rent {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .price-purchase {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        /* Image Gallery */
+        .images-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .image-gallery {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .thumbnail-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .equipment-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid rgba(5, 150, 105, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: block;
+        }
+
+        .equipment-thumb:hover {
+            transform: scale(1.1);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(5, 150, 105, 0.3);
+        }
+
+        .image-delete-btn {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .thumbnail-container:hover .image-delete-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .image-delete-btn:hover {
+            transform: scale(1.1);
+            background: #dc2626;
+        }
+
+        .no-images {
+            color: #94a3b8;
+            font-style: italic;
+            padding: 20px;
+            text-align: center;
+            background: rgba(148, 163, 184, 0.05);
+            border-radius: 10px;
+            border: 2px dashed rgba(148, 163, 184, 0.2);
+            font-size: 0.85rem;
+        }
+
+        /* Delete Equipment Button */
+        .delete-equipment-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .delete-equipment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+            text-decoration: none;
+            color: white;
+        }
+
+        /* Edit Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: block !important;
+        }
+
+        .modal-container {
+            display: flex;
+            min-height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 700px;
+            position: relative;
+            animation: modalZoom 0.3s ease-out;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            margin: 20px auto;
+        }
+
+        @keyframes modalZoom {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            background: rgba(5, 150, 105, 0.05);
+            border-top: 1px solid rgba(5, 150, 105, 0.1);
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+            background: white;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #94a3b8;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #64748b;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* Image Modal */
+        .image-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .image-modal-overlay.active {
+            display: flex !important;
+        }
+
+        .image-modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            animation: modalZoom 0.3s ease-out;
+        }
+
+        .image-modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .image-modal-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: var(--card-radius);
+            padding: 60px 40px;
+            text-align: center;
+            border: 2px dashed rgba(5, 150, 105, 0.2);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Mobile Toggle */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .sidebar.mobile-active {
+                display: flex;
+                position: fixed;
+                top: 80px;
+                left: 20px;
+                right: 20px;
+                height: auto;
+                max-height: 70vh;
+                background: white;
+                z-index: 1000;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mech-arm,
+            .toolbox,
+            .conveyor-belt {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 12px 15px;
+            }
+
+            .page-header {
+                padding: 25px;
+            }
+
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .stats-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal-content {
+                margin: 10px;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+
+            .card-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Workshop Background -->
+    <div class="animated-bg">
+        <!-- Grid Pattern -->
+        <div class="grid-pattern"></div>
+
+        <!-- Rotating Gears -->
+        <div class="gear gear-1">
+            <svg viewBox="0 0 100 100">
+                <path d="M50 10 L55 25 L70 25 L57 35 L62 50 L50 40 L38 50 L43 35 L30 25 L45 25 Z" />
+                <circle cx="50" cy="50" r="15" fill="currentColor" />
+            </svg>
+        </div>
+        <div class="gear gear-2">
+            <svg viewBox="0 0 100 100">
+                <path d="M50 10 L55 25 L70 25 L57 35 L62 50 L50 40 L38 50 L43 35 L30 25 L45 25 Z" />
+                <circle cx="50" cy="50" r="15" fill="currentColor" />
+            </svg>
+        </div>
+        <div class="gear gear-3">
+            <svg viewBox="0 0 100 100">
+                <path d="M50 10 L55 25 L70 25 L57 35 L62 50 L50 40 L38 50 L43 35 L30 25 L45 25 Z" />
+                <circle cx="50" cy="50" r="15" fill="currentColor" />
+            </svg>
+        </div>
+        <div class="gear gear-4">
+            <svg viewBox="0 0 100 100">
+                <path d="M50 10 L55 25 L70 25 L57 35 L62 50 L50 40 L38 50 L43 35 L30 25 L45 25 Z" />
+                <circle cx="50" cy="50" r="15" fill="currentColor" />
+            </svg>
+        </div>
+        <div class="gear gear-5">
+            <svg viewBox="0 0 100 100">
+                <path d="M50 10 L55 25 L70 25 L57 35 L62 50 L50 40 L38 50 L43 35 L30 25 L45 25 Z" />
+                <circle cx="50" cy="50" r="15" fill="currentColor" />
+            </svg>
+        </div>
+
+        <!-- Floating Tools -->
+        <div class="tool tool-wrench">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" />
+            </svg>
+        </div>
+        <div class="tool tool-hammer">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M13.5.5l2.1 2.1L14 4.3l-1.4-1.4zM17.3 4.3L19.4 6.4 8.5 17.3 6.4 15.2zM2 22l2.1-2.1 2.1 2.1L4.1 24z" />
+            </svg>
+        </div>
+        <div class="tool tool-screwdriver">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M19.9 12.4l-3.3-3.3 1.4-1.4 3.3 3.3c.4.4.4 1 0 1.4zM9.4 21.8L8 23.2l-4.2-4.2 1.4-1.4zM21.2 8l-2.1 2.1-3.3-3.3L17.9 4.7z" />
+            </svg>
+        </div>
+        <div class="tool tool-pliers">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M7 1.5c-.8 0-1.5.7-1.5 1.5v11c0 .8.7 1.5 1.5 1.5h3V14H7V3h10v11h-3v1.5h3c.8 0 1.5-.7 1.5-1.5V3c0-.8-.7-1.5-1.5-1.5H7z" />
+                <path d="M12 16v6.5h-1.5V16H12z" />
+            </svg>
+        </div>
+
+        <!-- Bolts/Screws -->
+        <div class="bolt"></div>
+        <div class="bolt"></div>
+        <div class="bolt"></div>
+        <div class="bolt"></div>
+        <div class="bolt"></div>
+        <div class="bolt"></div>
+
+        <!-- Welding Sparks -->
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+        <div class="spark"></div>
+
+        <!-- Oil Drops -->
+        <div class="oil-drop"></div>
+        <div class="oil-drop"></div>
+        <div class="oil-drop"></div>
+
+        <!-- Pressure Gauge -->
+        <div class="pressure-gauge">
+            <div class="gauge-needle"></div>
+        </div>
+
+        <!-- Mechanical Arm -->
+        <div class="mech-arm">
+            <div class="arm-segment arm-base"></div>
+            <div class="arm-segment arm-link1"></div>
+            <div class="arm-segment arm-link2"></div>
+        </div>
+
+        <!-- Toolboxes -->
+        <div class="toolbox">
+            <div class="toolbox-handle"></div>
+            <div class="toolbox-body"></div>
+        </div>
+        <div class="toolbox">
+            <div class="toolbox-handle"></div>
+            <div class="toolbox-body"></div>
+        </div>
+        <div class="toolbox">
+            <div class="toolbox-handle"></div>
+            <div class="toolbox-body"></div>
+        </div>
+
+        <!-- Conveyor Belt -->
+        <div class="conveyor-belt"></div>
+
+        <!-- Workshop Floor -->
+        <div class="workshop-floor"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar glass-panel">
+        <div class="navbar-brand">
+            <i class="fas fa-bars hamburger" onclick="toggleMobileMenu()"></i>
+            <img src="{% static 'images/logo.jpg' %}" alt="AgroConnect">
+            <span>AgroConnect</span>
+        </div>
+
+        <div class="navbar-actions">
+            <a href="{% url 'seller_notifications' %}" class="nav-icon-btn">
+                <i class="fas fa-bell"></i>
+                {% if seller_unread_count > 0 %}
+                <span class="badge">{{ seller_unread_count }}</span>
+                {% endif %}
+            </a>
+
+            <div class="profile-wrapper" onclick="toggleDropdown()">
+                <div class="profile-trigger">
+                    <div class="avatar">{{ seller.email|slice:":1"|upper }}</div>
+                    <div class="profile-info">
+                        <span class="profile-name">{{ seller.username }}</span>
+                        <span class="profile-role">Seller</span>
+                    </div>
+                    <i class="fas fa-chevron-down" style="font-size: 0.8rem; color: #64748b;"></i>
+                </div>
+
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="{% url 'home' %}" class="dropdown-item">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="#" class="dropdown-item" style="color: #ef4444;"
+                        onclick="window.location.href='{% url 'logout' %}'">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Grid Layout -->
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel" id="sidebar">
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="{% url 'add_equipment' %}" class="nav-link"><i class="fas fa-tractor"></i> Add
+                        Equipment</a></li>
+                <li><a href="{% url 'manage_equipment' %}" class="nav-link active"><i class="fas fa-clipboard-list"></i>
+                        My Listings</a></li>
+                <li><a href="{% url 'rental_requests_view' %}" class="nav-link"><i
+                            class="fas fa-envelope-open-text"></i> Requests</a></li>
+                <li><a href="{% url 'booked_equipments_view' %}" class="nav-link"><i class="fas fa-calendar-check"></i>
+                        Bookings</a></li>
+                <li><a href="{% url 'add_food_product' %}" class="nav-link"><i class="fas fa-carrot"></i> Sell
+                        Produce</a></li>
+                <li><a href="{% url 'manage_food_products' %}" class="nav-link"><i class="fas fa-boxes"></i>
+                        Inventory</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            </ul>
+
+            <div style="margin-top: auto; padding: 20px; background: rgba(100, 116, 139, 0.1); border-radius: 16px;">
+                <p style="font-size: 0.85rem; color: #475569; font-weight: 600;"><i class="fas fa-tools"
+                        style="margin-right: 8px;"></i>Workshop</p>
+                <p style="font-size: 0.75rem; color: #64748b; margin-top: 5px;">Hover over cards to view & edit
+                    equipment details!</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content-area">
+            <!-- Page Header with Stats -->
+            <div class="page-header glass-panel">
+                <h1><i class="fas fa-cogs"></i> Manage Equipment</h1>
+                <p>View and edit your approved agricultural equipment. Hover over cards to reveal full details and
+                    management options.</p>
+
+                <div class="stats-summary">
+                    <div class="stat-mini">
+                        <div class="stat-mini-value">{{ equipments|length }}</div>
+                        <div class="stat-mini-label">Total Equipment</div>
+                    </div>
+                    <div class="stat-mini stat-rent">
+                        <div class="stat-mini-value" id="rentCount">0</div>
+                        <div class="stat-mini-label">For Rent</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment Cards Grid -->
+            <div class="equipment-grid">
+                {% for equipment in equipments %}
+                <div class="equipment-card">
+                    <!-- Card Header - Always Visible -->
+                    <div class="card-header">
+                        <div class="equipment-name-row">
+                            <div class="equipment-title-section">
+                                <h3 class="equipment-name">{{ equipment.name }}</h3>
+                                <div class="equipment-code">{{ equipment.equipment_code }}</div>
+                            </div>
+                            <button class="edit-btn" onclick="openModal('editModal{{ equipment.id }}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                        <div class="hover-hint">
+                            <i class="fas fa-hand-pointer"></i>
+                            Hover to manage
+                        </div>
+                    </div>
+
+                    <!-- Card Body - Transparent until hover -->
+                    <div class="card-body">
+                        <!-- Equipment Details -->
+                        <div class="detail-row">
+                            <i class="fas fa-tag"></i>
+                            <span class="detail-label">Brand:</span>
+                            <span class="detail-value">{{ equipment.brand }}</span>
+                        </div>
+
+                        <div class="detail-row">
+                            <i class="fas fa-cube"></i>
+                            <span class="detail-label">Model:</span>
+                            <span class="detail-value">{{ equipment.model }}</span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="description-section">
+                            <span class="detail-label"><i class="fas fa-info-circle"></i> Description:</span>
+                            <div class="description-text">{{ equipment.description }}</div>
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="pricing-row">
+                            {% if equipment.is_for_rent %}
+                            <div class="price-badge price-rent">
+                                <i class="fas fa-calendar-alt"></i>
+                                Rent: ₹{{ equipment.rent_price_per_day }}/day
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Images -->
+                        <div class="images-section-title">
+                            <i class="fas fa-images"></i> Equipment Images
+                        </div>
+                        <div class="image-gallery">
+                            {% for img in equipment.images.all %}
+                            <div class="thumbnail-container">
+                                <img src="{{ img.image.url }}" class="equipment-thumb" alt="{{ equipment.name }}"
+                                    onclick="openImageModal('{{ img.image.url }}', '{{ equipment.name|escapejs }}')">
+                                <button class="image-delete-btn" data-image-id="{{ img.id }}"
+                                    data-equipment-name="{{ equipment.name|escapejs }}" title="Delete Image">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            {% empty %}
+                            <div class="no-images">
+                                <i class="fas fa-image"></i> No images available
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Card Footer - Transparent until hover -->
+                    <div class="card-footer">
+                        <a href="{% url 'delete_equipment' equipment.id %}" class="delete-equipment-btn"
+                            onclick="return confirm('Are you sure you want to delete {{ equipment.name|escapejs }} and all its images? This action cannot be undone.');">
+                            <i class="fas fa-trash-alt"></i>
+                            Delete Equipment
+                        </a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3>No Equipment Found</h3>
+                    <p>You haven't added any approved equipment yet. Start by adding your first piece of agricultural
+                        equipment to get started.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modals -->
+    {% for equipment in equipments %}
+    <div class="modal-overlay" id="editModal{{ equipment.id }}">
+        <div class="modal-container">
+            <div class="modal-content">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="equipment_id" value="{{ equipment.id }}">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="fas fa-edit"></i>
+                            Edit - {{ equipment.name }}
+                        </h5>
+                        <button type="button" class="close-btn" onclick="closeModal('editModal{{ equipment.id }}')">
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> Name</label>
+                            <input type="text" name="name" class="form-control" value="{{ equipment.name }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-industry"></i> Brand</label>
+                            <input type="text" name="brand" class="form-control" value="{{ equipment.brand }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-cube"></i> Model</label>
+                            <input type="text" name="model" class="form-control" value="{{ equipment.model }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-info-circle"></i> Description</label>
+                            <textarea name="description" class="form-control"
+                                required>{{ equipment.description }}</textarea>
+                        </div>
+
+                        {% if equipment.is_for_rent %}
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar-alt"></i> Rent Price Per Day</label>
+                            <input type="number" step="0.01" name="rent_price_per_day" class="form-control"
+                                value="{{ equipment.rent_price_per_day }}">
+                        </div>
+                        {% endif %}
+
+
+                        <div class="form-group">
+                            <label><i class="fas fa-images"></i> Add More Images</label>
+                            <input type="file" name="images" multiple class="form-control" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                        <button type="button" class="btn btn-secondary"
+                            onclick="closeModal('editModal{{ equipment.id }}')">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal-overlay">
+        <div class="image-modal-content">
+            <div class="image-modal-header">
+                <h3 id="modalTitle">Equipment Image</h3>
+                <button class="close-btn" onclick="closeImageModal()">&times;</button>
+            </div>
+            <div class="image-modal-body">
+                <img id="modalImage" class="modal-image" alt="">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dropdown Logic
+        function toggleDropdown() {
+            document.getElementById('dropdownMenu').classList.toggle('active');
+        }
+
+        window.onclick = function (event) {
+            if (!event.target.closest('.profile-wrapper')) {
+                document.getElementById('dropdownMenu').classList.remove('active');
+            }
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('sidebar').classList.toggle('mobile-active');
+        }
+
+        // Edit Modal
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+
+                setTimeout(() => {
+                    const firstInput = modal.querySelector('input[type="text"]');
+                    if (firstInput) {
+                        firstInput.focus();
+                        firstInput.select();
+                    }
+                }, 300);
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Image Modal
+        function openImageModal(src, title) {
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('modalImage');
+            const titleEl = document.getElementById('modalTitle');
+
+            img.src = src;
+            titleEl.textContent = title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Image Deletion
+        document.addEventListener('click', function (event) {
+            const btn = event.target.closest('.image-delete-btn');
+            if (btn) {
+                event.stopPropagation();
+                const imageId = btn.dataset.imageId;
+                const equipmentName = btn.dataset.equipmentName;
+
+                if (confirm(`Delete this image from "${equipmentName}"?\n\nThis action cannot be undone.`)) {
+                    const originalContent = btn.innerHTML;
+                    btn.innerHTML = '<span class="loading-spinner"></span>';
+                    btn.disabled = true;
+
+                    const formData = new FormData();
+                    formData.append('image_id', imageId);
+                    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+
+                    fetch('{% url "delete_equipment_image" %}', {
+                        method: 'POST',
+                        body: formData,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                const container = btn.closest('.thumbnail-container');
+                                container.style.transition = 'all 0.3s ease';
+                                container.style.transform = 'scale(0)';
+                                container.style.opacity = '0';
+
+                                setTimeout(() => {
+                                    container.remove();
+                                    const gallery = document.querySelector('.image-gallery');
+                                    if (!gallery.querySelector('.thumbnail-container')) {
+                                        gallery.innerHTML = '<div class="no-images"><i class="fas fa-image"></i> No images available</div>';
+                                    }
+                                }, 300);
+
+                                showNotification('Image deleted successfully!', 'success');
+                            } else {
+                                showNotification(data.message || 'Failed to delete image', 'error');
+                                btn.innerHTML = originalContent;
+                                btn.disabled = false;
+                            }
+                        })
+                        .catch(() => {
+                            showNotification('An error occurred', 'error');
+                            btn.innerHTML = originalContent;
+                            btn.disabled = false;
+                        });
+                }
+            }
+        });
+
+        // Update Stats
+        function updateStats() {
+            let rentCount = 0;
+            document.querySelectorAll('.price-rent').forEach(() => rentCount++);
+
+            const rentEl = document.getElementById('rentCount');
+            if (rentEl) rentEl.textContent = rentCount;
+        }
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px;
+                padding: 15px 20px; border-radius: 10px;
+                color: white; font-weight: 600; z-index: 10001;
+                animation: slideInRight 0.3s ease-out;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                max-width: 300px;
+            `;
+
+            if (type === 'success') {
+                notification.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            } else if (type === 'error') {
+                notification.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+            }
+
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Add notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function () {
+            // Close modals on outside click
+            document.addEventListener('click', function (event) {
+                if (event.target.classList.contains('modal-overlay')) {
+                    closeModal(event.target.id);
+                }
+                if (event.target.classList.contains('image-modal-overlay')) {
+                    closeImageModal();
+                }
+            });
+
+            // Close on Escape
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                        closeModal(modal.id);
+                    });
+                    if (document.querySelector('.image-modal-overlay.active')) {
+                        closeImageModal();
+                    }
+                    document.getElementById('dropdownMenu').classList.remove('active');
+                    document.getElementById('sidebar').classList.remove('mobile-active');
+                }
+            });
+
+            // Form submission
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function () {
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    if (submitBtn && !submitBtn.disabled) {
+                        submitBtn.innerHTML = '<span class="loading-spinner"></span> Saving...';
+                        submitBtn.disabled = true;
+                    }
+                });
+            });
+
+            // 3D Card Effect
+            document.querySelectorAll('.equipment-card').forEach(card => {
+                card.addEventListener('mousemove', function (e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 20;
+                    const rotateY = (centerX - x) / 20;
+
+                    this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+                });
+
+                card.addEventListener('mouseleave', function () {
+                    this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+                });
+            });
+
+            updateStats();
+        });
+    </script>
+</body>
+
+</html>

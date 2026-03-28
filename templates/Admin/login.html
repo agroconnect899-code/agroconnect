@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - AgroConnect</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Cream & Earth Palette */
+            --bg-cream: #fdfbf7;
+            --bg-cream-dark: #f2eee5;
+            --card-white: #ffffff;
+            
+            --primary-earth: #8d6e63; /* Warm Brown */
+            --primary-dark: #5d4037;
+            --accent-sage: #8fa382;   /* Muted Green */
+            
+            --text-main: #4a4a4a;
+            --text-sub: #888888;
+            
+            --shadow-warm: 0 20px 40px rgba(141, 110, 99, 0.15);
+            --border-color: #e8e4dc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-cream);
+            /* Subtle organic texture pattern */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(143, 163, 130, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(141, 110, 99, 0.08) 0%, transparent 25%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Decorative flowing line */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-sage), var(--primary-earth));
+            z-index: 100;
+        }
+
+        .login-container {
+            background: var(--card-white);
+            border-radius: 24px;
+            padding: 50px 45px;
+            box-shadow: var(--shadow-warm);
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            border: 1px solid var(--border-color);
+            animation: fadeScale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Admin Badge/Icon */
+        .admin-badge {
+            width: 70px;
+            height: 70px;
+            background: var(--bg-cream-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+            color: var(--primary-earth);
+            font-size: 28px;
+            border: 2px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+            font-size: 2rem;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+        }
+
+        /* Messages */
+        .error-messages {
+            margin-bottom: 25px;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .error-message {
+            background: #fdf2f2;
+            border-left: 4px solid #e57373;
+            color: #c62828;
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #b0b0b0;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 16px 16px 50px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            background: #faf9f6; /* Very subtle off-white */
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            background: white;
+            border-color: var(--accent-sage);
+            box-shadow: 0 0 0 4px rgba(143, 163, 130, 0.15);
+        }
+
+        input:focus + .input-icon,
+        input:focus ~ .input-icon {
+            color: var(--accent-sage);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #b0b0b0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-earth);
+        }
+
+        /* Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary-earth), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 20px rgba(93, 64, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(93, 64, 55, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Links */
+        .forgot-password {
+            text-align: center;
+        }
+
+        .forgot-password a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .forgot-password a:hover {
+            color: var(--primary-earth);
+        }
+
+        .forgot-password a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-earth);
+            transition: width 0.3s ease;
+        }
+
+        .forgot-password a:hover::after {
+            width: 100%;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Decorative leaf */
+        .leaf-decoration {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 60px;
+            color: var(--accent-sage);
+            opacity: 0.15;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 40px 30px;
+            }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <i class="fas fa-leaf leaf-decoration"></i>
+        
+        <div class="admin-badge">
+            <i class="fas fa-user-shield"></i>
+        </div>
+        
+        <h2>Admin Portal</h2>
+        <p class="subtitle">Sign in to manage AgroConnect platform</p>
+        
+        {% if messages %}
+            <div class="error-messages">
+                {% for message in messages %}
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <form method="POST" id="loginForm">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="email">Admin Email</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" name="email" id="email" placeholder="admin@AgroConnect.com" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" name="password" id="password" placeholder="••••••••" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword()">
+                        <i class="far fa-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span id="btnText">Secure Login</span>
+                <i class="fas fa-arrow-right" id="btnIcon"></i>
+            </button>
+            
+            <div class="forgot-password">
+                <a href="/manage/reset/">Forgot your password?</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('eyeIcon');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const btn = document.getElementById('submitBtn');
+            const text = document.getElementById('btnText');
+            const icon = document.getElementById('btnIcon');
+            
+            // Only animate if inputs are valid (basic check)
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+
+            if(email && pass) {
+                btn.disabled = true;
+                text.textContent = 'Authenticating...';
+                icon.style.display = 'none';
+                
+                const spinner = document.createElement('div');
+                spinner.className = 'spinner';
+                btn.appendChild(spinner);
+            }
+        });
+
+        // Add subtle focus interactions
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.style.transform = 'translateY(-2px)';
+                input.parentElement.style.transition = 'transform 0.3s';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

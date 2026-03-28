@@ -1,0 +1,1537 @@
+﻿<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroConnect Dashboard</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary-green: #059669;
+      --secondary-green: #10b981;
+      --light-green: #34d399;
+      --mint: #6ee7b7;
+      --pale-mint: #a7f3d0;
+
+      --sky-blue: #0ea5e9;
+      --light-blue: #38bdf8;
+      --pale-blue: #7dd3fc;
+
+      --golden: #f59e0b;
+      --orange: #fb923c;
+      --coral: #f97316;
+
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --light-gray: #f1f5f9;
+      --gray: #94a3b8;
+      --dark-gray: #475569;
+      --dark: #1e293b;
+
+      --danger: #ef4444;
+      --success: #22c55e;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ==================== BEAUTIFUL BACKGROUND ==================== */
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Gradient Sky */
+    .sky-gradient {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg,
+          #dbeafe 0%,
+          #bfdbfe 20%,
+          #93c5fd 40%,
+          #60a5fa 60%,
+          #3b82f6 80%,
+          #2563eb 100%);
+    }
+
+    /* Soft clouds */
+    .clouds {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      pointer-events: none;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 100px;
+      filter: blur(1px);
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cloud-1 {
+      width: 180px;
+      height: 50px;
+      top: 8%;
+      left: 10%;
+      animation: floatCloud 60s linear infinite;
+    }
+
+    .cloud-1::before {
+      width: 70px;
+      height: 70px;
+      top: -35px;
+      left: 25px;
+    }
+
+    .cloud-1::after {
+      width: 90px;
+      height: 90px;
+      top: -45px;
+      left: 70px;
+    }
+
+    .cloud-2 {
+      width: 150px;
+      height: 45px;
+      top: 15%;
+      left: 50%;
+      animation: floatCloud 55s linear infinite;
+      animation-delay: -20s;
+    }
+
+    .cloud-2::before {
+      width: 60px;
+      height: 60px;
+      top: -30px;
+      left: 20px;
+    }
+
+    .cloud-2::after {
+      width: 75px;
+      height: 75px;
+      top: -38px;
+      left: 60px;
+    }
+
+    .cloud-3 {
+      width: 200px;
+      height: 55px;
+      top: 5%;
+      left: 70%;
+      animation: floatCloud 65s linear infinite;
+      animation-delay: -35s;
+    }
+
+    .cloud-3::before {
+      width: 80px;
+      height: 80px;
+      top: -40px;
+      left: 30px;
+    }
+
+    .cloud-3::after {
+      width: 100px;
+      height: 100px;
+      top: -50px;
+      left: 85px;
+    }
+
+    .cloud-4 {
+      width: 130px;
+      height: 40px;
+      top: 20%;
+      left: 30%;
+      animation: floatCloud 50s linear infinite;
+      animation-delay: -10s;
+    }
+
+    .cloud-4::before {
+      width: 55px;
+      height: 55px;
+      top: -28px;
+      left: 18px;
+    }
+
+    .cloud-4::after {
+      width: 70px;
+      height: 70px;
+      top: -35px;
+      left: 55px;
+    }
+
+    @keyframes floatCloud {
+      0% {
+        transform: translateX(100vw);
+      }
+
+      100% {
+        transform: translateX(-300px);
+      }
+    }
+
+    /* Rolling Hills */
+    .hills {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 45%;
+    }
+
+    .hill {
+      position: absolute;
+      bottom: 0;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .hill-1 {
+      width: 120%;
+      height: 100%;
+      left: -10%;
+      background: linear-gradient(180deg, #86efac 0%, #4ade80 30%, #22c55e 70%, #16a34a 100%);
+    }
+
+    .hill-2 {
+      width: 80%;
+      height: 70%;
+      left: 50%;
+      background: linear-gradient(180deg, #6ee7b7 0%, #34d399 30%, #10b981 70%, #059669 100%);
+    }
+
+    .hill-3 {
+      width: 70%;
+      height: 55%;
+      left: -15%;
+      background: linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 30%, #34d399 70%, #10b981 100%);
+    }
+
+    .hill-4 {
+      width: 60%;
+      height: 45%;
+      right: -10%;
+      background: linear-gradient(180deg, #bbf7d0 0%, #86efac 30%, #4ade80 70%, #22c55e 100%);
+    }
+
+    /* Grass texture */
+    .grass-pattern {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 35%;
+      opacity: 0.3;
+      background-image: repeating-linear-gradient(90deg,
+          transparent,
+          transparent 10px,
+          rgba(22, 163, 74, 0.3) 10px,
+          rgba(22, 163, 74, 0.3) 11px);
+    }
+
+    /* Floating leaves */
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .floating-leaf {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.5;
+      animation: floatLeaf 20s ease-in-out infinite;
+    }
+
+    .floating-leaf:nth-child(1) {
+      top: 25%;
+      left: 5%;
+      color: #22c55e;
+      animation-delay: 0s;
+    }
+
+    .floating-leaf:nth-child(2) {
+      top: 40%;
+      left: 92%;
+      color: #16a34a;
+      animation-delay: -4s;
+      font-size: 1.2rem;
+    }
+
+    .floating-leaf:nth-child(3) {
+      top: 20%;
+      left: 85%;
+      color: #4ade80;
+      animation-delay: -8s;
+      font-size: 1.6rem;
+    }
+
+    .floating-leaf:nth-child(4) {
+      top: 50%;
+      left: 8%;
+      color: #86efac;
+      animation-delay: -12s;
+    }
+
+    .floating-leaf:nth-child(5) {
+      top: 60%;
+      left: 95%;
+      color: #22c55e;
+      animation-delay: -16s;
+      font-size: 1.3rem;
+    }
+
+    .floating-leaf:nth-child(6) {
+      top: 35%;
+      left: 3%;
+      color: #10b981;
+      animation-delay: -6s;
+      font-size: 1.1rem;
+    }
+
+    @keyframes floatLeaf {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      25% {
+        transform: translateY(-20px) rotate(10deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(-5deg);
+      }
+
+      75% {
+        transform: translateY(-25px) rotate(15deg);
+      }
+    }
+
+    /* Birds */
+    .birds {
+      position: absolute;
+      top: 10%;
+      left: 0;
+      width: 100%;
+      height: 25%;
+      pointer-events: none;
+    }
+
+    .bird {
+      position: absolute;
+      font-size: 0.9rem;
+      color: #1e3a5f;
+      opacity: 0.4;
+      animation: flyBird 25s linear infinite;
+    }
+
+    .bird:nth-child(1) {
+      top: 30%;
+      animation-duration: 22s;
+    }
+
+    .bird:nth-child(2) {
+      top: 50%;
+      animation-duration: 28s;
+      animation-delay: -10s;
+      font-size: 0.7rem;
+    }
+
+    .bird:nth-child(3) {
+      top: 70%;
+      animation-duration: 30s;
+      animation-delay: -18s;
+      font-size: 0.8rem;
+    }
+
+    @keyframes flyBird {
+      0% {
+        left: -5%;
+        transform: translateY(0);
+      }
+
+      25% {
+        transform: translateY(-12px);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+
+      75% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        left: 105%;
+        transform: translateY(0);
+      }
+    }
+
+    /* Small flowers on hills */
+    .flowers {
+      position: absolute;
+      bottom: 15%;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      pointer-events: none;
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 1rem;
+      animation: sway 3s ease-in-out infinite;
+    }
+
+    .flower:nth-child(1) {
+      bottom: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .flower:nth-child(2) {
+      bottom: 25%;
+      left: 25%;
+      animation-delay: -0.5s;
+      font-size: 0.8rem;
+    }
+
+    .flower:nth-child(3) {
+      bottom: 18%;
+      left: 40%;
+      animation-delay: -1s;
+    }
+
+    .flower:nth-child(4) {
+      bottom: 22%;
+      left: 55%;
+      animation-delay: -1.5s;
+      font-size: 0.9rem;
+    }
+
+    .flower:nth-child(5) {
+      bottom: 20%;
+      left: 70%;
+      animation-delay: -2s;
+    }
+
+    .flower:nth-child(6) {
+      bottom: 24%;
+      left: 85%;
+      animation-delay: -2.5s;
+      font-size: 0.85rem;
+    }
+
+    @keyframes sway {
+
+      0%,
+      100% {
+        transform: rotate(-5deg);
+      }
+
+      50% {
+        transform: rotate(5deg);
+      }
+    }
+
+    /* ==================== MAIN CONTENT ==================== */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.6s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-container {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    .logo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .notification-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--light-gray);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark-gray);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .notification-btn:hover {
+      background: var(--primary-green);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 10px;
+      height: 10px;
+      background: var(--coral);
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px 6px 6px;
+      background: var(--light-gray);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .profile-section:hover {
+      background: #e2e8f0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: white;
+      overflow: hidden;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-name {
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .profile-role {
+      color: var(--gray);
+      font-size: 0.7rem;
+    }
+
+    /* Content */
+    .content {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 25px;
+    }
+
+    /* Welcome Card */
+    .welcome-card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease 0.1s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 250px;
+      height: 250px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(52, 211, 153, 0.04));
+      border-radius: 50%;
+      transform: translate(30%, -30%);
+    }
+
+    .welcome-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.15));
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-badge i {
+      color: var(--primary-green);
+    }
+
+    .welcome-badge span {
+      color: var(--primary-green);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .welcome-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .welcome-title span {
+      background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-subtitle {
+      color: var(--gray);
+      font-size: 1rem;
+      margin-bottom: 25px;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .email-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+      border-radius: 16px;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .email-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .email-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .email-label {
+      color: var(--gray);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .email-value {
+      color: var(--dark);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* Actions Section */
+    .actions-section {
+      animation: fadeInUp 0.6s ease 0.2s both;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--golden), var(--orange));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .section-header h3 {
+      color: var(--dark);
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .action-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 26px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--mint);
+    }
+
+    .action-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: white;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .action-card:hover .action-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .action-icon.green {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 4px 15px rgba(5, 150, 105, 0.35);
+    }
+
+    .action-icon.blue {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);
+    }
+
+    .action-icon.orange {
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35);
+    }
+
+    .action-icon.purple {
+      background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.35);
+    }
+
+    .action-icon.pink {
+      background: linear-gradient(135deg, #db2777, #ec4899);
+      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
+    }
+
+    .action-icon.red {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35);
+    }
+
+    .action-content {
+      flex: 1;
+    }
+
+    .action-content h4 {
+      color: var(--dark);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .action-content p {
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+
+    .action-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      transition: all 0.3s ease;
+    }
+
+    .action-card:hover .action-arrow {
+      background: var(--primary-green);
+      color: white;
+      transform: translateX(4px);
+    }
+
+    .action-card.logout:hover {
+      border-color: #fecaca;
+    }
+
+    .action-card.logout:hover .action-arrow {
+      background: var(--danger);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal {
+      background: white;
+      border-radius: 28px;
+      padding: 45px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      animation: modalSlide 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes modalSlide {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-icon {
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+    }
+
+    .modal-icon i {
+      font-size: 2.5rem;
+      color: var(--danger);
+    }
+
+    .modal h3 {
+      color: var(--dark);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .modal p {
+      color: var(--gray);
+      margin-bottom: 30px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .modal p strong {
+      color: var(--primary-green);
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-cancel {
+      background: var(--light-gray);
+      color: var(--dark-gray);
+    }
+
+    .btn-cancel:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    .btn-confirm {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: white;
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-confirm:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.45);
+    }
+
+    /* Popup */
+    .popup-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .popup {
+      pointer-events: auto;
+      position: absolute;
+      top: 85px;
+      right: 25px;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      width: 380px;
+      max-width: calc(100vw - 50px);
+      box-shadow: var(--shadow-xl);
+      border-left: 5px solid var(--primary-green);
+      animation: slideInRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .popup-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .popup-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .popup-header h4 {
+      color: var(--dark);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .popup p {
+      color: var(--dark-gray);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      padding-left: 50px;
+    }
+
+    .popup-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-left: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    .popup-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+    }
+
+    .popup-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--light-gray);
+      border: none;
+      color: var(--gray);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .popup-close:hover {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: white;
+      font-size: 0.9rem;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer a {
+      color: #fef3c7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 12px 20px;
+      }
+
+      .brand-name {
+        font-size: 1.3rem;
+      }
+
+      .welcome-card {
+        padding: 30px 25px;
+      }
+
+      .welcome-title {
+        font-size: 1.8rem;
+      }
+
+      .content {
+        padding: 0 15px;
+        margin: 20px auto;
+      }
+
+      .actions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal {
+        padding: 35px 25px;
+      }
+
+      .modal-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-info {
+        display: none;
+      }
+
+      .email-box {
+        width: 100%;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #047857, var(--primary-green));
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Beautiful Background -->
+  <div class="background">
+    <div class="sky-gradient"></div>
+
+    <!-- Clouds -->
+    <div class="clouds">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+      <div class="cloud cloud-4"></div>
+    </div>
+
+    <!-- Birds -->
+    <div class="birds">
+      <div class="bird">🐦</div>
+      <div class="bird">🐦</div>
+      <div class="bird">🐦</div>
+    </div>
+
+    <!-- Rolling Hills -->
+    <div class="hills">
+      <div class="hill hill-1"></div>
+      <div class="hill hill-2"></div>
+      <div class="hill hill-3"></div>
+      <div class="hill hill-4"></div>
+      <div class="grass-pattern"></div>
+    </div>
+
+    <!-- Flowers -->
+    <div class="flowers">
+      <div class="flower">🌸</div>
+      <div class="flower">🌼</div>
+      <div class="flower">🌺</div>
+      <div class="flower">🌻</div>
+      <div class="flower">🌷</div>
+      <div class="flower">🌸</div>
+    </div>
+
+    <!-- Floating Leaves -->
+    <div class="floating-elements">
+      <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+      <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+      <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+      <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+      <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+      <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo-section">
+        <div class="logo-container">
+          <img src="{% static 'images/logo.jpg' %}" alt="Logo">
+        </div>
+        <span class="brand-name">AgroConnect</span>
+      </div>
+
+      <div class="navbar-right">
+        <a href="{% url 'all_notifications' %}" class="notification-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge"></span>
+        </a>
+
+        <div class="profile-section">
+          <div class="profile-avatar">
+            {% if profile_image %}
+            <img src="{{ profile_image }}" alt="Profile">
+            {% else %}
+            {{ email|slice:":1"|upper }}
+            {% endif %}
+          </div>
+          <div class="profile-info">
+            <span class="profile-name">{{ name|default:email }}</span>
+            <span class="profile-role">Farmer</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="content">
+      <!-- Welcome Card -->
+      <section class="welcome-card">
+        <div class="welcome-content">
+          <div class="welcome-badge">
+            <i class="fas fa-seedling"></i>
+            <span>Welcome back!</span>
+          </div>
+          <h1 class="welcome-title">Your <span>AgroConnect</span> Dashboard 🌾</h1>
+          <p class="welcome-subtitle">
+            Your trusted platform to rent farm equipment, purchase fresh produce, and manage your agricultural journey.
+          </p>
+          <div class="email-box">
+            <div class="email-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="email-details">
+              <span class="email-label">Logged in as</span>
+              <span class="email-value">{{ email }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="actions-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Quick Actions</h3>
+        </div>
+
+        <div class="actions-grid">
+          <a href="{% url 'profile' %}" class="action-card">
+            <div class="action-icon purple">
+              <i class="fas fa-user-edit"></i>
+            </div>
+            <div class="action-content">
+              <h4>Edit Profile</h4>
+              <p>Update your personal details</p>
+            </div>
+            <div class="action-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </a>
+
+          <a href="{% url 'equipment_for_rent' %}" class="action-card">
+            <div class="action-icon green">
+              <i class="fas fa-tractor"></i>
+            </div>
+            <div class="action-content">
+              <h4>Rent Equipment</h4>
+              <p>Browse farm machinery</p>
+            </div>
+            <div class="action-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </a>
+
+          <a href="{% url 'food_products_purchase' %}" class="action-card">
+            <div class="action-icon orange">
+              <i class="fas fa-shopping-basket"></i>
+            </div>
+            <div class="action-content">
+              <h4>Purchase Food</h4>
+              <p>Buy fresh farm produce</p>
+            </div>
+            <div class="action-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </a>
+
+          <a href="{% url 'my_purchases' %}" class="action-card">
+            <div class="action-icon blue">
+              <i class="fas fa-shopping-bag"></i>
+            </div>
+            <div class="action-content">
+              <h4>My Purchases</h4>
+              <p>Track your orders</p>
+            </div>
+            <div class="action-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </a>
+
+          <a href="{% url 'my_rentals' %}" class="action-card">
+            <div class="action-icon pink">
+              <i class="fas fa-clipboard-list"></i>
+            </div>
+            <div class="action-content">
+              <h4>My Rentals</h4>
+              <p>Manage your rentals</p>
+            </div>
+            <div class="action-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </a>
+
+          <div class="action-card logout" onclick="showLogoutModal()">
+            <div class="action-icon red">
+              <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <div class="action-content">
+              <h4>Logout</h4>
+              <p>Sign out of your account</p>
+            </div>
+            <div class="action-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>© 2024 <a href="#">AgroConnect</a>. Growing Together 🌱</p>
+    </footer>
+  </div>
+
+  <!-- Logout Modal -->
+  <div id="logoutModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-icon">
+        <i class="fas fa-sign-out-alt"></i>
+      </div>
+      <h3>Leaving Already?</h3>
+      <p>You're about to sign out from<br><strong>{{ email }}</strong></p>
+      <div class="modal-actions">
+        <button onclick="hideLogoutModal()" class="btn btn-cancel">Stay Here</button>
+        <button onclick="confirmLogout()" class="btn btn-confirm">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Popup -->
+  {% if new_popup_notification %}
+  <div class="popup-container">
+    <div class="popup" id="popup-{{ new_popup_notification.id }}">
+      <button class="popup-close" onclick="closePopup('{{ new_popup_notification.id }}')">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="popup-header">
+        <div class="popup-icon">
+          <i class="fas fa-bell"></i>
+        </div>
+        <h4>New Notification</h4>
+      </div>
+      <p>{{ new_popup_notification.message }}</p>
+      {% if new_popup_notification.equipment_request and new_popup_notification.equipment_request.status == 'approved' %}
+      <a href="{% url 'pay_deposit' new_popup_notification.equipment_request.id %}" class="popup-action">
+        <i class="fas fa-credit-card"></i> Pay Deposit
+      </a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <script>
+    function showLogoutModal() {
+      document.getElementById('logoutModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideLogoutModal() {
+      document.getElementById('logoutModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function confirmLogout() {
+      window.location.href = "{% url 'logout_view' %}";
+    }
+
+    document.getElementById('logoutModal').addEventListener('click', function (e) {
+      if (e.target === this) hideLogoutModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') hideLogoutModal();
+    });
+
+    function closePopup(id) {
+      const popup = document.getElementById('popup-' + id);
+      if (popup) {
+        popup.style.opacity = '0';
+        popup.style.transform = 'translateX(50px)';
+        popup.style.transition = 'all 0.3s ease';
+        setTimeout(() => popup.remove(), 300);
+      }
+    }
+
+    // Auto-hide popup (Increased to 1 minute as requested)
+    setTimeout(function () {
+      const popups = document.querySelectorAll('.popup');
+      popups.forEach(popup => {
+        popup.style.opacity = '0';
+        popup.style.transform = 'translateX(50px)';
+        popup.style.transition = 'all 0.3s ease';
+        setTimeout(() => popup.remove(), 300);
+      });
+    }, 60000);
+  </script>
+
+  {% csrf_token %}
+</body>
+
+</html>

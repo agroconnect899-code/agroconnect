@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Delivery Agent - AgroConnect Admin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f1419;
+            --bg-secondary: #1a2332;
+            --bg-tertiary: #243044;
+            --bg-card: rgba(26, 35, 50, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+
+            --accent-emerald: #10b981;
+            --accent-emerald-light: #34d399;
+            --accent-emerald-dark: #059669;
+            --accent-gold: #f59e0b;
+            --accent-gold-light: #fbbf24;
+            --accent-rose: #f43f5e;
+            --accent-violet: #8b5cf6;
+            --accent-sky: #0ea5e9;
+            --accent-cyan: #06b6d4;
+            --accent-orange: #f97316;
+
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(16, 185, 129, 0.3);
+
+            --gradient-emerald: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+            --gradient-gold: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --gradient-rose: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+            --gradient-violet: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            --gradient-sky: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            --gradient-orange: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            --gradient-mesh: radial-gradient(at 40% 20%, hsla(160, 84%, 39%, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsla(189, 100%, 56%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(355, 100%, 93%, 0.05) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, hsla(340, 100%, 76%, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(269, 100%, 77%, 0.1) 0px, transparent 50%);
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.15);
+            --shadow-glow-orange: 0 0 40px rgba(249, 115, 22, 0.15);
+
+            --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            --transition-smooth: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            border: 2px solid var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-emerald);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           ANIMATED BACKGROUND
+        ═══════════════════════════════════════════════════════ */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-mesh);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+
+        @keyframes meshMove {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(-20px, 20px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(20px, -10px) scale(0.98);
+            }
+
+            75% {
+                transform: translate(-10px, -20px) scale(1.02);
+            }
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: orbFloat 15s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-orange) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-violet) 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--accent-emerald) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(50px, -50px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(-30px, 30px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(40px, 60px) rotate(270deg);
+            }
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 30s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 10s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) scale(1);
+            }
+        }
+
+        /* Progress Bar */
+        .progress-bar-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    var(--accent-orange),
+                    var(--accent-emerald),
+                    var(--accent-violet),
+                    var(--accent-sky),
+                    var(--accent-orange));
+            background-size: 300% 100%;
+            z-index: 10001;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           LAYOUT
+        ═══════════════════════════════════════════════════════ */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           SIDEBAR
+        ═══════════════════════════════════════════════════════ */
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 20, 25, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            animation: slideInLeft 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Logo */
+        .logo {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--gradient-emerald);
+            border-radius: 2px;
+        }
+
+        .logo-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            border-radius: 20px;
+            background: var(--gradient-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: logoPulse 3s ease-in-out infinite;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 23px;
+            background: var(--gradient-emerald);
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+            }
+        }
+
+        .logo-icon-wrapper i {
+            font-size: 32px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo h1 {
+            color: var(--text-primary);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-menu {
+            padding: 1.5rem 1rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .nav-section-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            padding: 0 1rem;
+            margin-bottom: 0.8rem;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+        }
+
+        .nav-section-label:first-child {
+            margin-top: 0;
+        }
+
+        .nav-item {
+            margin-bottom: 4px;
+            opacity: 0;
+            animation: navItemSlide 0.5s ease forwards;
+        }
+
+        @keyframes navItemSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .nav-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .nav-item:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .nav-item:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .nav-item:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .nav-item:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .nav-item:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        .nav-item:nth-child(7) {
+            animation-delay: 0.4s;
+        }
+
+        .nav-item:nth-child(8) {
+            animation-delay: 0.45s;
+        }
+
+        .nav-item:nth-child(9) {
+            animation-delay: 0.5s;
+        }
+
+        .nav-item:nth-child(10) {
+            animation-delay: 0.55s;
+        }
+
+        .nav-item:nth-child(11) {
+            animation-delay: 0.6s;
+        }
+
+        .nav-item a,
+        .nav-item span {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition-base);
+            font-weight: 500;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item a::before,
+        .nav-item span::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.1), transparent);
+            transition: width 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .nav-item:hover a::before,
+        .nav-item:hover span::before {
+            width: 100%;
+        }
+
+        .nav-item:hover a,
+        .nav-item:hover span {
+            color: var(--accent-emerald);
+            transform: translateX(8px);
+        }
+
+        .nav-item.active a,
+        .nav-item.active span {
+            background: var(--gradient-orange);
+            color: white;
+            box-shadow: var(--shadow-glow-orange);
+            font-weight: 600;
+        }
+
+        .nav-item i {
+            width: 20px;
+            font-size: 1rem;
+            text-align: center;
+            transition: var(--transition-base);
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 1.2rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .sidebar-footer-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.8rem;
+            border-radius: 12px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--gradient-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .admin-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 12px;
+            height: 12px;
+            background: #22c55e;
+            border-radius: 50%;
+            border: 2px solid var(--bg-secondary);
+            animation: statusOnline 2s ease-in-out infinite;
+        }
+
+        @keyframes statusOnline {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .admin-info .name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .admin-info .role {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           MAIN CONTENT
+        ═══════════════════════════════════════════════════════ */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease 0.3s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-orange) 50%, var(--accent-emerald) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: textShimmer 3s linear infinite;
+        }
+
+        @keyframes textShimmer {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .page-title p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .btn-back {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            transition: var(--transition-base);
+        }
+
+        .btn-back:hover {
+            color: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+            transform: translateX(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           ALERT MESSAGES
+        ═══════════════════════════════════════════════════════ */
+        .alert-container {
+            margin-bottom: 2rem;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            animation: slideInAlert 0.5s ease;
+            border: 1px solid;
+        }
+
+        @keyframes slideInAlert {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: var(--accent-emerald);
+        }
+
+        .alert-error,
+        .alert-danger {
+            background: rgba(244, 63, 94, 0.1);
+            border-color: rgba(244, 63, 94, 0.3);
+            color: var(--accent-rose);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+            color: var(--accent-gold);
+        }
+
+        .alert-info {
+            background: rgba(14, 165, 233, 0.1);
+            border-color: rgba(14, 165, 233, 0.3);
+            color: var(--accent-sky);
+        }
+
+        .alert i {
+            font-size: 1.2rem;
+        }
+
+        .alert-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0.7;
+            transition: var(--transition-base);
+        }
+
+        .alert-close:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           FORM CONTAINER
+        ═══════════════════════════════════════════════════════ */
+        .form-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 32px;
+            opacity: 0;
+            animation: cardSlideUp 0.7s ease 0.4s forwards;
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-orange);
+        }
+
+        .form-header {
+            padding: 32px 36px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, rgba(249, 115, 22, 0.05) 0%, transparent 100%);
+        }
+
+        .form-header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .form-header-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: var(--gradient-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: var(--shadow-glow-orange);
+            position: relative;
+        }
+
+        .form-header-icon::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 23px;
+            background: var(--gradient-orange);
+            z-index: -1;
+            opacity: 0.4;
+            filter: blur(12px);
+        }
+
+        .form-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .form-body {
+            padding: 36px;
+        }
+
+        /* Form Steps Indicator */
+        .form-steps {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            transition: var(--transition-base);
+        }
+
+        .step-dot.active {
+            background: var(--accent-orange);
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.5);
+            transform: scale(1.2);
+        }
+
+        .step-dot.completed {
+            background: var(--accent-emerald);
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: formGroupSlide 0.5s ease forwards;
+        }
+
+        .form-group:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .form-group:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        .form-group:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes formGroupSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .form-label i {
+            color: var(--accent-orange);
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .form-label .required {
+            color: var(--accent-rose);
+            margin-left: 2px;
+        }
+
+        /* Input Wrapper */
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: var(--transition-base);
+            pointer-events: none;
+        }
+
+        .input-wrapper input:focus~.input-icon {
+            color: var(--accent-orange);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px 16px 52px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition-base);
+            outline: none;
+        }
+
+        .form-control:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1), var(--shadow-glow-orange);
+            background: var(--bg-secondary);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        /* Password Toggle */
+        .password-toggle {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            transition: var(--transition-base);
+        }
+
+        .password-toggle:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Password Strength */
+        .password-strength {
+            margin-top: 12px;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: var(--bg-tertiary);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: var(--transition-base);
+        }
+
+        .strength-fill.weak {
+            width: 33%;
+            background: var(--accent-rose);
+        }
+
+        .strength-fill.medium {
+            width: 66%;
+            background: var(--accent-gold);
+        }
+
+        .strength-fill.strong {
+            width: 100%;
+            background: var(--accent-emerald);
+        }
+
+        .strength-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .strength-text.weak {
+            color: var(--accent-rose);
+        }
+
+        .strength-text.medium {
+            color: var(--accent-gold);
+        }
+
+        .strength-text.strong {
+            color: var(--accent-emerald);
+        }
+
+        /* Help Text */
+        .help-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .help-text i {
+            color: var(--accent-sky);
+            font-size: 0.75rem;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            opacity: 0;
+            animation: formGroupSlide 0.5s ease 0.9s forwards;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px 28px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-orange);
+            color: white;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+            transform: translateY(-3px);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           PREVIEW CARD
+        ═══════════════════════════════════════════════════════ */
+        .preview-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .preview-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-emerald);
+            border-radius: 28px 28px 0 0;
+        }
+
+        .preview-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .preview-header h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .preview-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Agent Preview */
+        .agent-preview {
+            background: linear-gradient(135deg,
+                    rgba(249, 115, 22, 0.1) 0%,
+                    rgba(16, 185, 129, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+            transition: var(--transition-base);
+        }
+
+        .agent-preview:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow-orange);
+        }
+
+        .agent-avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 30px;
+            background: var(--gradient-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: white;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .agent-avatar-preview::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 34px;
+            background: var(--gradient-orange);
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(15px);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        .agent-avatar-preview .avatar-initial {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+        }
+
+        .agent-name-preview {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            min-height: 33px;
+        }
+
+        .agent-email-preview {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            min-height: 22px;
+        }
+
+        .agent-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 30px;
+            color: var(--accent-emerald);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .agent-badge i {
+            font-size: 0.9rem;
+        }
+
+        /* Preview Stats */
+        .preview-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .preview-stat {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .preview-stat .value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .preview-stat .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .tips-section h5 {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-section h5 i {
+            color: var(--accent-gold);
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .tip-item i {
+            color: var(--accent-emerald);
+            margin-top: 3px;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           MOBILE TOGGLE
+        ═══════════════════════════════════════════════════════ */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10001;
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-base);
+        }
+
+        .mobile-toggle:hover {
+            color: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 999;
+            backdrop-filter: blur(8px);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════════════════ */
+        @media (max-width: 1200px) {
+            .form-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+                box-shadow: 10px 0 50px rgba(0, 0, 0, 0.3);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem 1rem;
+                padding-top: 5rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .page-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .form-body {
+                padding: 24px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .preview-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar-top"></div>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="grid-pattern"></div>
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- ═══════════════════════════════════════════════════════
+             SIDEBAR
+        ═══════════════════════════════════════════════════════ -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon-wrapper">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h1>AgroConnect</h1>
+                <p>Admin Portal</p>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-section-label">Main</div>
+                <div class="nav-item">
+                    <a href="{% url 'dashboard_view' %}"><i class="fas fa-th-large"></i> Dashboard</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_approval' %}"><i class="fas fa-clipboard-check"></i> Approvals</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_food_approval' %}"><i class="fas fa-utensils"></i> Food Approvals</a>
+                </div>
+
+                <div class="nav-section-label">Management</div>
+                <div class="nav-item">
+                    <a href="/manage/controll/"><i class="fas fa-tractor"></i> Equipments</a>
+                </div>
+                <div class="nav-item">
+                    <a href="/manage/sellers/"><i class="fas fa-users"></i> Sellers</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_meetings' %}"><i class="fas fa-video"></i> Manage Meetings</a>
+                </div>
+
+                <div class="nav-section-label">Analytics</div>
+                <div class="nav-item">
+                    <a href="{% url 'profit_analytics' %}"><i class="fas fa-chart-pie"></i> Analytics</a>
+                </div>
+                <div class="nav-item active">
+                    <a href="{% url 'admin_list_agents' %}"><i class="fas fa-truck"></i> Delivery Agents</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{% url 'admin_list_tasks' %}"><i class="fas fa-shipping-fast"></i> Delivery Tasks</a>
+                </div>
+
+                <div class="nav-section-label">System</div>
+                <div class="nav-item">
+                    <span><i class="fas fa-cog"></i> Settings</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-content">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-info">
+                        <div class="name">Administrator</div>
+                        <div class="role">Super Admin</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════
+             MAIN CONTENT
+        ═══════════════════════════════════════════════════════ -->
+        <div class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>🚚 Add Delivery Agent</h2>
+                    <p>Create a new delivery agent account for the platform</p>
+                </div>
+                <a href="{% url 'admin_list_agents' %}" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Back to Agents
+                </a>
+            </div>
+
+            <!-- Alert Messages -->
+            {% if messages %}
+            <div class="alert-container">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}" role="alert">
+                    <i
+                        class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' or message.tags == 'danger' %}exclamation-circle{% elif message.tags == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}"></i>
+                    <span>{{ message }}</span>
+                    <button type="button" class="alert-close" onclick="this.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Form Wrapper -->
+            <div class="form-wrapper">
+                <!-- Form Card -->
+                <div class="form-card">
+                    <div class="form-header">
+                        <div class="form-header-content">
+                            <div class="form-header-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div>
+                                <h3>Agent Information</h3>
+                                <p>Fill in the details to create a new delivery agent</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-body">
+                        <!-- Form Steps -->
+                        <div class="form-steps">
+                            <div class="step-dot active"></div>
+                            <div class="step-dot"></div>
+                            <div class="step-dot"></div>
+                        </div>
+
+                        <form method="post" id="agentForm">
+                            {% csrf_token %}
+
+                            <!-- Name Field -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-user"></i>
+                                    Full Name <span class="required">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="text" name="name" id="agentName" class="form-control"
+                                        placeholder="Enter agent's full name" required oninput="updatePreview()">
+                                    <i class="fas fa-user input-icon"></i>
+                                </div>
+                                <div class="help-text">
+                                    <i class="fas fa-info-circle"></i>
+                                    This name will be displayed to customers
+                                </div>
+                            </div>
+
+                            <!-- Email Field -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Address <span class="required">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="email" name="email" id="agentEmail" class="form-control"
+                                        placeholder="agent@gmail.com" required oninput="updatePreview()"
+                                        pattern=".+@gmail\.com" title="Email must end with @gmail.com">
+                                    <i class="fas fa-envelope input-icon"></i>
+                                </div>
+                                <div class="help-text">
+                                    <i class="fas fa-info-circle"></i>
+                                    Agent will use this email to log in
+                                </div>
+                            </div>
+
+                            <!-- Password Field -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-lock"></i>
+                                    Default Password <span class="required">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <input type="password" name="password" id="agentPassword" class="form-control"
+                                        placeholder="Create a secure password" required
+                                        oninput="checkPasswordStrength()">
+                                    <i class="fas fa-lock input-icon"></i>
+                                    <button type="button" class="password-toggle" onclick="togglePassword()">
+                                        <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                                    </button>
+                                </div>
+                                <div class="password-strength">
+                                    <div class="strength-bar">
+                                        <div class="strength-fill" id="strengthFill"></div>
+                                    </div>
+                                    <div class="strength-text" id="strengthText">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>Enter password to check strength</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div class="form-actions">
+                                <a href="{% url 'admin_list_agents' %}" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    <i class="fas fa-user-plus"></i> Create Agent
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Preview Card -->
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <h4>👤 Agent Preview</h4>
+                        <p>Live preview of the agent profile</p>
+                    </div>
+
+                    <div class="agent-preview">
+                        <div class="agent-avatar-preview">
+                            <span class="avatar-initial" id="avatarInitial">?</span>
+                        </div>
+                        <div class="agent-name-preview" id="previewName">Agent Name</div>
+                        <div class="agent-email-preview" id="previewEmail">agent@example.com</div>
+                        <div class="agent-badge">
+                            <i class="fas fa-truck"></i>
+                            Delivery Agent
+                        </div>
+                    </div>
+
+                    <div class="preview-stats">
+                        <div class="preview-stat">
+                            <div class="value">0</div>
+                            <div class="label">Deliveries</div>
+                        </div>
+                        <div class="preview-stat">
+                            <div class="value">New</div>
+                            <div class="label">Status</div>
+                        </div>
+                    </div>
+
+                    <div class="tips-section">
+                        <h5><i class="fas fa-lightbulb"></i> Quick Tips</h5>
+                        <div class="tip-item">
+                            <i class="fas fa-check"></i>
+                            <span>Use a strong password with at least 8 characters</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-check"></i>
+                            <span>The agent can change their password after first login</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-check"></i>
+                            <span>Email will be used for login and notifications</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════
+        // PARTICLE SYSTEM
+        // ═══════════════════════════════════════════════════════
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 25;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (8 + Math.random() * 10) + 's';
+
+                const colors = ['#f97316', '#10b981', '#8b5cf6', '#0ea5e9', '#f43f5e'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.boxShadow = `0 0 10px ${particle.style.background}`;
+
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ═══════════════════════════════════════════════════════
+        // MOBILE SIDEBAR TOGGLE
+        // ═══════════════════════════════════════════════════════
+        const mobileToggle = document.getElementById('mobileToggle');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', () => {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // LIVE PREVIEW UPDATE
+        // ═══════════════════════════════════════════════════════
+        function updatePreview() {
+            const name = document.getElementById('agentName').value;
+            const email = document.getElementById('agentEmail').value;
+
+            // Update name preview
+            document.getElementById('previewName').textContent = name || 'Agent Name';
+
+            // Update email preview
+            document.getElementById('previewEmail').textContent = email || 'agent@example.com';
+
+            // Update avatar initial
+            const initial = name ? name.charAt(0).toUpperCase() : '?';
+            document.getElementById('avatarInitial').textContent = initial;
+
+            // Update form steps
+            updateFormSteps();
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // FORM STEPS UPDATE
+        // ═══════════════════════════════════════════════════════
+        function updateFormSteps() {
+            const name = document.getElementById('agentName').value;
+            const email = document.getElementById('agentEmail').value;
+            const password = document.getElementById('agentPassword').value;
+
+            const steps = document.querySelectorAll('.step-dot');
+
+            // Step 1: Name
+            if (name.length > 0) {
+                steps[0].classList.add('completed');
+                steps[0].classList.remove('active');
+                steps[1].classList.add('active');
+            } else {
+                steps[0].classList.remove('completed');
+                steps[0].classList.add('active');
+                steps[1].classList.remove('active');
+            }
+
+            // Step 2: Email
+            if (email.length > 0 && email.includes('@')) {
+                steps[1].classList.add('completed');
+                steps[1].classList.remove('active');
+                steps[2].classList.add('active');
+            } else if (name.length > 0) {
+                steps[1].classList.remove('completed');
+                steps[1].classList.add('active');
+                steps[2].classList.remove('active');
+            }
+
+            // Step 3: Password
+            if (password.length >= 6) {
+                steps[2].classList.add('completed');
+            } else {
+                steps[2].classList.remove('completed');
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // PASSWORD VISIBILITY TOGGLE
+        // ═══════════════════════════════════════════════════════
+        function togglePassword() {
+            const passwordInput = document.getElementById('agentPassword');
+            const toggleIcon = document.getElementById('passwordToggleIcon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // PASSWORD STRENGTH CHECKER
+        // ═══════════════════════════════════════════════════════
+        function checkPasswordStrength() {
+            const password = document.getElementById('agentPassword').value;
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+
+            let strength = 0;
+            let label = '';
+            let className = '';
+
+            if (password.length >= 6) strength++;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+            strengthFill.className = 'strength-fill';
+            strengthText.className = 'strength-text';
+
+            if (password.length === 0) {
+                strengthText.innerHTML = '<i class="fas fa-shield-alt"></i><span>Enter password to check strength</span>';
+            } else if (strength <= 2) {
+                className = 'weak';
+                label = 'Weak - Add more characters';
+            } else if (strength <= 4) {
+                className = 'medium';
+                label = 'Medium - Consider adding symbols';
+            } else {
+                className = 'strong';
+                label = 'Strong - Great password!';
+            }
+
+            if (className) {
+                strengthFill.classList.add(className);
+                strengthText.classList.add(className);
+                strengthText.innerHTML = `<i class="fas fa-${className === 'strong' ? 'check-circle' : 'exclamation-circle'}"></i><span>${label}</span>`;
+            }
+
+            updateFormSteps();
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // FORM SUBMISSION
+        // ═══════════════════════════════════════════════════════
+        document.getElementById('agentForm').addEventListener('submit', function (e) {
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Validate
+            const name = document.getElementById('agentName').value;
+            const email = document.getElementById('agentEmail').value;
+            const password = document.getElementById('agentPassword').value;
+
+            if (!name || !email || !password) {
+                e.preventDefault();
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            if (!email.toLowerCase().endsWith('@gmail.com')) {
+                e.preventDefault();
+                showNotification('Email must end with @gmail.com', 'error');
+                const emailInput = document.getElementById('agentEmail');
+                emailInput.focus();
+                emailInput.style.borderColor = 'var(--accent-rose)';
+                return;
+            }
+
+            if (password.length < 6) {
+                e.preventDefault();
+                showNotification('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            // Show loading state
+            submitBtn.innerHTML = '<div class="spinner"></div> Creating...';
+            submitBtn.disabled = true;
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // NOTIFICATION
+        // ═══════════════════════════════════════════════════════
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                z-index: 10000;
+                animation: slideInAlert 0.4s ease;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i>
+                <span>${message}</span>
+                <button type="button" class="alert-close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 5000);
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // INPUT FOCUS EFFECTS
+        // ═══════════════════════════════════════════════════════
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function () {
+                this.closest('.form-group').style.transform = 'scale(1.01)';
+            });
+            input.addEventListener('blur', function () {
+                this.closest('.form-group').style.transform = 'scale(1)';
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // AUTO-DISMISS ALERTS
+        // ═══════════════════════════════════════════════════════
+        document.querySelectorAll('.alert-container .alert').forEach(alert => {
+            setTimeout(() => {
+                alert.style.animation = 'slideOutAlert 0.4s ease forwards';
+                setTimeout(() => alert.remove(), 400);
+            }, 5000);
+        });
+
+        // Add animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOutAlert {
+                from { opacity: 1; transform: translateX(0); }
+                to { opacity: 0; transform: translateX(50px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        console.log('🌱 AgroConnect Add Agent Page Loaded');
+    </script>
+</body>
+
+</html>

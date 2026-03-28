@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ equipment.name }} - AgroConnect</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #059669;
+            --secondary-green: #10b981;
+            --light-green: #34d399;
+            --mint: #6ee7b7;
+            --pale-mint: #a7f3d0;
+
+            --sky-blue: #0ea5e9;
+            --light-blue: #38bdf8;
+            --pale-blue: #7dd3fc;
+
+            --golden: #f59e0b;
+            --orange: #fb923c;
+            --coral: #f97316;
+
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --light-gray: #f1f5f9;
+            --gray: #94a3b8;
+            --dark-gray: #475569;
+            --dark: #1e293b;
+
+            --danger: #ef4444;
+            --success: #22c55e;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==================== BEAUTIFUL BACKGROUND ==================== */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sky-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg,
+                    #dbeafe 0%,
+                    #bfdbfe 20%,
+                    #93c5fd 40%,
+                    #60a5fa 60%,
+                    #3b82f6 80%,
+                    #2563eb 100%);
+        }
+
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 100px;
+            filter: blur(1px);
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 180px;
+            height: 50px;
+            top: 8%;
+            left: 10%;
+            animation: floatCloud 60s linear infinite;
+        }
+
+        .cloud-1::before {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            left: 25px;
+        }
+
+        .cloud-1::after {
+            width: 90px;
+            height: 90px;
+            top: -45px;
+            left: 70px;
+        }
+
+        .cloud-2 {
+            width: 150px;
+            height: 45px;
+            top: 15%;
+            left: 50%;
+            animation: floatCloud 55s linear infinite;
+            animation-delay: -20s;
+        }
+
+        .cloud-2::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 20px;
+        }
+
+        .cloud-2::after {
+            width: 75px;
+            height: 75px;
+            top: -38px;
+            left: 60px;
+        }
+
+        .cloud-3 {
+            width: 200px;
+            height: 55px;
+            top: 5%;
+            left: 70%;
+            animation: floatCloud 65s linear infinite;
+            animation-delay: -35s;
+        }
+
+        .cloud-3::before {
+            width: 80px;
+            height: 80px;
+            top: -40px;
+            left: 30px;
+        }
+
+        .cloud-3::after {
+            width: 100px;
+            height: 100px;
+            top: -50px;
+            left: 85px;
+        }
+
+        @keyframes floatCloud {
+            0% {
+                transform: translateX(100vw);
+            }
+
+            100% {
+                transform: translateX(-300px);
+            }
+        }
+
+        .hills {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+        }
+
+        .hill {
+            position: absolute;
+            bottom: 0;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .hill-1 {
+            width: 120%;
+            height: 100%;
+            left: -10%;
+            background: linear-gradient(180deg, #86efac 0%, #4ade80 30%, #22c55e 70%, #16a34a 100%);
+        }
+
+        .hill-2 {
+            width: 80%;
+            height: 70%;
+            left: 50%;
+            background: linear-gradient(180deg, #6ee7b7 0%, #34d399 30%, #10b981 70%, #059669 100%);
+        }
+
+        .hill-3 {
+            width: 70%;
+            height: 55%;
+            left: -15%;
+            background: linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 30%, #34d399 70%, #10b981 100%);
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.4;
+            animation: floatLeaf 20s ease-in-out infinite;
+        }
+
+        .floating-leaf:nth-child(1) {
+            top: 25%;
+            left: 5%;
+            color: #22c55e;
+        }
+
+        .floating-leaf:nth-child(2) {
+            top: 40%;
+            left: 92%;
+            color: #16a34a;
+            animation-delay: -4s;
+        }
+
+        .floating-leaf:nth-child(3) {
+            top: 20%;
+            left: 85%;
+            color: #4ade80;
+            animation-delay: -8s;
+        }
+
+        .floating-leaf:nth-child(4) {
+            top: 50%;
+            left: 8%;
+            color: #86efac;
+            animation-delay: -12s;
+        }
+
+        @keyframes floatLeaf {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(10deg);
+            }
+        }
+
+        .birds {
+            position: absolute;
+            top: 10%;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            pointer-events: none;
+        }
+
+        .bird {
+            position: absolute;
+            font-size: 0.8rem;
+            color: #1e3a5f;
+            opacity: 0.3;
+            animation: flyBird 25s linear infinite;
+        }
+
+        .bird:nth-child(1) {
+            top: 30%;
+            animation-duration: 22s;
+        }
+
+        .bird:nth-child(2) {
+            top: 60%;
+            animation-duration: 28s;
+            animation-delay: -10s;
+        }
+
+        @keyframes flyBird {
+            0% {
+                left: -5%;
+            }
+
+            100% {
+                left: 105%;
+            }
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-container {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .content {
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb span {
+            color: var(--gray);
+        }
+
+        .breadcrumb .current {
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        /* Main Product Layout */
+        .product-layout {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* ==================== LEFT COLUMN - IMAGE GALLERY (SMALLER) ==================== */
+        .left-column {
+            position: sticky;
+            top: 80px;
+        }
+
+        .image-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .image-card:hover {
+            border-color: var(--mint);
+        }
+
+        /* REDUCED IMAGE SIZE */
+        .main-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            /* Reduced from 450px */
+            overflow: hidden;
+            background: linear-gradient(135deg, #fafafa, #f0f0f0);
+            cursor: zoom-in;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .main-image-wrapper:hover .main-image {
+            transform: scale(1.3);
+        }
+
+        .image-zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .main-image-wrapper:hover .image-zoom-hint {
+            opacity: 1;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #ccc;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .wishlist-btn:hover {
+            color: var(--danger);
+            transform: scale(1.1);
+        }
+
+        .wishlist-btn.active {
+            color: var(--danger);
+        }
+
+        .share-btn {
+            position: absolute;
+            top: 55px;
+            right: 10px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .share-btn:hover {
+            color: var(--primary-green);
+            transform: scale(1.1);
+        }
+
+        /* SMALLER THUMBNAILS */
+        .thumbnail-strip {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            overflow-x: auto;
+            background: var(--light-gray);
+            border-top: 1px solid #eee;
+        }
+
+        .thumbnail-strip::-webkit-scrollbar {
+            height: 3px;
+        }
+
+        .thumbnail-strip::-webkit-scrollbar-thumb {
+            background: var(--gray);
+            border-radius: 2px;
+        }
+
+        .thumb {
+            width: 55px;
+            height: 55px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumb:hover,
+        .thumb.active {
+            border-color: var(--primary-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .no-image-box {
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            color: var(--gray);
+            gap: 10px;
+        }
+
+        .no-image-box i {
+            font-size: 3rem;
+            color: #ddd;
+        }
+
+        /* Action Buttons - MORE VISIBLE */
+        .image-actions {
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+        }
+
+        .btn-rent {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+        }
+
+        .btn-rent:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(5, 150, 105, 0.5);
+        }
+
+        .action-btn:disabled {
+            background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* ==================== RIGHT COLUMN - PRODUCT INFO ==================== */
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(5, 150, 105, 0.1);
+        }
+
+        /* Product Header */
+        .product-header {
+            border-bottom: 1px solid var(--light-gray);
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+
+        .product-badges {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-assured {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1d4ed8;
+        }
+
+        .badge-available {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            color: #15803d;
+        }
+
+        .badge-booked {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #dc2626;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .brand-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .brand-info i {
+            color: var(--primary-green);
+        }
+
+        .brand-info a {
+            color: var(--sky-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .rating-badge i {
+            font-size: 0.7rem;
+        }
+
+        .rating-count {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .rating-count span {
+            color: var(--sky-blue);
+            cursor: pointer;
+        }
+
+        /* Price Section */
+        .price-section {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 2px solid rgba(5, 150, 105, 0.15);
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            color: var(--dark-gray);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .price-label i {
+            color: var(--primary-green);
+        }
+
+        .price-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .price-value small {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .price-note {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #a7f3d0;
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .price-note i {
+            color: var(--golden);
+        }
+
+        /* Location Section */
+        .location-section {
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-title i {
+            color: var(--primary-green);
+        }
+
+        .location-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border-radius: 12px;
+            border: 1px solid #fcd34d;
+        }
+
+        .location-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--golden), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .location-info {
+            flex: 1;
+        }
+
+        .location-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+
+        .location-value {
+            font-size: 0.8rem;
+            color: var(--dark-gray);
+        }
+
+        .distance-badge {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+        }
+
+        /* Seller Section */
+        .seller-section {
+            background: white;
+            border: 1px solid var(--light-gray);
+        }
+
+        .seller-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .seller-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+        }
+
+        .seller-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 3px;
+        }
+
+        .seller-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .seller-rating .stars-display {
+            color: #fbbf24;
+            font-size: 0.8rem;
+        }
+
+        .seller-rating span {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .verified-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            color: var(--primary-green);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid #a7f3d0;
+        }
+
+        .seller-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 16px 0;
+            border-top: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stat-item .label {
+            font-size: 0.7rem;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        .seller-contact {
+            display: flex;
+            gap: 10px;
+        }
+
+        .contact-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .contact-btn.phone {
+            background: linear-gradient(135deg, var(--sky-blue), var(--light-blue));
+            color: white;
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);
+        }
+
+        .contact-btn.phone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(14, 165, 233, 0.4);
+        }
+
+        .contact-btn.chat {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        .contact-btn.chat:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* Specifications Table */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .specs-table tr {
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .specs-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .specs-table td {
+            padding: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        .specs-table td:first-child {
+            width: 40%;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .specs-table td:last-child {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .status-available {
+            color: var(--primary-green);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-booked {
+            color: var(--danger);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Description */
+        .description-content {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            line-height: 1.7;
+            background: var(--light-gray);
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 20px 0;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-title i {
+            color: var(--primary-green);
+        }
+
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            border: none;
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--light-gray);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .form-input[readonly] {
+            background: #f1f5f9;
+            color: var(--dark-gray);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .note-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 12px;
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border: 1px solid #fcd34d;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .note-box i {
+            color: #d97706;
+            margin-top: 2px;
+            font-size: 0.9rem;
+        }
+
+        .note-box p {
+            color: #92400e;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.35);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(5, 150, 105, 0.45);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 20000;
+            animation: slideInRight 0.5s ease;
+            max-width: 350px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.85rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer a {
+            color: #fef3c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .product-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .left-column {
+                position: static;
+            }
+
+            .main-image-wrapper {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 15px;
+            }
+
+            .brand-name {
+                font-size: 1.2rem;
+            }
+
+            .content {
+                padding: 0 12px;
+            }
+
+            .main-image-wrapper {
+                height: 250px;
+            }
+
+            .product-title {
+                font-size: 1.3rem;
+            }
+
+            .price-value {
+                font-size: 1.8rem;
+            }
+
+            .seller-stats,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-btn span {
+                display: none;
+            }
+
+            .seller-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .hidden-form {
+            display: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Beautiful Background -->
+    <div class="background">
+        <div class="sky-gradient"></div>
+
+        <div class="clouds">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+
+        <div class="birds">
+            <div class="bird">🐦</div>
+            <div class="bird">🐦</div>
+        </div>
+
+        <div class="hills">
+            <div class="hill hill-1"></div>
+            <div class="hill hill-2"></div>
+            <div class="hill hill-3"></div>
+        </div>
+
+        <div class="floating-elements">
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+            <div class="floating-leaf"><i class="fas fa-leaf"></i></div>
+            <div class="floating-leaf"><i class="fas fa-seedling"></i></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <nav class="navbar">
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="{% static 'images/logo.jpg' %}" alt="Logo">
+                </div>
+                <span class="brand-name">AgroConnect</span>
+            </div>
+            <div class="nav-actions">
+                <a href="{% url 'equipment_for_rent' %}" class="nav-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </a>
+                <a href="{% url 'dashboard' %}" class="nav-btn primary">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="content">
+            <div class="breadcrumb">
+                <a href="{% url 'dashboard' %}"><i class="fas fa-home"></i></a>
+                <span>›</span>
+                <a href="{% url 'equipment_for_rent' %}">Equipment</a>
+                <span>›</span>
+                <span class="current">{{ equipment.name }}</span>
+            </div>
+
+            <div class="product-layout">
+                <!-- Left Column - Images (SMALLER) -->
+                <div class="left-column">
+                    <div class="image-card">
+                        {% if images %}
+                        <div class="main-image-wrapper">
+                            <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="share-btn" onclick="shareProduct()">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                            <img src="{{ images.0.image.url }}" alt="{{ equipment.name }}" class="main-image"
+                                id="mainImage">
+                            <div class="image-zoom-hint">
+                                <i class="fas fa-search-plus"></i>
+                                Hover to zoom
+                            </div>
+                        </div>
+                        {% if images|length > 1 %}
+                        <div class="thumbnail-strip">
+                            {% for img in images %}
+                            <div class="thumb {% if forloop.first %}active{% endif %}"
+                                onclick="changeImage('{{ img.image.url }}', this)">
+                                <img src="{{ img.image.url }}" alt="Thumbnail">
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% else %}
+                        <div class="no-image-box">
+                            <i class="fas fa-image"></i>
+                            <p>No images available</p>
+                        </div>
+                        {% endif %}
+
+                        <!-- RENT BUTTON - NOW VISIBLE -->
+                        <div class="image-actions">
+                            {% if equipment.is_for_rent %}
+                            {% if is_booked %}
+                            <button class="action-btn btn-rent" disabled>
+                                <i class="fas fa-ban"></i> ALREADY BOOKED
+                            </button>
+                            {% else %}
+                            <button class="action-btn btn-rent"
+                                onclick="openRentModal('{{ equipment.id }}', '{{ equipment.name|escapejs }}', '{{ equipment.rent_price_per_day }}')">
+                                <i class="fas fa-calendar-check"></i> RENT NOW
+                            </button>
+                            {% endif %}
+                            {% else %}
+                            <button class="action-btn btn-rent" disabled>
+                                Not Available for Rent
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Info -->
+                <div class="right-column">
+                    <!-- Product Info Card -->
+                    <div class="info-card">
+                        <div class="product-header">
+                            <div class="product-badges">
+                                <span class="badge badge-assured"><i class="fas fa-check"></i> AgroAssured</span>
+                                {% if is_booked %}
+                                <span class="badge badge-booked"><i class="fas fa-clock"></i> Currently Booked</span>
+                                {% else %}
+                                <span class="badge badge-available"><i class="fas fa-check-circle"></i> Available</span>
+                                {% endif %}
+                            </div>
+                            <h1 class="product-title">{{ equipment.name }}</h1>
+                            <div class="brand-info">
+                                <i class="fas fa-tag"></i>
+                                {% if equipment.brand %}
+                                <a href="#">{{ equipment.brand }}</a>
+                                {% if equipment.model %}• {{ equipment.model }}{% endif %}
+                                {% else %}
+                                Standard Equipment
+                                {% endif %}
+                            </div>
+                            <div class="rating-row">
+                                <div class="rating-badge">
+                                    4.3 <i class="fas fa-star"></i>
+                                </div>
+                                <div class="rating-count">
+                                    <span>1,234 Ratings</span> & <span>156 Reviews</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Price Section -->
+                        {% if equipment.is_for_rent %}
+                        <div class="price-section">
+                            <div class="price-label">
+                                <i class="fas fa-calendar-alt"></i>
+                                Rent Price
+                            </div>
+                            <div class="price-value">
+                                ₹{{ equipment.rent_price_per_day }} <small>/ day</small>
+                            </div>
+                            <div class="price-note">
+                                <i class="fas fa-info-circle"></i>
+                                Deposit may be required upon approval
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Location Section -->
+                        {% if equipment.seller.location or distance_km %}
+                        <div class="location-section">
+                            <h3 class="section-title"><i class="fas fa-map-marker-alt"></i> Location</h3>
+                            <div class="location-box">
+                                <div class="location-icon"><i class="fas fa-location-arrow"></i></div>
+                                <div class="location-info">
+                                    <div class="location-title">Equipment Location</div>
+                                    <div class="location-value">{{ equipment.seller.location|default:"Location not specified" }}</div>
+                                </div>
+                                {% if distance_km %}
+                                <div class="distance-badge">
+                                    <i class="fas fa-route"></i> {{ distance_km|floatformat:1 }} km
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Seller Card -->
+                    <div class="info-card seller-section">
+                        <h3 class="section-title"><i class="fas fa-user"></i> Seller Information</h3>
+                        <div class="seller-header">
+                            <div class="seller-info">
+                                <div class="seller-avatar">
+                                    {{ equipment.seller.username|slice:":1"|upper|default:"S" }}
+                                </div>
+                                <div class="seller-details">
+                                    <h4>{{ equipment.seller.username|default:"Equipment Seller" }}</h4>
+                                    <div class="seller-rating">
+                                        <span class="stars-display">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </span>
+                                        <span>4.5 (128 reviews)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="verified-badge">
+                                <i class="fas fa-check-circle"></i> Verified
+                            </div>
+                        </div>
+                        <div class="seller-stats">
+                            <div class="stat-item">
+                                <div class="value">98%</div>
+                                <div class="label">Positive</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="value">150+</div>
+                                <div class="label">Rentals</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="value">2+ yrs</div>
+                                <div class="label">On Platform</div>
+                            </div>
+                        </div>
+                        <div class="seller-contact">
+                            {% if equipment.seller.phone %}
+                            <a href="tel:{{ equipment.seller.phone }}" class="contact-btn phone">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                            {% endif %}
+                            <button class="contact-btn chat">
+                                <i class="fas fa-comment-dots"></i> Chat
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Specifications Card -->
+                    <div class="info-card">
+                        <h3 class="section-title"><i class="fas fa-list-alt"></i> Specifications</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <td>Brand</td>
+                                <td>{{ equipment.brand|default:"Not specified" }}</td>
+                            </tr>
+                            <tr>
+                                <td>Model</td>
+                                <td>{{ equipment.model|default:"Not specified" }}</td>
+                            </tr>
+                            <tr>
+                                <td>Condition</td>
+                                <td>{{ equipment.condition|default:"Good" }}</td>
+                            </tr>
+                            <tr>
+                                <td>Location</td>
+                                <td>{{ equipment.seller.location|default:"Not specified" }}</td>
+                            </tr>
+                            <tr>
+                                <td>Status</td>
+                                <td>
+                                    {% if is_booked %}
+                                    <span class="status-booked"><i class="fas fa-times-circle"></i> Booked</span>
+                                    {% else %}
+                                    <span class="status-available"><i class="fas fa-check-circle"></i> Available</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- Description Card -->
+                    {% if equipment.description %}
+                    <div class="info-card">
+                        <h3 class="section-title"><i class="fas fa-info-circle"></i> Description</h3>
+                        <div class="description-content">
+                            {{ equipment.description }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2024 <a href="#">AgroConnect</a>. Growing Together 🌱</p>
+        </footer>
+    </div>
+
+    <!-- Rent Modal -->
+    <div class="modal-overlay" id="rentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-calendar-alt"></i> Rent Equipment</h2>
+                <button class="close-btn" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" id="rentForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="equipment_id" id="rentEquipmentId">
+                    <input type="hidden" name="request_type" value="rent">
+                    <input type="hidden" name="price_per_day" id="rentPricePerDay">
+
+                    <div class="form-group">
+                        <label class="form-label">Equipment</label>
+                        <input type="text" class="form-input" id="rentEquipmentName" readonly>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Price / Day</label>
+                            <input type="text" class="form-input" id="rentEquipmentPrice" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Your Email</label>
+                            <input type="email" name="email" class="form-input"
+                                value="{{ request.session.user_email|default:'' }}" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" name="from_date" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">End Date</label>
+                            <input type="date" name="to_date" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Total Days</label>
+                            <input type="text" class="form-input" id="totalDays" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Total Amount</label>
+                            <input type="text" class="form-input" id="totalAmount" readonly>
+                        </div>
+                    </div>
+                    <div class="note-box">
+                        <i class="fas fa-info-circle"></i>
+                        <p><strong>Note:</strong> Your request will be sent to the owner for approval.</p>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Form -->
+    <form class="hidden-form" id="hiddenBuyForm" method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="equipment_id" id="hiddenEquipmentId">
+        <input type="hidden" name="request_type" value="buy">
+    </form>
+
+    <!-- Django Messages -->
+    <div id="django-messages" style="display:none;">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="msg" data-type="{{ message.tags|default:'info' }}" data-text="{{ message|escapejs }}"></div>
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <script>
+        let currentPricePerDay = 0;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(input => input.min = today);
+
+            const fromDate = document.querySelector('input[name="from_date"]');
+            const toDate = document.querySelector('input[name="to_date"]');
+            if (fromDate && toDate) {
+                fromDate.addEventListener('change', function () {
+                    const start = new Date(this.value);
+                    const maxEnd = new Date(start);
+                    maxEnd.setDate(start.getDate() + 30);
+
+                    const maxDateStr = maxEnd.toISOString().split('T')[0];
+
+                    toDate.min = this.value;
+                    toDate.max = maxDateStr;
+
+                    if (toDate.value && (toDate.value < this.value || toDate.value > maxDateStr)) {
+                        toDate.value = this.value;
+                    }
+                    calculateRental();
+                });
+                toDate.addEventListener('change', calculateRental);
+            }
+
+            const msgContainer = document.getElementById('django-messages');
+            if (msgContainer) {
+                msgContainer.querySelectorAll('.msg').forEach(el => {
+                    const text = el.dataset.text;
+                    const type = el.dataset.type || 'info';
+                    if (text) showNotification(text, type === 'success' ? 'success' : 'error');
+                });
+            }
+        });
+
+        function calculateRental() {
+            const from = document.querySelector('input[name="from_date"]').value;
+            const to = document.querySelector('input[name="to_date"]').value;
+            const daysField = document.getElementById('totalDays');
+            const amountField = document.getElementById('totalAmount');
+
+            if (!from || !to || !currentPricePerDay) {
+                daysField.value = '';
+                amountField.value = '';
+                return;
+            }
+
+            const startDate = new Date(from);
+            const endDate = new Date(to);
+            if (endDate < startDate) return;
+
+            const days = Math.ceil((endDate - startDate) / (1000 * 3600 * 24)) + 1;
+            const total = days * currentPricePerDay;
+
+            daysField.value = days + ' day' + (days > 1 ? 's' : '');
+            amountField.value = '₹' + total.toLocaleString();
+        }
+
+        function changeImage(src, thumb) {
+            document.getElementById('mainImage').src = src;
+            document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+
+        function toggleWishlist(btn) {
+            btn.classList.toggle('active');
+            const icon = btn.querySelector('i');
+            icon.classList.toggle('far');
+            icon.classList.toggle('fas');
+            showNotification(btn.classList.contains('active') ? 'Added to wishlist!' : 'Removed from wishlist', 'success');
+        }
+
+        function shareProduct() {
+            if (navigator.share) {
+                navigator.share({ title: '{{ equipment.name }}', url: window.location.href });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                showNotification('Link copied to clipboard!', 'success');
+            }
+        }
+
+        function openRentModal(id, name, price) {
+            currentPricePerDay = parseFloat(price);
+            document.getElementById('rentEquipmentId').value = id;
+            document.getElementById('rentEquipmentName').value = name;
+            document.getElementById('rentEquipmentPrice').value = '₹' + price + ' / day';
+            document.getElementById('rentPricePerDay').value = price;
+            document.getElementById('totalDays').value = '';
+            document.getElementById('totalAmount').value = '';
+            document.querySelectorAll('#rentForm input[type="date"]').forEach(i => i.value = '');
+            document.getElementById('rentForm').action = `/user/request-equipment/${id}/rent/`;
+            document.getElementById('rentModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('rentModal').classList.remove('show');
+            currentPricePerDay = 0;
+        }
+
+        window.addEventListener('click', e => {
+            if (e.target.id === 'rentModal') closeModal();
+        });
+
+        document.getElementById('rentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+                .then(res => res.json())
+                .then(data => {
+                    closeModal();
+                    showNotification(data.message, data.success ? 'success' : 'error');
+                    if (data.success) setTimeout(() => location.reload(), 2000);
+                })
+                .catch(() => {
+                    closeModal();
+                    showNotification('An error occurred.', 'error');
+                });
+        });
+
+        function showNotification(message, type) {
+            document.querySelectorAll('.notification').forEach(n => n.remove());
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 5000);
+        }
+    </script>
+</body>
+
+</html>

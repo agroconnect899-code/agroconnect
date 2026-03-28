@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP - AgroConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Primary Colors - Indigo/Blue */
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #a5b4fc;
+            --primary-50: #eef2ff;
+            --primary-100: #e0e7ff;
+
+            /* Secondary/Accent - Warm Coral */
+            --accent: #f97316;
+            --accent-dark: #ea580c;
+            --accent-light: #fdba74;
+            --accent-50: #fff7ed;
+
+            /* Additional Colors */
+            --rose: #f43f5e;
+            --rose-light: #fecdd3;
+            --teal: #14b8a6;
+            --teal-light: #ccfbf1;
+            --amber: #f59e0b;
+            --amber-light: #fef3c7;
+            --emerald: #10b981;
+            --emerald-light: #d1fae5;
+            --cyan: #06b6d4;
+
+            /* Status Colors */
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --error: #ef4444;
+            --error-light: #fee2e2;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --info: #3b82f6;
+            --info-light: #dbeafe;
+
+            /* Neutral Colors */
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --gradient-accent: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+            --gradient-warm: linear-gradient(135deg, #f43f5e 0%, #f97316 100%);
+            --gradient-cool: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+            --gradient-sunset: linear-gradient(135deg, #f97316 0%, #f43f5e 50%, #8b5cf6 100%);
+            --gradient-aurora: linear-gradient(135deg, #6366f1 0%, #06b6d4 50%, #10b981 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --shadow-primary: 0 20px 40px -10px rgba(99, 102, 241, 0.4);
+            --shadow-success: 0 20px 40px -10px rgba(16, 185, 129, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 30%, #eef2ff 60%, #faf5ff 100%);
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ==================== ANIMATED BACKGROUND ==================== */
+        .bg-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        /* Security-themed gradient blobs */
+        .security-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: blobFloat 20s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(6, 182, 212, 0.15) 100%);
+            top: -150px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.15) 100%);
+            top: 40%;
+            right: -100px;
+            animation-delay: -7s;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.15) 0%, rgba(245, 158, 11, 0.1) 100%);
+            bottom: -80px;
+            left: 25%;
+            animation-delay: -14s;
+        }
+
+        @keyframes blobFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            }
+
+            25% {
+                transform: translate(30px, -40px) scale(1.1) rotate(90deg);
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            }
+
+            50% {
+                transform: translate(-20px, 30px) scale(0.95) rotate(180deg);
+                border-radius: 50% 60% 30% 60% / 30% 40% 70% 50%;
+            }
+
+            75% {
+                transform: translate(20px, 20px) scale(1.05) rotate(270deg);
+                border-radius: 60% 40% 60% 30% / 70% 30% 50% 40%;
+            }
+        }
+
+        /* Hexagon grid pattern */
+        .hex-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' fill='none' stroke='%236366f1' stroke-width='0.5' opacity='0.07'/%3E%3C/svg%3E");
+            background-size: 60px 60px;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        /* Floating security numbers */
+        .floating-numbers {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .float-number {
+            position: absolute;
+            font-size: 2rem;
+            font-weight: 800;
+            opacity: 0.06;
+            font-family: 'Poppins', sans-serif;
+            animation: floatNum 18s ease-in-out infinite;
+        }
+
+        .float-number:nth-child(1) {
+            left: 5%;
+            color: var(--primary);
+            animation-delay: 0s;
+        }
+
+        .float-number:nth-child(2) {
+            left: 15%;
+            color: var(--emerald);
+            animation-delay: -3s;
+            font-size: 1.5rem;
+        }
+
+        .float-number:nth-child(3) {
+            left: 28%;
+            color: var(--accent);
+            animation-delay: -6s;
+            font-size: 2.5rem;
+        }
+
+        .float-number:nth-child(4) {
+            left: 42%;
+            color: var(--teal);
+            animation-delay: -9s;
+        }
+
+        .float-number:nth-child(5) {
+            left: 58%;
+            color: var(--primary);
+            animation-delay: -12s;
+            font-size: 1.8rem;
+        }
+
+        .float-number:nth-child(6) {
+            left: 72%;
+            color: var(--rose);
+            animation-delay: -15s;
+            font-size: 2.2rem;
+        }
+
+        .float-number:nth-child(7) {
+            left: 85%;
+            color: var(--emerald);
+            animation-delay: -4s;
+        }
+
+        .float-number:nth-child(8) {
+            left: 95%;
+            color: var(--accent);
+            animation-delay: -8s;
+            font-size: 1.6rem;
+        }
+
+        @keyframes floatNum {
+            0% {
+                bottom: -50px;
+                transform: rotate(0deg) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.06;
+            }
+
+            50% {
+                transform: rotate(15deg) scale(1.2);
+            }
+
+            90% {
+                opacity: 0.06;
+            }
+
+            100% {
+                bottom: 110%;
+                transform: rotate(-15deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* Floating security icons */
+        .security-icons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .sec-icon {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.12;
+            animation: floatIcon 20s ease-in-out infinite;
+        }
+
+        .sec-icon:nth-child(1) {
+            left: 8%;
+            top: 15%;
+            color: var(--emerald);
+            animation-delay: 0s;
+        }
+
+        .sec-icon:nth-child(2) {
+            left: 20%;
+            top: 60%;
+            color: var(--primary);
+            animation-delay: -4s;
+            font-size: 1.2rem;
+        }
+
+        .sec-icon:nth-child(3) {
+            left: 75%;
+            top: 20%;
+            color: var(--accent);
+            animation-delay: -8s;
+            font-size: 1.8rem;
+        }
+
+        .sec-icon:nth-child(4) {
+            left: 85%;
+            top: 55%;
+            color: var(--teal);
+            animation-delay: -12s;
+        }
+
+        .sec-icon:nth-child(5) {
+            left: 12%;
+            top: 75%;
+            color: var(--primary);
+            animation-delay: -6s;
+            font-size: 1.3rem;
+        }
+
+        .sec-icon:nth-child(6) {
+            left: 65%;
+            top: 75%;
+            color: var(--emerald);
+            animation-delay: -10s;
+            font-size: 1.6rem;
+        }
+
+        @keyframes floatIcon {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.12;
+            }
+
+            25% {
+                transform: translateY(-20px) rotate(10deg);
+                opacity: 0.2;
+            }
+
+            50% {
+                transform: translateY(10px) rotate(-5deg);
+                opacity: 0.15;
+            }
+
+            75% {
+                transform: translateY(-15px) rotate(5deg);
+                opacity: 0.18;
+            }
+        }
+
+        /* Pulsing circles */
+        .pulse-circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .pulse-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid;
+            animation: pulseExpand 4s ease-out infinite;
+        }
+
+        .pulse-circle-1 {
+            width: 100px;
+            height: 100px;
+            top: 15%;
+            left: 10%;
+            border-color: rgba(16, 185, 129, 0.2);
+            animation-delay: 0s;
+        }
+
+        .pulse-circle-2 {
+            width: 80px;
+            height: 80px;
+            top: 60%;
+            right: 15%;
+            border-color: rgba(99, 102, 241, 0.2);
+            animation-delay: -2s;
+        }
+
+        .pulse-circle-3 {
+            width: 120px;
+            height: 120px;
+            bottom: 20%;
+            left: 20%;
+            border-color: rgba(249, 115, 22, 0.15);
+            animation-delay: -1s;
+        }
+
+        @keyframes pulseExpand {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Connection lines */
+        .connection-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .conn-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-light), transparent);
+            animation: lineGlow 6s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        .conn-line:nth-child(1) {
+            width: 200px;
+            top: 25%;
+            left: 5%;
+            transform: rotate(15deg);
+            animation-delay: 0s;
+        }
+
+        .conn-line:nth-child(2) {
+            width: 150px;
+            top: 45%;
+            right: 10%;
+            transform: rotate(-20deg);
+            animation-delay: -2s;
+        }
+
+        .conn-line:nth-child(3) {
+            width: 180px;
+            bottom: 30%;
+            left: 15%;
+            transform: rotate(10deg);
+            animation-delay: -4s;
+        }
+
+        @keyframes lineGlow {
+
+            0%,
+            100% {
+                opacity: 0.1;
+                transform: scaleX(0.8);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scaleX(1);
+            }
+        }
+
+        /* Floating dots with connections */
+        .dot-network {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .network-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: dotPulse 3s ease-in-out infinite;
+        }
+
+        .network-dot:nth-child(1) {
+            left: 10%;
+            top: 20%;
+            background: var(--emerald);
+            animation-delay: 0s;
+        }
+
+        .network-dot:nth-child(2) {
+            left: 25%;
+            top: 35%;
+            background: var(--primary);
+            animation-delay: -0.5s;
+        }
+
+        .network-dot:nth-child(3) {
+            left: 15%;
+            top: 50%;
+            background: var(--accent);
+            animation-delay: -1s;
+        }
+
+        .network-dot:nth-child(4) {
+            right: 20%;
+            top: 25%;
+            background: var(--teal);
+            animation-delay: -1.5s;
+        }
+
+        .network-dot:nth-child(5) {
+            right: 10%;
+            top: 45%;
+            background: var(--primary);
+            animation-delay: -2s;
+        }
+
+        .network-dot:nth-child(6) {
+            right: 25%;
+            top: 60%;
+            background: var(--emerald);
+            animation-delay: -2.5s;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 currentColor;
+            }
+
+            50% {
+                transform: scale(1.3);
+                box-shadow: 0 0 20px 5px currentColor;
+            }
+        }
+
+        /* Success checkmark animation background */
+        .success-marks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .success-mark {
+            position: absolute;
+            font-size: 1.2rem;
+            color: var(--emerald);
+            opacity: 0;
+            animation: checkFloat 8s ease-in-out infinite;
+        }
+
+        .success-mark:nth-child(1) {
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .success-mark:nth-child(2) {
+            left: 20%;
+            animation-delay: -2s;
+        }
+
+        .success-mark:nth-child(3) {
+            left: 40%;
+            animation-delay: -4s;
+        }
+
+        .success-mark:nth-child(4) {
+            left: 60%;
+            animation-delay: -6s;
+        }
+
+        .success-mark:nth-child(5) {
+            left: 80%;
+            animation-delay: -1s;
+        }
+
+        .success-mark:nth-child(6) {
+            left: 95%;
+            animation-delay: -3s;
+        }
+
+        @keyframes checkFloat {
+            0% {
+                bottom: -30px;
+                opacity: 0;
+                transform: scale(0.5) rotate(0deg);
+            }
+
+            20% {
+                opacity: 0.15;
+            }
+
+            80% {
+                opacity: 0.15;
+            }
+
+            100% {
+                bottom: 110%;
+                opacity: 0;
+                transform: scale(1.2) rotate(360deg);
+            }
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-container {
+            position: relative;
+            z-index: 100;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        /* OTP Card */
+        .otp-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            padding: 50px 45px;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 4px 6px -1px rgba(0, 0, 0, 0.03),
+                0 10px 15px -3px rgba(0, 0, 0, 0.04),
+                0 25px 50px -12px rgba(16, 185, 129, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            animation: cardEntrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.1s ease;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9) rotateX(10deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0);
+            }
+        }
+
+        /* Animated gradient border */
+        .otp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--emerald), var(--teal), var(--primary), var(--emerald));
+            background-size: 300% 100%;
+            animation: gradientSlide 4s linear infinite;
+            border-radius: 32px 32px 0 0;
+        }
+
+        @keyframes gradientSlide {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 300% 50%;
+            }
+        }
+
+        /* Card inner glow */
+        .card-inner-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            animation: innerGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes innerGlow {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .otp-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        /* Security Badge */
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 22px;
+            background: var(--emerald-light);
+            border-radius: 50px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            animation: badgeBounce 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes badgeBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(-20px);
+            }
+
+            60% {
+                transform: scale(1.1) translateY(0);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .security-badge i {
+            color: var(--emerald);
+            font-size: 1rem;
+            animation: shieldPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes shieldPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .security-badge span {
+            color: var(--gray-700);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Logo with shield effect */
+        .logo-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+        }
+
+        .logo-shield {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border-radius: 50%;
+            border: 3px dashed var(--emerald-light);
+            animation: shieldRotate 20s linear infinite;
+        }
+
+        @keyframes shieldRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .logo-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            background: var(--gradient-success);
+            transform: rotate(12deg);
+            animation: logoPulse 3s ease-in-out infinite;
+            box-shadow: var(--shadow-success);
+        }
+
+        @keyframes logoPulse {
+
+            0%,
+            100% {
+                transform: rotate(12deg) scale(1);
+                box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3);
+            }
+
+            50% {
+                transform: rotate(12deg) scale(1.05);
+                box-shadow: 0 20px 50px rgba(16, 185, 129, 0.4);
+            }
+        }
+
+        .logo-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .logo-main img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrapper:hover .logo-main img {
+            transform: scale(1.1);
+        }
+
+        .logo-main i {
+            font-size: 2.5rem;
+            background: var(--gradient-success);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .otp-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+            animation: titleFadeIn 0.7s ease-out 0.3s both;
+        }
+
+        .otp-title .highlight {
+            background: var(--gradient-success);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes titleFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(10px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .otp-subtitle {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.6;
+            max-width: 320px;
+            margin: 0 auto;
+            animation: titleFadeIn 0.7s ease-out 0.4s both;
+        }
+
+        /* Messages / Alerts */
+        .message {
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            animation: messageSlide 0.4s ease-out;
+        }
+
+        .message.success {
+            background: var(--success-light);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: var(--success);
+        }
+
+        .message.error {
+            background: var(--error-light);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            color: var(--error);
+        }
+
+        .message.warning {
+            background: var(--warning-light);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            color: var(--amber);
+        }
+
+        .message.info {
+            background: var(--info-light);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            color: var(--info);
+        }
+
+        .message-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .message-content i {
+            font-size: 1.1rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.6;
+            padding: 5px;
+            transition: all 0.3s ease;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* OTP Form Styling */
+        .otp-form-group {
+            margin-bottom: 30px;
+            animation: formSlideUp 0.6s ease-out 0.5s both;
+        }
+
+        @keyframes formSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .otp-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--gray-600);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .otp-label i {
+            background: var(--gradient-success);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* OTP Input Boxes */
+        .otp-input-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .otp-input-box {
+            width: 55px;
+            height: 68px;
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--gray-800);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            caret-color: var(--emerald);
+        }
+
+        .otp-input-box::placeholder {
+            color: var(--gray-300);
+        }
+
+        .otp-input-box:hover {
+            border-color: var(--gray-300);
+            background: white;
+        }
+
+        .otp-input-box:focus {
+            outline: none;
+            border-color: var(--emerald);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .otp-input-box.filled {
+            border-color: var(--emerald);
+            background: var(--emerald-light);
+            color: var(--gray-800);
+        }
+
+        .otp-input-box.error {
+            border-color: var(--error);
+            background: var(--error-light);
+            animation: inputShake 0.5s ease;
+        }
+
+        .otp-input-box.success {
+            border-color: var(--emerald);
+            background: var(--emerald-light);
+            animation: inputSuccess 0.4s ease;
+        }
+
+        @keyframes inputShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-6px);
+            }
+
+            80% {
+                transform: translateX(6px);
+            }
+        }
+
+        @keyframes inputSuccess {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 18px 30px;
+            background: var(--gradient-success);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-success);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 18px;
+            animation: formSlideUp 0.6s ease-out 0.6s both;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -10px rgba(16, 185, 129, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .submit-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Loading State */
+        .submit-btn.loading {
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Resend Button */
+        .resend-btn {
+            width: 100%;
+            padding: 16px 30px;
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            animation: formSlideUp 0.6s ease-out 0.7s both;
+        }
+
+        .resend-btn:hover {
+            background: var(--gray-50);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .resend-btn:hover .resend-icon {
+            transform: rotate(180deg);
+        }
+
+        .resend-btn.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .resend-icon {
+            transition: transform 0.5s ease;
+        }
+
+        /* Timer display */
+        .timer-section {
+            text-align: center;
+            margin-top: 20px;
+            animation: formSlideUp 0.6s ease-out 0.8s both;
+        }
+
+        .timer-text {
+            color: var(--gray-500);
+            font-size: 0.88rem;
+        }
+
+        .timer-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-50);
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-left: 8px;
+        }
+
+        .timer-count i {
+            color: var(--primary);
+            font-size: 0.85rem;
+        }
+
+        .timer-count span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Progress bar for timer */
+        .timer-progress {
+            width: 100%;
+            height: 4px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .timer-progress-bar {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 4px;
+            transition: width 1s linear;
+        }
+
+        /* Info Section */
+        .info-section {
+            margin-top: 30px;
+            text-align: center;
+            border-top: 1px solid var(--gray-200);
+            padding-top: 25px;
+            animation: formSlideUp 0.6s ease-out 0.9s both;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 12px 24px;
+            border-radius: 12px;
+            background: var(--primary-50);
+            border: 1px solid var(--primary-100);
+        }
+
+        .back-link:hover {
+            background: var(--primary-100);
+            transform: translateX(-5px);
+        }
+
+        .back-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .back-link:hover i {
+            transform: translateX(-5px);
+        }
+
+        /* Trust Info */
+        .trust-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(6, 182, 212, 0.06) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.12);
+        }
+
+        .trust-info i {
+            color: var(--emerald);
+        }
+
+        .trust-info span {
+            color: var(--gray-600);
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            text-align: center;
+            padding: 18px;
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            z-index: 100;
+            background: linear-gradient(to top, rgba(240, 253, 244, 0.95), transparent);
+        }
+
+        .footer a {
+            background: var(--gradient-success);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer-emoji {
+            display: inline-block;
+            animation: emojiWiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes emojiWiggle {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(-15deg);
+            }
+
+            75% {
+                transform: rotate(15deg);
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-success);
+            border-radius: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 520px) {
+            .otp-card {
+                padding: 40px 28px;
+                border-radius: 28px;
+            }
+
+            .logo-wrapper {
+                width: 85px;
+                height: 85px;
+            }
+
+            .logo-bg,
+            .logo-main {
+                border-radius: 22px;
+            }
+
+            .logo-main img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .otp-title {
+                font-size: 1.9rem;
+            }
+
+            .otp-input-container {
+                gap: 8px;
+            }
+
+            .otp-input-box {
+                width: 48px;
+                height: 60px;
+                font-size: 1.5rem;
+                border-radius: 12px;
+            }
+
+            .submit-btn {
+                padding: 16px 25px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .otp-card {
+                padding: 35px 22px;
+            }
+
+            .otp-input-box {
+                width: 42px;
+                height: 54px;
+                font-size: 1.3rem;
+            }
+
+            .security-badge {
+                padding: 8px 16px;
+            }
+
+            .security-badge span {
+                font-size: 0.8rem;
+            }
+
+            .otp-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* Focus states */
+        .submit-btn:focus-visible,
+        .resend-btn:focus-visible,
+        .back-link:focus-visible {
+            outline: 3px solid var(--primary-light);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-wrapper">
+        <!-- Security-themed blobs -->
+        <div class="security-blob blob-1"></div>
+        <div class="security-blob blob-2"></div>
+        <div class="security-blob blob-3"></div>
+
+        <!-- Hexagon grid -->
+        <div class="hex-grid"></div>
+
+        <!-- Floating numbers -->
+        <div class="floating-numbers">
+            <div class="float-number">1</div>
+            <div class="float-number">9</div>
+            <div class="float-number">4</div>
+            <div class="float-number">7</div>
+            <div class="float-number">2</div>
+            <div class="float-number">8</div>
+            <div class="float-number">5</div>
+            <div class="float-number">3</div>
+        </div>
+
+        <!-- Security icons -->
+        <div class="security-icons">
+            <div class="sec-icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="sec-icon"><i class="fas fa-lock"></i></div>
+            <div class="sec-icon"><i class="fas fa-key"></i></div>
+            <div class="sec-icon"><i class="fas fa-fingerprint"></i></div>
+            <div class="sec-icon"><i class="fas fa-user-shield"></i></div>
+            <div class="sec-icon"><i class="fas fa-check-circle"></i></div>
+        </div>
+
+        <!-- Pulsing circles -->
+        <div class="pulse-circles">
+            <div class="pulse-circle pulse-circle-1"></div>
+            <div class="pulse-circle pulse-circle-2"></div>
+            <div class="pulse-circle pulse-circle-3"></div>
+        </div>
+
+        <!-- Connection lines -->
+        <div class="connection-lines">
+            <div class="conn-line"></div>
+            <div class="conn-line"></div>
+            <div class="conn-line"></div>
+        </div>
+
+        <!-- Network dots -->
+        <div class="dot-network">
+            <div class="network-dot"></div>
+            <div class="network-dot"></div>
+            <div class="network-dot"></div>
+            <div class="network-dot"></div>
+            <div class="network-dot"></div>
+            <div class="network-dot"></div>
+        </div>
+
+        <!-- Success checkmarks -->
+        <div class="success-marks">
+            <div class="success-mark"><i class="fas fa-check"></i></div>
+            <div class="success-mark"><i class="fas fa-check"></i></div>
+            <div class="success-mark"><i class="fas fa-check"></i></div>
+            <div class="success-mark"><i class="fas fa-check"></i></div>
+            <div class="success-mark"><i class="fas fa-check"></i></div>
+            <div class="success-mark"><i class="fas fa-check"></i></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="otp-card" id="otpCard">
+            <div class="card-inner-glow"></div>
+
+            <div class="otp-content">
+                <!-- Header Section -->
+                <div class="header-section">
+                    <!-- Security Badge -->
+                    <div class="security-badge">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>Secure Verification</span>
+                    </div>
+
+                    <!-- Logo -->
+                    <div class="logo-wrapper">
+                        <div class="logo-shield"></div>
+                        <div class="logo-bg"></div>
+                        <div class="logo-main">
+                            <img src="{% static 'images/logo.jpg' %}" alt="AgroConnect Logo"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <i class="fas fa-leaf" style="display: none;"></i>
+                        </div>
+                    </div>
+
+                    <h1 class="otp-title">Enter <span class="highlight">OTP</span></h1>
+                    <p class="otp-subtitle">We've sent a 6-digit verification code to your email. Please enter it below.
+                    </p>
+                </div>
+
+                <!-- Django Messages -->
+                {% if messages %}
+                {% for message in messages %}
+                {% if message.message != "Login successful!" %}
+                <div class="message {{ message.tags }}" id="messageAlert">
+                    <div class="message-content">
+                        <i
+                            class="fas {% if message.tags == 'success' %}fa-check-circle{% elif message.tags == 'error' %}fa-exclamation-circle{% elif message.tags == 'warning' %}fa-exclamation-triangle{% else %}fa-info-circle{% endif %}"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                    <button type="button" class="close-btn" onclick="closeMessage()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+
+                <!-- OTP Form -->
+                <form method="POST" id="otpForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="otp" id="otpHiddenInput">
+
+                    <div class="otp-form-group">
+                        <label class="otp-label">
+                            <i class="fas fa-key"></i>
+                            Enter Verification Code
+                        </label>
+                        <div class="otp-input-container">
+                            <input type="text" class="otp-input-box" maxlength="1" data-index="0" autocomplete="off"
+                                inputmode="text">
+                            <input type="text" class="otp-input-box" maxlength="1" data-index="1" autocomplete="off"
+                                inputmode="text">
+                            <input type="text" class="otp-input-box" maxlength="1" data-index="2" autocomplete="off"
+                                inputmode="text">
+                            <input type="text" class="otp-input-box" maxlength="1" data-index="3" autocomplete="off"
+                                inputmode="text">
+                            <input type="text" class="otp-input-box" maxlength="1" data-index="4" autocomplete="off"
+                                inputmode="text">
+                            <input type="text" class="otp-input-box" maxlength="1" data-index="5" autocomplete="off"
+                                inputmode="text">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span id="btnText">Verify OTP</span>
+                        <i class="fas fa-check-circle" id="btnIcon"></i>
+                    </button>
+                </form>
+
+                <a href="{% url 'request_otp' %}" class="resend-btn" id="resendBtn">
+                    <i class="fas fa-redo resend-icon"></i>
+                    <span>Resend OTP</span>
+                </a>
+
+                <!-- Timer Section -->
+                <div class="timer-section">
+                    <p class="timer-text">
+                        Didn't receive the code?
+                        <span class="timer-count">
+                            <i class="fas fa-clock"></i>
+                            <span id="timer">60</span>s
+                        </span>
+                    </p>
+                    <div class="timer-progress">
+                        <div class="timer-progress-bar" id="timerProgress" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <!-- Info Section -->
+                <div class="info-section">
+                    <a href="/login" class="back-link">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Login</span>
+                    </a>
+
+                    <div class="trust-info">
+                        <i class="fas fa-lock"></i>
+                        <span>Your code expires in 10 minutes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 <a href="#">AgroConnect</a>. Made with <span class="footer-emoji">🌾</span> for Farmers</p>
+    </footer>
+
+    <script>
+        // 3D Card tilt effect
+        const card = document.getElementById('otpCard');
+
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = (y - centerY) / 30;
+            const rotateY = (centerX - x) / 30;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+        });
+
+        // Focus first input on load
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(() => {
+                document.querySelector('.otp-input-box').focus();
+            }, 600);
+            startTimer();
+        });
+
+        // OTP Input Logic
+        const otpInputs = document.querySelectorAll('.otp-input-box');
+        const hiddenInput = document.getElementById('otpHiddenInput');
+        const submitBtn = document.getElementById('submitBtn');
+
+        function updateHiddenInput() {
+            let otp = '';
+            otpInputs.forEach(input => {
+                otp += input.value;
+            });
+            hiddenInput.value = otp;
+            return otp;
+        }
+
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', function (e) {
+                this.value = this.value.replace(/[^A-Za-z0-9]/g, '');
+
+                if (this.value.length === 1) {
+                    this.classList.add('filled');
+                    this.classList.add('success');
+                    setTimeout(() => this.classList.remove('success'), 400);
+
+                    if (index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                } else {
+                    this.classList.remove('filled');
+                }
+
+                updateHiddenInput();
+                checkComplete();
+            });
+
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                    otpInputs[index - 1].focus();
+                    otpInputs[index - 1].value = '';
+                    otpInputs[index - 1].classList.remove('filled');
+                }
+
+                if (e.key === 'ArrowLeft' && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+                if (e.key === 'ArrowRight' && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('focus', function () {
+                this.select();
+            });
+
+            input.addEventListener('paste', function (e) {
+                e.preventDefault();
+                const paste = (e.clipboardData || window.clipboardData).getData('text');
+                const cleanPaste = paste.replace(/[^A-Za-z0-9]/g, '').slice(0, 6);
+
+                cleanPaste.split('').forEach((char, i) => {
+                    if (otpInputs[i]) {
+                        otpInputs[i].value = char;
+                        otpInputs[i].classList.add('filled');
+                    }
+                });
+
+                const lastIndex = Math.min(cleanPaste.length, 5);
+                otpInputs[lastIndex].focus();
+
+                updateHiddenInput();
+                checkComplete();
+            });
+        });
+
+        function checkComplete() {
+            const otp = updateHiddenInput();
+            if (otp.length === 6) {
+                submitBtn.style.boxShadow = '0 25px 50px -10px rgba(16, 185, 129, 0.5)';
+                submitBtn.style.transform = 'translateY(-2px)';
+            } else {
+                submitBtn.style.boxShadow = '0 20px 40px -10px rgba(16, 185, 129, 0.4)';
+                submitBtn.style.transform = 'translateY(0)';
+            }
+        }
+
+        // Form submission
+        document.getElementById('otpForm').addEventListener('submit', function (e) {
+            const otp = updateHiddenInput();
+
+            if (otp.length !== 6) {
+                e.preventDefault();
+                otpInputs.forEach(input => {
+                    input.classList.add('error');
+                    setTimeout(() => input.classList.remove('error'), 500);
+                });
+
+                const emptyInput = Array.from(otpInputs).find(input => !input.value);
+                if (emptyInput) emptyInput.focus();
+                return;
+            }
+
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            btnIcon.style.display = 'none';
+            btnText.innerHTML = '';
+
+            const spinner = document.createElement('div');
+            spinner.className = 'loading-spinner';
+            btnText.appendChild(spinner);
+        });
+
+        // Timer countdown
+        function startTimer() {
+            let timeLeft = 60;
+            const timerDisplay = document.getElementById('timer');
+            const timerProgress = document.getElementById('timerProgress');
+            const resendBtn = document.getElementById('resendBtn');
+
+            resendBtn.classList.add('disabled');
+
+            const countdown = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = timeLeft;
+                timerProgress.style.width = `${(timeLeft / 60) * 100}%`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    resendBtn.classList.remove('disabled');
+                    timerDisplay.textContent = '0';
+                    document.querySelector('.timer-text').innerHTML = 'You can now <span style="color: var(--emerald); cursor: pointer; font-weight: 600;" onclick="document.getElementById(\'resendBtn\').click()">resend the code</span>';
+                }
+            }, 1000);
+        }
+
+        // Message closing
+        function closeMessage() {
+            const messageAlert = document.getElementById('messageAlert');
+            if (messageAlert) {
+                messageAlert.style.opacity = '0';
+                messageAlert.style.transform = 'translateY(-15px)';
+                setTimeout(() => messageAlert.remove(), 300);
+            }
+        }
+
+        // Ripple effect
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const ripple = document.createElement('span');
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+
+            ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                left: ${x}px;
+                top: ${y}px;
+                background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+                border-radius: 50%;
+                transform: scale(0);
+                animation: rippleEffect 0.6s ease-out;
+                pointer-events: none;
+                z-index: 10;
+            `;
+
+            button.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rippleEffect {
+                to {
+                    transform: scale(2.5);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        submitBtn.addEventListener('click', createRipple);
+        document.querySelector('.resend-btn').addEventListener('click', createRipple);
+
+        // Parallax effect for background
+        document.addEventListener('mousemove', (e) => {
+            const blobs = document.querySelectorAll('.security-blob');
+            const dots = document.querySelectorAll('.network-dot');
+
+            const x = (e.clientX / window.innerWidth - 0.5) * 30;
+            const y = (e.clientY / window.innerHeight - 0.5) * 30;
+
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 0.3;
+                blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+
+            dots.forEach((dot, index) => {
+                const speed = (index + 1) * 0.15;
+                dot.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Auto-submit when all fields filled (optional)
+        function autoSubmit() {
+            const otp = updateHiddenInput();
+            if (otp.length === 6) {
+                // Uncomment below to enable auto-submit
+                // document.getElementById('otpForm').submit();
+            }
+        }
+    </script>
+
+    {% csrf_token %}
+</body>
+
+</html>

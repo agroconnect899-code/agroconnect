@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Scheduled</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .email-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .email-header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .email-body {
+            padding: 40px 30px;
+        }
+
+        .meeting-info {
+            background: #f8fcf8;
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #e8f5e9;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #333;
+            min-width: 120px;
+        }
+
+        .info-value {
+            color: #666;
+        }
+
+        .description-box {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .meet-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .meet-button:hover {
+            background: linear-gradient(135deg, #45a049 0%, #4CAF50 100%);
+        }
+
+        .footer {
+            background: #f5f5f5;
+            padding: 20px 30px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <div class="email-header">
+            <h1>📅 Meeting Scheduled</h1>
+            <p style="margin: 10px 0 0 0;">You have a new meeting with AgroConnect Admin</p>
+        </div>
+
+        <div class="email-body">
+            <p>Hello <strong>{{ seller.username }}</strong>,</p>
+
+            <p>A meeting has been scheduled with you to discuss your product approval. Here are the details:</p>
+
+            <div class="meeting-info">
+                <div class="info-row">
+                    <div class="info-label">📌 Meeting Title:</div>
+                    <div class="info-value">{{ title }}</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">📅 Date:</div>
+                    <div class="info-value">{{ scheduled_time|date:"l, F d, Y" }}</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">🕐 Time:</div>
+                    <div class="info-value">{{ scheduled_time|date:"g:i A" }}</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">⏱️ Duration:</div>
+                    <div class="info-value">{{ duration_minutes }} minutes</div>
+                </div>
+            </div>
+
+            {% if description %}
+            <p><strong>Meeting Agenda:</strong></p>
+            <div class="description-box">
+                {{ description }}
+            </div>
+            {% endif %}
+
+            <div class="button-container">
+                {% if meeting.mode == 'offline' %}
+                <div class="meet-button" style="background: #333; cursor: default;">
+                    📍 Location: {{ meeting.location }}
+                </div>
+                {% else %}
+                <a href="{{ google_meet_link }}" class="meet-button">
+                    🎥 Join Google Meet
+                </a>
+                {% endif %}
+            </div>
+
+            <p style="color: #666; font-size: 14px; margin-top: 30px;">
+                <strong>📝 Important:</strong> Please make sure you're available at the scheduled time.
+                {% if meeting.mode == 'online' %}
+                The meeting link will be active before the meeting starts.
+                {% else %}
+                Please arrive at the location on time.
+                {% endif %}
+            </p>
+
+            <p style="color: #666; font-size: 14px;">
+                <strong>💡 Tip:</strong> Add this meeting to your calendar to get reminders.
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>This is an automated email from AgroConnect Meeting System</p>
+            {% if meeting.mode == 'online' %}
+            <p>Meeting Link: <a href="{{ google_meet_link }}" style="color: #4CAF50;">{{ google_meet_link }}</a></p>
+            {% endif %}
+            <p style="margin-top: 15px; font-size: 12px;">
+                © 2025 AgroConnect. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>
