@@ -1588,9 +1588,8 @@
                         </div>
                     </div>
 
-                    <h1 class="otp-title">Enter <span class="highlight">OTP</span></h1>
-                    <p class="otp-subtitle">We've sent a 6-digit verification code to your email. Please enter it below.
-                    </p>
+                    <p class="otp-title">Enter <span class="highlight">OTP</span></p>
+                    <p class="otp-subtitle">Please enter the 6-digit verification code displayed below to continue.</p>
                 </div>
 
                 <!-- Django Messages -->
@@ -1609,6 +1608,19 @@
                 </div>
                 {% endif %}
                 {% endfor %}
+                {% endif %}
+
+                {% if new_otp %}
+                <div class="otp-display-container" style="text-align: center; background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 15px; border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 20px; animation: otpFadeIn 0.5s ease-out;">
+                    <p style="color: var(--gray-600); font-size: 0.8rem; margin-bottom: 5px;">Your New OTP is:</p>
+                    <div class="otp-number" style="font-size: 1.8rem; font-weight: 800; color: var(--emerald); letter-spacing: 5px; font-family: monospace;">{{ new_otp }}</div>
+                </div>
+                <style>
+                    @keyframes otpFadeIn {
+                        from { opacity: 0; transform: translateY(10px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                </style>
                 {% endif %}
 
                 <!-- OTP Form -->

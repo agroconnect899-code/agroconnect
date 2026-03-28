@@ -1459,6 +1459,23 @@
                 </div>
 
                 <!-- Login Form -->
+                {% if generated_otp %}
+                <div class="otp-display-container" style="text-align: center; background: rgba(16, 185, 129, 0.1); padding: 25px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 30px; animation: otpFadeIn 0.5s ease-out;">
+                    <p style="color: var(--gray-600); font-size: 0.9rem; margin-bottom: 15px;">Your OTP for <strong>{{ email }}</strong> is:</p>
+                    <div class="otp-number" style="font-size: 2.5rem; font-weight: 800; color: var(--emerald); letter-spacing: 5px; margin-bottom: 20px; font-family: monospace;">{{ generated_otp }}</div>
+                    <a href="{% url 'enter_otp' %}" class="submit-btn" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <span>Verify Now</span>
+                        <i class="fas fa-check-circle"></i>
+                    </a>
+                    <p style="margin-top: 15px;"><a href="{% url 'login_request' %}" style="color: var(--gray-500); font-size: 0.8rem; text-decoration: none;">Try different email</a></p>
+                </div>
+                <style>
+                    @keyframes otpFadeIn {
+                        from { opacity: 0; transform: translateY(10px); }
+                        to { opacity: 1; transform: translateY(0); }
+                    }
+                </style>
+                {% else %}
                 <form method="POST" id="loginForm" class="login-form">
                     {% csrf_token %}
 
@@ -1480,6 +1497,7 @@
                         <i class="fas fa-arrow-right" id="btnIcon"></i>
                     </button>
                 </form>
+                {% endif %}
 
                 <!-- Divider -->
                 <div class="divider">

@@ -560,7 +560,7 @@
 
         <h2>Verification</h2>
         <p class="subtitle">
-            Enter the 6-digit code sent to<br>
+            Please enter the 6-digit code displayed below.<br>
             <span class="email-highlight">{{ email|default:"your email" }}</span>
         </p>
 
@@ -575,6 +575,19 @@
             </div>
             {% endfor %}
         </div>
+        {% endif %}
+
+        {% if new_otp %}
+        <div class="otp-display-container" style="text-align: center; background: rgba(45, 106, 79, 0.1); padding: 15px; border-radius: 15px; border: 1px solid rgba(45, 106, 79, 0.2); margin-bottom: 20px; animation: otpFadeIn 0.5s ease-out;">
+            <p style="color: var(--text-light); font-size: 0.8rem; margin-bottom: 5px;">Your New OTP is:</p>
+            <div class="otp-number" style="font-size: 1.8rem; font-weight: 700; color: var(--primary); letter-spacing: 5px; font-family: 'Poppins', sans-serif;">{{ new_otp }}</div>
+        </div>
+        <style>
+            @keyframes otpFadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        </style>
         {% endif %}
 
         <!-- OTP Form -->

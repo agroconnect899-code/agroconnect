@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.contrib.auth import logout as auth_logout
 from .models import DeliveryAgent, DeliveryTask
 from .forms import DeliveryAgentCreationForm, DeliveryAgentProfileForm
 from django.contrib.auth.hashers import make_password, check_password
@@ -200,34 +201,34 @@ def agent_update_status(request, task_id):
                 if task.food_payment.buyer:
                     buyer_email = task.food_payment.buyer.email
             
-            if buyer_email:
-                subject = 'Your Delivery OTP - AgroConnect'
-                
-                # Get buyer name safely
-                buyer_name = ''
-                if task.equipment_request and task.equipment_request.buyer:
-                    buyer_name = task.equipment_request.buyer.name
-                elif task.food_payment and task.food_payment.buyer:
-                    buyer_name = task.food_payment.buyer.name
-                    
-                context = {
-                    'otp': generated_otp,
-                    'buyer_name': buyer_name,
-                    'expiry_time': '30'
-                }
-                html_content = render_to_string('delivery/delivery_otp_email.html', context)
-                text_content = strip_tags(html_content)
-                
-                email = EmailMultiAlternatives(
-                    subject,
-                    text_content,
-                    settings.EMAIL_HOST_USER,
-                    [buyer_email]
-                )
-                email.attach_alternative(html_content, "text/html")
-                email.send(fail_silently=True)
-            
-            messages.success(request, f'Task status updated to Out for Delivery. OTP sent to buyer.')
+            # if buyer_email:
+            #     subject = 'Your Delivery OTP - AgroConnect'
+            #     
+            #     # Get buyer name safely
+            #     buyer_name = ''
+            #     if task.equipment_request and task.equipment_request.buyer:
+            #         buyer_name = task.equipment_request.buyer.name
+            #     elif task.food_payment and task.food_payment.buyer:
+            #         buyer_name = task.food_payment.buyer.name
+            #         
+            #     context = {
+            #         'otp': generated_otp,
+            #         'buyer_name': buyer_name,
+            #         'expiry_time': '30'
+            #     }
+            #     html_content = render_to_string('delivery/delivery_otp_email.html', context)
+            #     text_content = strip_tags(html_content)
+            #     
+            #     email = EmailMultiAlternatives(
+            #         subject,
+            #         text_content,
+            #         settings.EMAIL_HOST_USER,
+            #         [buyer_email]
+            #     )
+            #     email.attach_alternative(html_content, "text/html")
+            #     email.send(fail_silently=True)
+
+            messages.success(request, f'Task status updated to Out for Delivery. Delivery OTP is {generated_otp}. Please provide this to the buyer.')
             
         elif new_status == 'delivered':
             if task.delivery_otp == otp:
@@ -242,6 +243,7 @@ def agent_update_status(request, task_id):
 
 def agent_logout(request):
     request.session.flush()
+    auth_logout(request)
     return redirect('agent_login')
 
 # Valid Status transitions could be enforced here, but keeping it simple for now.

@@ -3,6 +3,7 @@ from .models import Seller,Equipment,EquipmentImage,FoodProduct,FoodProductImage
 from manager.models import AdminNotification
 from farmer.models import BuyerNotification, EquipmentRequest
 from django.contrib import messages
+from django.contrib.auth import logout as auth_logout
 from django.core.mail import send_mail
 import random
 from django.core.mail import EmailMultiAlternatives
@@ -56,17 +57,20 @@ def email_login(request):
         }
         html_content = render_to_string('seller/otp_email.html', context)
 
-        email_message = EmailMultiAlternatives(
-            subject='Your OTP for Login',
-            body='Please view this email in HTML format to see your OTP.',
-            from_email='krishirent80@gmail.com',
-            to=[email],
-        )
-        email_message.attach_alternative(html_content, "text/html")
-        email_message.send()
+        # email_message = EmailMultiAlternatives(
+        #     subject='Your OTP for Login',
+        #     body='Please view this email in HTML format to see your OTP.',
+        #     from_email='krishirent80@gmail.com',
+        #     to=[email],
+        # )
+        # email_message.attach_alternative(html_content, "text/html")
+        # email_message.send()
 
         request.session['email'] = email
-        return redirect('verify_otp')
+        return render(request, 'seller/login.html', {
+            'generated_otp': otp,
+            'email': email
+        })
 
     return render(request, 'seller/login.html')
 
@@ -115,17 +119,20 @@ def resend_otp(request):
         html_content = render_to_string('seller/otp_email.html', context)
 
         # Send the HTML email
-        email_message = EmailMultiAlternatives(
-            subject='Your New OTP for Login',
-            body='Please view this email in HTML format to see your OTP.',  # Fallback for plain text
-            from_email='krishirent80@gmail.com',
-            to=[email],
-        )
-        email_message.attach_alternative(html_content, "text/html")
-        email_message.send()
+        # email_message = EmailMultiAlternatives(
+        #     subject='Your New OTP for Login',
+        #     body='Please view this email in HTML format to see your OTP.',  # Fallback for plain text
+        #     from_email='krishirent80@gmail.com',
+        #     to=[email],
+        # )
+        # email_message.attach_alternative(html_content, "text/html")
+        # email_message.send()
 
-        messages.success(request, "A new OTP has been sent to your email.")
-        return redirect('verify_otp')
+        messages.success(request, "A new OTP has been generated.")
+        return render(request, 'seller/verify_otp.html', {
+            'new_otp': otp,
+            'email': email
+        })
 
     except Seller.DoesNotExist:
         messages.error(request, "Error occurred. Please try again.")
@@ -209,6 +216,7 @@ def home(request):
 
 def logout(request):
     request.session.flush()
+    auth_logout(request)
     return redirect('email_login')
 
 def add_equipment(request):
@@ -537,7 +545,7 @@ def update_rental_request_status(request, request_id, action):
             message=f"Your rental '{req.equipment.name}' has been marked as returned. Refund/Fine details have been processed."
         )
 
-        messages.success(request, 'Marked as returned. Refund/Fine email sent to buyer.')
+        messages.success(request, 'Marked as returned. Refund/Fine details have been processed.')
         return redirect('rental_requests_view')
 
     return redirect('rental_requests_view')

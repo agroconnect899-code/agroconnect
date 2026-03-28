@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect,get_object_or_404
 from django.contrib import messages
+from django.contrib.auth import logout as auth_logout
 from .models import Admin
 from holder.models import Equipment, EquipmentImage, Seller, FoodProduct, SellerNotification
 from django.conf import settings
@@ -17,9 +18,9 @@ from django.contrib.auth.hashers import make_password
 from django.utils import timezone
 from django.contrib.auth.hashers import check_password
 from django.utils.html import strip_tags
-from django.db.models import Sum
+from django.db.models import Sum, Count
 from django.db.models.functions import TruncMonth
-from farmer.models import Payment
+from farmer.models import Payment, Buyer
 from holder.models import FoodPayment
 
 def login_view(request):
@@ -45,48 +46,31 @@ def dashboard_view(request):
     if 'admin_id' not in request.session:
         return redirect('login')
     
-    # Get counts from the database
-    with connection.cursor() as cursor:
-        # Count sellers from holder_seller table
-        cursor.execute("SELECT COUNT(*) FROM holder_seller")
-        total_sellers = cursor.fetchone()[0]
-        
-        # Count buyers from farmer_buyer table
-        cursor.execute("SELECT COUNT(*) FROM farmer_buyer")
-        total_buyers = cursor.fetchone()[0]
-        
-        # Count total equipment from holder_equipment table
-        cursor.execute("SELECT COUNT(*) FROM holder_equipment")
-        total_equipments = cursor.fetchone()[0]
-        
-        # Get monthly equipment data starting from June 2025 (rentals only)
-        cursor.execute("""
-            SELECT 
-                DATE_FORMAT(created_at, '%Y-%m') as month,
-                'rent' as type,
-                COUNT(*) as count
-            FROM holder_equipment 
-            WHERE created_at >= '2025-06-01'
-            AND is_for_rent = 1
-            GROUP BY DATE_FORMAT(created_at, '%Y-%m')
-            ORDER BY month ASC
-        """)
-        
-        monthly_raw_data = cursor.fetchall()
+    # Get counts from the database using ORM
+    total_sellers = Seller.objects.count()
+    total_buyers = Buyer.objects.count()
+    total_equipments = Equipment.objects.count()
+    total_food_products = FoodProduct.objects.count()
 
-        # Count total food products
-        cursor.execute("SELECT COUNT(*) FROM holder_foodproduct")
-        total_food_products = cursor.fetchone()[0]
+    # Get monthly equipment data starting from June 2025 (rentals only)
+    # Using Django ORM instead of raw SQL for database compatibility (MySQL DATE_FORMAT vs PostgreSQL)
+    monthly_qs = Equipment.objects.filter(
+        created_at__gte='2025-06-01',
+        is_for_rent=True
+    ).annotate(
+        month_truncated=TruncMonth('created_at')
+    ).values('month_truncated').annotate(
+        count=Count('id')
+    ).order_by('month_truncated')
+    
+    monthly_raw_data = [
+        (item['month_truncated'].strftime('%Y-%m'), 'rent', item['count'])
+        for item in monthly_qs
+    ]
     
     # Process monthly data for the chart
     monthly_equipment_data = process_monthly_data(monthly_raw_data)
 
-    # ── RECENT ACTIVITY & GROWTH CALCULATION ─────────────────────────────
-    from farmer.models import Buyer
-    from holder.models import Seller, Equipment, FoodProduct
-    from datetime import timedelta
-    from django.utils import timezone
-    
     # 1. Fetch recent records
     recent_buyers = Buyer.objects.order_by('-otp_created_at')[:5]
     recent_sellers = Seller.objects.order_by('-created_at')[:5]
@@ -239,6 +223,7 @@ def process_monthly_data(raw_data):
 
 def logout_view(request):
     request.session.flush() 
+    auth_logout(request)
     return redirect('login')
 
 def admin_approval(request):
@@ -373,29 +358,9 @@ def send_otp(email, request):
     request.session['reset_otp'] = otp
     request.session['reset_otp_time'] = timezone.now().timestamp()
     
-    # Render HTML email template
-    html_message = render_to_string('Admin/otp.html', {
-        'otp': otp,
-        'email': email,
-        'expiry_minutes': 5
-    })
-    
-    # Create plain text version (fallback)
-    plain_message = strip_tags(html_message)
-    
-    try:
-        send_mail(
-            subject='Your OTP for Password Reset',
-            message=plain_message,
-            html_message=html_message,  # HTML version
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[email],
-            fail_silently=False,
-        )
-        return True
-    except Exception as e:
-        print(f"Email sending failed: {e}")
-        return False
+    # Email sending disabled as per user request.
+    # OTP is now displayed on the screen for the user.
+    return True
 
 def forgot_reset_view(request):
     step = 'email'
@@ -495,6 +460,10 @@ def forgot_reset_view(request):
         step = 'email'
 
     context['step'] = step
+    if step == 'otp':
+        context['generated_otp'] = request.session.get('reset_otp')
+        context['reset_email'] = request.session.get('reset_email')
+        
     return render(request, 'Admin/forgot_password.html', context)
 
 # Food Product Approval View
@@ -713,35 +682,35 @@ def create_meeting(request):
         )
         
         # Send email to seller
-        try:
-            from django.core.mail import EmailMultiAlternatives
-            
-            html_message = render_to_string('Admin/meeting_email.html', {
-                'seller': seller,
-                'meeting': meeting,
-                'title': title,
-                'scheduled_time': scheduled_datetime,
-                'duration_minutes': duration_minutes,
-                'google_meet_link': google_meet_link,
-                'description': description,
-            })
-            plain_message = strip_tags(html_message)
-            
-            email = EmailMultiAlternatives(
-                subject=f'Meeting Scheduled: {title}',
-                body=plain_message,
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                to=[seller.email]
-            )
-            email.attach_alternative(html_message, "text/html")
-            email.send()
-            
-            print(f"✅ Meeting email sent successfully to {seller.email}")
-            
-        except Exception as e:
-            print(f"⚠️ Email sending failed: {str(e)}")
-            import traceback
-            traceback.print_exc()
+        # try:
+        #     from django.core.mail import EmailMultiAlternatives
+        #     
+        #     html_message = render_to_string('Admin/meeting_email.html', {
+        #         'seller': seller,
+        #         'meeting': meeting,
+        #         'title': title,
+        #         'scheduled_time': scheduled_datetime,
+        #         'duration_minutes': duration_minutes,
+        #         'google_meet_link': google_meet_link,
+        #         'description': description,
+        #     })
+        #     plain_message = strip_tags(html_message)
+        #     
+        #     email = EmailMultiAlternatives(
+        #         subject=f'Meeting Scheduled: {title}',
+        #         body=plain_message,
+        #         from_email=settings.DEFAULT_FROM_EMAIL,
+        #         to=[seller.email]
+        #     )
+        #     email.attach_alternative(html_message, "text/html")
+        #     email.send()
+        #     
+        #     print(f"✅ Meeting email sent successfully to {seller.email}")
+        #     
+        # except Exception as e:
+        #     print(f"⚠️ Email sending failed: {str(e)}")
+        #     import traceback
+        #     traceback.print_exc()
         
         messages.success(request, f'Meeting scheduled successfully with {seller.username}')
         return redirect('admin_meetings')

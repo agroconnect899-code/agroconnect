@@ -419,21 +419,21 @@ def save_equipment(request, data):
         for img_path in data.get('equipment_images', []):
             EquipmentImage.objects.create(equipment=equipment, image=img_path)
         
-        # Send email to admin for approval
-        subject = 'New Equipment Submitted for Approval'
-        admin_email = 'krishirent80@gmail.com' # Replace with your admin email
-        context = {
-            'seller': seller,
-            'equipment': equipment,
-        }
-        message = render_to_string('seller/request.html', context)
-        send_mail(
-            subject,
-            '', # plain text message optional
-            settings.DEFAULT_FROM_EMAIL,
-            [admin_email],
-            html_message=message
-        )
+        # # Send email to admin for approval
+        # subject = 'New Equipment Submitted for Approval'
+        # admin_email = 'krishirent80@gmail.com' # Replace with your admin email
+        # context = {
+        #     'seller': seller,
+        #     'equipment': equipment,
+        # }
+        # message = render_to_string('seller/request.html', context)
+        # send_mail(
+        #     subject,
+        #     '', # plain text message optional
+        #     settings.DEFAULT_FROM_EMAIL,
+        #     [admin_email],
+        #     html_message=message
+        # )
 
         request.session['chat_state'] = 'start'
         request.session['equipment_data'] = {}

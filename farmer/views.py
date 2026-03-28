@@ -108,15 +108,9 @@ def generate_alpha_otp(length=6):
     return ''.join(random.choices(string.ascii_letters, k=length))
 
 def send_otp_email(email, otp):
-    html_message = render_to_string('farmer/otp.html', {'otp': otp})
-    send_mail(
-        subject='Your KrishiRent OTP',
-        message=f'Your OTP is: {otp}',
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[email],
-        html_message=html_message,
-        fail_silently=False,
-    )
+    # Email sending disabled as per user request.
+    # OTP is now displayed on the screen for the user to copy.
+    pass
 
 def login_request(request):
     if request.method == 'POST':
@@ -128,11 +122,14 @@ def login_request(request):
         buyer.otp_created_at = timezone.now()
         buyer.save()
 
-        send_otp_email(email, otp)
+        # send_otp_email(email, otp) # Disabled email sending
 
         request.session['email'] = email
-        messages.success(request, 'OTP sent to your email.')
-        return redirect('enter_otp')
+        messages.success(request, 'OTP generated successfully.')
+        return render(request, 'farmer/login.html', {
+            'generated_otp': otp,
+            'email': email
+        })
 
     return render(request, 'farmer/login.html')
 
@@ -175,8 +172,12 @@ def request_otp(request):
         buyer.otp_created_at = timezone.now()
         buyer.save()
 
-        send_otp_email(email, new_otp)
-        messages.success(request, 'A new OTP has been sent to your email.')
+        # send_otp_email(email, new_otp) # Disabled email sending
+        messages.success(request, 'A new OTP has been generated.')
+        return render(request, 'farmer/verify_otp.html', {
+            'new_otp': new_otp,
+            'email': email
+        })
     except Buyer.DoesNotExist:
         messages.error(request, 'User not found.')
 
